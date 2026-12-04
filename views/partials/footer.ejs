@@ -1,5 +1,17 @@
   </main>
   <footer class="site-footer">
+    <!-- Madde 2/3: eski-web "ziyaretçi sayacı" rozetinin retro karşılığı, her sayfada görünür -->
+    <div class="retro-counters">
+      <span class="retro-counter">
+        <span class="label">Ziyaretçi</span>
+        <span class="digits"><%= String(totalVisits || 0).padStart(6, '0') %></span>
+      </span>
+      <span class="retro-counter">
+        <span class="pulse-dot"></span>
+        <span class="label">Online</span>
+        <span class="digits"><%= String(onlineCount || 0).padStart(3, '0') %></span>
+      </span>
+    </div>
     &copy; <%= new Date().getFullYear() %> Nocturne — MYAZ470 Dönem Projesi ·
     <a href="/site-haritasi">Site Haritası</a>
   </footer>

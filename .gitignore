@@ -3,3 +3,4 @@ database.sqlite
 public/uploads/**/*
 !public/uploads/**/.gitkeep
 .env
+server.log

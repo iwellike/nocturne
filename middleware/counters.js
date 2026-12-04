@@ -9,15 +9,15 @@ const lastSeenBySession = new Map();
 
 async function visitorCounter(req, res, next) {
   try {
+    const stat = await SiteStat.findOne();
     if (!req.session.counted) {
       // Aynı ziyaretçi sayfa yenilediğinde sayaç tekrar artmasın diye session'a işaretliyoruz.
       req.session.counted = true;
-      const stat = await SiteStat.findOne();
-      if (stat) {
-        stat.totalVisits += 1;
-        await stat.save();
-      }
+      if (stat) stat.totalVisits += 1;
+      if (stat) await stat.save();
     }
+    // Footer'daki retro sayaç rozeti her sayfada görünsün diye toplamı burada global olarak veriyoruz.
+    res.locals.totalVisits = stat ? stat.totalVisits : 0;
   } catch (err) {
     return next(err);
   }
@@ -26,6 +26,7 @@ async function visitorCounter(req, res, next) {
 
 function onlineTracker(req, res, next) {
   lastSeenBySession.set(req.sessionID, Date.now());
+  res.locals.onlineCount = getOnlineCount();
   next();
 }
 
