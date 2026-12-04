@@ -1,0 +1,117 @@
+const fs = require('fs');
+const path = require('path');
+const { Product, Category } = require('../models');
+const { uniqueSlug } = require('../helpers/slug');
+
+// --- Ziyaretçi/üye tarafı ---
+
+exports.list = async (req, res, next) => {
+  try {
+    const categories = await Category.findAll({ order: [['name', 'ASC']] });
+    const where = {};
+    let activeCategory = null;
+    if (req.query.kategori) {
+      // Madde 8 (Slugify): kategori filtresi de id yerine slug ile geliyor (/urunler?kategori=vinil-ve-muzik)
+      activeCategory = categories.find((c) => c.slug === req.query.kategori);
+      if (activeCategory) where.categoryId = activeCategory.id;
+    }
+    const products = await Product.findAll({ where, order: [['createdAt', 'DESC']] });
+    res.render('products/list', { products, categories, activeCategory });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.detail = async (req, res, next) => {
+  try {
+    // Ürünü id değil slug ile arıyoruz (/urun/sac-orgulu-kazak gibi) - SEO dostu adres gereği.
+    const product = await Product.findOne({ where: { slug: req.params.slug }, include: Category });
+    if (!product) return next();
+    res.render('products/detail', { product });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// --- Admin tarafı (CRUD) ---
+
+exports.adminList = async (req, res, next) => {
+  try {
+    const products = await Product.findAll({ include: Category, order: [['createdAt', 'DESC']] });
+    res.render('admin/products', { products });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.newForm = async (req, res, next) => {
+  try {
+    const categories = await Category.findAll({ order: [['name', 'ASC']] });
+    res.render('admin/product-form', { categories, product: null });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.editForm = async (req, res, next) => {
+  try {
+    const [product, categories] = await Promise.all([
+      Product.findByPk(req.params.id),
+      Category.findAll({ order: [['name', 'ASC']] }),
+    ]);
+    if (!product) return next();
+    res.render('admin/product-form', { categories, product });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.create = async (req, res, next) => {
+  try {
+    const { title, description, price, stock, categoryId } = req.body;
+    const slug = await uniqueSlug(Product, title);
+    // multer dosyayı diske yazdı (helpers/upload.js), burada sadece yolunu alıyoruz -
+    // veritabanına resmin kendisi değil, bu string adres gidiyor.
+    const image = `/uploads/products/${req.file.filename}`;
+    await Product.create({ title, slug, description, price, stock, categoryId, image });
+    res.redirect('/admin/urunler');
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.update = async (req, res, next) => {
+  try {
+    const product = await Product.findByPk(req.params.id);
+    if (!product) return next();
+    const { title, description, price, stock, categoryId } = req.body;
+    product.title = title;
+    product.description = description;
+    product.price = price;
+    product.stock = stock;
+    product.categoryId = categoryId;
+    if (title !== product.title) product.slug = await uniqueSlug(Product, title, product.id);
+    if (req.file) {
+      product.image = `/uploads/products/${req.file.filename}`;
+    }
+    await product.save();
+    res.redirect('/admin/urunler');
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.remove = async (req, res, next) => {
+  try {
+    // Hocanın ek kuralı: veri silme işlemleri GET ile değil POST ile yapılmalı
+    // (bu route zaten router.post olarak tanımlı, bkz. routes/product.js).
+    const product = await Product.findByPk(req.params.id);
+    if (!product) return next();
+    const filePath = path.join(__dirname, '..', 'public', product.image);
+    fs.unlink(filePath, () => {}); // dosya zaten yoksa hata görmezden gelinir, kritik değil
+    await product.destroy();
+    res.redirect('/admin/urunler');
+  } catch (err) {
+    next(err);
+  }
+};

@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: 'Admin - Siparişler' }) %>
+
+<h1 class="page-title">Siparişler</h1>
+
+<table>
+  <thead><tr><th>#</th><th>Üye</th><th>Ürünler</th><th>Toplam</th><th>Durum</th></tr></thead>
+  <tbody>
+    <% orders.forEach(o => { %>
+      <tr>
+        <td><%= o.id %></td>
+        <td><%= o.User ? o.User.name : '-' %></td>
+        <td>
+          <% o.OrderItems.forEach(item => { %>
+            <%= item.Product ? item.Product.title : 'silinmiş ürün' %> (x<%= item.quantity %>)<br>
+          <% }) %>
+        </td>
+        <td><%= o.total %> TL</td>
+        <td><%= o.status %></td>
+      </tr>
+    <% }) %>
+    <% if (orders.length === 0) { %><tr><td colspan="5">Henüz sipariş yok.</td></tr><% } %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

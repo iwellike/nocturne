@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: 'Admin - Duyurular' }) %>
+
+<h1 class="page-title">Duyurular</h1>
+<p><a class="btn" href="/admin/duyurular/yeni">+ Yeni Duyuru</a></p>
+
+<table>
+  <thead><tr><th>Başlık</th><th></th></tr></thead>
+  <tbody>
+    <% announcements.forEach(a => { %>
+      <tr>
+        <td><%= a.title %></td>
+        <td>
+          <a class="btn btn-ghost" href="/admin/duyurular/<%= a.id %>/duzenle">Düzenle</a>
+          <form class="inline-form" action="/admin/duyurular/<%= a.id %>/sil" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-danger" type="submit">Sil</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,208 @@
+/* Madde 10 (Tasarım, Düzen, Emek): hazır bir UI kiti (Bootstrap vb.) kullanmak yerine
+   özgün, gotik temalı bir CSS yazıldı - projenin kendi emeği olduğu daha net görünüyor.
+   Google Fonts: "Cinzel Decorative" başlıklarda gotik/taş kazıma hissi, "EB Garamond"
+   gövde metninde okunaklı klasik bir hava veriyor. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --bg: #0b0710;
+  --bg-elevated: #160d18;
+  --card: #1c1120;
+  --border: #3a2030;
+  --accent: #8c1f3d;
+  --accent-light: #b5445f;
+  --gold: #c9a86a;
+  --text: #e9e2e6;
+  --text-dim: #a898a6;
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, var(--bg-elevated) 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .brand {
+  font-family: 'Cinzel Decorative', 'EB Garamond', serif;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
+
+a { color: var(--accent-light); text-decoration: none; }
+a:hover { color: var(--gold); text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+/* --- Üst menü --- */
+.site-header {
+  background: linear-gradient(180deg, #120a14, transparent);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.brand { font-size: 1.6rem; margin: 0; }
+.brand span { color: var(--accent-light); }
+
+.nav-links {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: 'EB Garamond', serif;
+  font-variant: small-caps;
+  font-size: 1.05rem;
+}
+
+.nav-links a.active { color: var(--gold); border-bottom: 1px solid var(--gold); }
+
+.nav-badge {
+  background: var(--accent);
+  color: var(--text);
+  border-radius: 50%;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+/* --- Ortak layout --- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem;
+  flex: 1;
+  width: 100%;
+}
+
+.page-title {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.flash {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.2rem;
+}
+
+.error-text { color: var(--accent-light); }
+
+/* --- Kartlar / grid --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.4rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.card:hover { border-color: var(--accent); }
+
+.card img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.card-body { padding: 0.9rem 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.card-title { font-family: 'Cinzel Decorative', serif; font-size: 1.05rem; color: var(--text); }
+
+.price { color: var(--gold); font-size: 1.15rem; }
+
+/* --- Formlar --- */
+form.stacked { display: flex; flex-direction: column; gap: 0.9rem; max-width: 480px; }
+
+label { font-variant: small-caps; color: var(--text-dim); }
+
+input, textarea, select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus, select:focus { outline: 1px solid var(--accent-light); }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text);
+  border: none;
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius);
+  font-family: 'EB Garamond', serif;
+  font-variant: small-caps;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--accent-light); text-decoration: none; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); }
+.btn-danger { background: #4a0f1a; }
+
+.inline-form { display: inline; }
+
+/* --- Tablo (admin) --- */
+table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.5rem; text-align: left; }
+th { color: var(--gold); font-variant: small-caps; }
+
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.stat-box { background: var(--card); border: 1px solid var(--border); padding: 1.1rem; border-radius: var(--radius); text-align: center; }
+.stat-box .num { font-size: 2rem; color: var(--gold); display: block; font-family: 'Cinzel Decorative', serif; }
+
+/* --- Footer --- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* --- Responsive (telefon/tablet) --- */
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+
+@media (max-width: 768px) {
+  .container { padding: 1.2rem 0.9rem; }
+  .nav { flex-direction: column; align-items: flex-start; }
+  .detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: product.title }) %>
+
+<div class="detail-grid">
+  <img src="<%= product.image %>" alt="<%= product.title %>" style="border: 1px solid var(--border);">
+  <div>
+    <h1><%= product.title %></h1>
+    <p><a href="/urunler?kategori=<%= product.Category.slug %>"><%= product.Category.name %></a></p>
+    <p><%= product.description %></p>
+    <p class="price" style="font-size: 1.6rem;"><%= product.price %> TL</p>
+    <p><%= product.stock > 0 ? product.stock + ' adet stokta' : 'Stokta yok' %></p>
+
+    <% if (product.stock > 0) { %>
+      <!-- Sepete ekleme bir veri değişikliği olduğundan GET link değil POST form -->
+      <form class="stacked" action="/sepet/ekle/<%= product.id %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="quantity">Adet</label>
+        <input id="quantity" type="number" name="quantity" value="1" min="1" max="<%= product.stock %>">
+        <button class="btn" type="submit">Sepete Ekle</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

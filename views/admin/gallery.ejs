@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: 'Admin - Galeri' }) %>
+
+<h1 class="page-title">Galeri</h1>
+
+<div class="grid">
+  <% images.forEach(img => { %>
+    <div class="card">
+      <img src="<%= img.image %>" alt="<%= img.title %>">
+      <div class="card-body">
+        <span class="card-title"><%= img.title %></span>
+        <span style="color: var(--text-dim);"><%= img.album %></span>
+        <form action="/admin/galeri/<%= img.id %>/sil" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-danger" type="submit">Sil</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<h2 style="margin-top: 2.5rem;">Yeni Görsel Ekle</h2>
+<form class="stacked" action="/admin/galeri/yeni" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="title">Başlık</label>
+  <input id="title" type="text" name="title" required>
+  <label for="album">Albüm</label>
+  <input id="album" type="text" name="album" placeholder="Atölye, Etkinlik..." required>
+  <label for="image">Görsel</label>
+  <input id="image" type="file" name="image" accept="image/*" required>
+  <button class="btn" type="submit">Ekle</button>
+</form>
+
+<%- include('../partials/footer') %>

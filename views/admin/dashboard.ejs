@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: 'Admin Panel' }) %>
+
+<h1 class="page-title">Admin Panel</h1>
+
+<!-- Madde 2 ve 3: ziyaretçi sayacı ve online kullanıcı sayısı burada tek bakışta görünüyor -->
+<div class="stat-row">
+  <div class="stat-box"><span class="num"><%= totalVisits %></span>Toplam Ziyaretçi</div>
+  <div class="stat-box"><span class="num"><%= onlineCount %></span>Şu An Online</div>
+  <div class="stat-box"><span class="num"><%= orderCount %></span>Sipariş</div>
+  <div class="stat-box"><span class="num"><%= productCount %></span>Ürün</div>
+  <div class="stat-box"><span class="num"><%= memberCount %></span>Üye</div>
+</div>
+
+<nav class="nav-links" style="font-size: 1.1rem; gap: 1.4rem;">
+  <a href="/admin/urunler">Ürünler</a>
+  <a href="/admin/kategoriler">Kategoriler</a>
+  <a href="/admin/duyurular">Duyurular</a>
+  <a href="/admin/galeri">Galeri</a>
+  <a href="/admin/sss">S.S.S.</a>
+  <a href="/admin/siparisler">Siparişler</a>
+</nav>
+
+<%- include('../partials/footer') %>

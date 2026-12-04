@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: 'Ürünler' }) %>
+
+<h1 class="page-title">Ürünler</h1>
+
+<div style="margin-bottom: 1.5rem;">
+  <a class="btn btn-ghost" href="/urunler">Tümü</a>
+  <% categories.forEach(c => { %>
+    <a class="btn <%= activeCategory && activeCategory.id === c.id ? 'btn' : 'btn-ghost' %>" href="/urunler?kategori=<%= c.slug %>"><%= c.name %></a>
+  <% }) %>
+</div>
+
+<div class="grid">
+  <% products.forEach(p => { %>
+    <a class="card" href="/urun/<%= p.slug %>">
+      <img src="<%= p.image %>" alt="<%= p.title %>">
+      <div class="card-body">
+        <span class="card-title"><%= p.title %></span>
+        <span class="price"><%= p.price %> TL</span>
+      </div>
+    </a>
+  <% }) %>
+  <% if (products.length === 0) { %>
+    <p>Bu kategoride henüz ürün yok.</p>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

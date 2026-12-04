@@ -1,0 +1,12 @@
+<%- include('partials/header', { title: 'Site Haritası' }) %>
+
+<h1 class="page-title">Site Haritası</h1>
+<p>Arama motorları için <a href="/sitemap.xml">/sitemap.xml</a> adresi de mevcuttur.</p>
+
+<ul>
+  <% urls.forEach(url => { %>
+    <li><a href="<%= url %>"><%= url %></a></li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

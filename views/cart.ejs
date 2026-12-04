@@ -1,0 +1,43 @@
+<%- include('partials/header', { title: 'Sepet' }) %>
+
+<h1 class="page-title">Sepetim</h1>
+
+<% if (items.length === 0) { %>
+  <p>Sepetiniz boş. <a href="/urunler">Ürünlere göz atın</a>.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Ürün</th><th>Adet</th><th>Fiyat</th><th>Toplam</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(i => { %>
+        <tr>
+          <td><a href="/urun/<%= i.product.slug %>"><%= i.product.title %></a></td>
+          <td><%= i.quantity %></td>
+          <td><%= i.product.price %> TL</td>
+          <td><%= i.lineTotal %> TL</td>
+          <td>
+            <!-- Sepetten çıkarma veri değişikliği olduğundan POST form (GET link değil) -->
+            <form class="inline-form" action="/sepet/sil/<%= i.product.id %>" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn btn-ghost" type="submit">Çıkar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <p class="price" style="font-size: 1.4rem;">Genel Toplam: <%= total %> TL</p>
+
+  <% if (isAuth) { %>
+    <form action="/sepet/tamamla" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn" type="submit">Siparişi Tamamla</button>
+    </form>
+  <% } else { %>
+    <p>Siparişi tamamlamak için <a href="/giris?next=/sepet">giriş yapmalısınız</a>.</p>
+  <% } %>
+<% } %>
+
+<%- include('partials/footer') %>

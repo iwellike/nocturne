@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: 'S.S.S.' }) %>
+
+<h1 class="page-title">Sıkça Sorulan Sorular</h1>
+
+<% if (message) { %><p class="flash"><%= message %></p><% } %>
+
+<% faqs.forEach(f => { %>
+  <div class="card" style="padding: 1rem 1.2rem; margin-bottom: 1rem;">
+    <p><strong>S:</strong> <%= f.question %></p>
+    <p><strong>C:</strong> <%= f.answer %></p>
+  </div>
+<% }) %>
+<% if (faqs.length === 0) { %><p>Henüz yanıtlanmış soru yok.</p><% } %>
+
+<h2 style="margin-top: 2.5rem;">Soru Sor</h2>
+<!-- Misafir de soru sorabilir: isAuth zorunlu değil, ama CSRF formu yine de korur -->
+<form class="stacked" action="/sss" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="askedBy">Adınız</label>
+  <input id="askedBy" type="text" name="askedBy" required>
+  <label for="question">Sorunuz</label>
+  <textarea id="question" name="question" rows="3" required></textarea>
+  <button class="btn" type="submit">Gönder</button>
+</form>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: 'Anasayfa' }) %>
+
+<h1 class="page-title">Karanlığın İçindeki Sanat</h1>
+
+<h2>Son Eklenen Ürünler</h2>
+<div class="grid">
+  <% featuredProducts.forEach(p => { %>
+    <a class="card" href="/urun/<%= p.slug %>">
+      <img src="<%= p.image %>" alt="<%= p.title %>">
+      <div class="card-body">
+        <span class="card-title"><%= p.title %></span>
+        <span class="price"><%= p.price %> TL</span>
+      </div>
+    </a>
+  <% }) %>
+</div>
+
+<h2 style="margin-top: 2.5rem;">Son Duyurular</h2>
+<ul>
+  <% latestAnnouncements.forEach(a => { %>
+    <li><a href="/duyuru/<%= a.slug %>"><%= a.title %></a></li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

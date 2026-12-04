@@ -1,0 +1,17 @@
+<%- include('../partials/header', { title: 'Duyurular' }) %>
+
+<h1 class="page-title">Duyurular</h1>
+
+<div class="grid">
+  <% announcements.forEach(a => { %>
+    <a class="card" href="/duyuru/<%= a.slug %>">
+      <% if (a.image) { %><img src="<%= a.image %>" alt="<%= a.title %>"><% } %>
+      <div class="card-body">
+        <span class="card-title"><%= a.title %></span>
+      </div>
+    </a>
+  <% }) %>
+  <% if (announcements.length === 0) { %><p>Henüz duyuru yok.</p><% } %>
+</div>
+
+<%- include('../partials/footer') %>

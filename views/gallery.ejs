@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: 'Galeri' }) %>
+
+<h1 class="page-title">Galeri</h1>
+
+<div style="margin-bottom: 1.5rem;">
+  <a class="btn btn-ghost" href="/galeri">Tümü</a>
+  <% albums.forEach(album => { %>
+    <a class="btn btn-ghost" href="/galeri?album=<%= encodeURIComponent(album) %>"><%= album %></a>
+  <% }) %>
+</div>
+
+<div class="grid">
+  <% images.forEach(img => { %>
+    <div class="card">
+      <img src="<%= img.image %>" alt="<%= img.title %>">
+      <div class="card-body">
+        <span class="card-title"><%= img.title %></span>
+        <span style="color: var(--text-dim);"><%= img.album %></span>
+      </div>
+    </div>
+  <% }) %>
+  <% if (images.length === 0) { %><p>Bu albümde görsel yok.</p><% } %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Üye Ol' }) %>
+
+<h1 class="page-title">Üye Ol</h1>
+
+<% if (error) { %><p class="error-text"><%= error %></p><% } %>
+
+<form class="stacked" action="/kayit" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="name">Ad Soyad</label>
+  <input id="name" type="text" name="name" value="<%= values.name || '' %>" required>
+  <label for="email">E-posta</label>
+  <input id="email" type="email" name="email" value="<%= values.email || '' %>" required>
+  <label for="password">Şifre</label>
+  <input id="password" type="password" name="password" required minlength="6">
+  <button class="btn" type="submit">Üye Ol</button>
+</form>
+
+<p>Zaten üye misiniz? <a href="/giris">Giriş yapın</a>.</p>
+
+<%- include('../partials/footer') %>

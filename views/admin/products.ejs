@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Admin - Ürünler' }) %>
+
+<h1 class="page-title">Ürünler</h1>
+<p><a class="btn" href="/admin/urunler/yeni">+ Yeni Ürün</a></p>
+
+<table>
+  <thead><tr><th>Görsel</th><th>Başlık</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th></th></tr></thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><img src="<%= p.image %>" alt="" style="width:60px; aspect-ratio:4/3; object-fit:cover;"></td>
+        <td><%= p.title %></td>
+        <td><%= p.Category ? p.Category.name : '-' %></td>
+        <td><%= p.price %> TL</td>
+        <td><%= p.stock %></td>
+        <td>
+          <a class="btn btn-ghost" href="/admin/urunler/<%= p.id %>/duzenle">Düzenle</a>
+          <!-- Hocanın kuralı: silme POST ile yapılır -->
+          <form class="inline-form" action="/admin/urunler/<%= p.id %>/sil" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-danger" type="submit">Sil</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

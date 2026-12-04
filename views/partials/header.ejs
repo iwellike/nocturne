@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Telefon/tablette düzgün görünmesi için viewport meta şart -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | Nocturne' : 'Nocturne' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="/" class="brand">NOC<span>TURNE</span></a>
+      <div class="nav-links">
+        <a href="/urunler">Ürünler</a>
+        <a href="/duyurular">Duyurular</a>
+        <a href="/galeri">Galeri</a>
+        <a href="/sss">S.S.S.</a>
+        <a href="/site-haritasi">Site Haritası</a>
+        <a href="/sepet">Sepet<% if (cartCount > 0) { %><span class="nav-badge"><%= cartCount %></span><% } %></a>
+        <% if (isAdmin) { %>
+          <a href="/admin">Admin Panel</a>
+        <% } %>
+        <% if (isAuth) { %>
+          <span>Merhaba, <%= fullname %></span>
+          <form class="inline-form" action="/cikis" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-ghost" type="submit">Çıkış</button>
+          </form>
+        <% } else { %>
+          <a href="/giris">Giriş</a>
+          <a href="/kayit">Üye Ol</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main class="container">

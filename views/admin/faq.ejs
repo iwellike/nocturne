@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: 'Admin - SSS' }) %>
+
+<h1 class="page-title">S.S.S. Yönetimi</h1>
+
+<% faqs.forEach(f => { %>
+  <div class="card" style="padding: 1rem 1.2rem; margin-bottom: 1rem;">
+    <p><strong><%= f.askedBy %> sordu:</strong> <%= f.question %></p>
+    <% if (f.answered) { %>
+      <p><strong>Cevap:</strong> <%= f.answer %></p>
+    <% } else { %>
+      <form class="stacked" action="/admin/sss/<%= f.id %>/cevapla" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <textarea name="answer" rows="2" placeholder="Cevabınızı yazın..." required></textarea>
+        <button class="btn" type="submit">Cevapla ve Yayınla</button>
+      </form>
+    <% } %>
+    <form class="inline-form" action="/admin/sss/<%= f.id %>/sil" method="POST" style="margin-top: 0.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn btn-danger" type="submit">Sil</button>
+    </form>
+  </div>
+<% }) %>
+
+<%- include('../partials/footer') %>
