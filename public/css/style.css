@@ -222,11 +222,28 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
 
 .card:hover { border-color: var(--blood-bright); }
 
+.card-media { position: relative; }
+
 .card img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-bottom: 3px solid var(--border);
 }
+
+/* Disturbia/Killstar referansındaki ürün etiketleri ("Selling Fast!", "New") - gerçek
+   veriden türetiliyor: az stok kaldıysa veya ürün son 14 günde eklendiyse. */
+.badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  padding: 0.35rem 0.5rem;
+  color: var(--bone);
+  z-index: 1;
+}
+.badge-low { background: var(--blood); }
+.badge-new { background: var(--gold); color: #1a1424; }
 
 .card-body { padding: 0.9rem 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
 
@@ -299,6 +316,19 @@ th { color: var(--gold); font-family: 'Press Start 2P', monospace; font-size: 0.
   color: var(--text-dim);
   font-size: 1rem;
 }
+
+.footer-cols {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+.footer-col h3 { font-family: 'Press Start 2P', monospace; font-size: 0.75rem; color: var(--gold); margin: 0 0 0.6rem; }
+.footer-col a { display: block; color: var(--text); margin-bottom: 0.4rem; }
+.footer-col a:hover { color: var(--blood-bright); }
+.footer-copy { margin-top: 0.4rem; }
 
 .retro-counters { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
 

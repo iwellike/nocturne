@@ -12,7 +12,14 @@
 <div class="grid">
   <% products.forEach(p => { %>
     <a class="card" href="/urun/<%= p.slug %>">
-      <img src="<%= p.image %>" alt="<%= p.title %>">
+      <div class="card-media">
+        <img src="<%= p.image %>" alt="<%= p.title %>">
+        <% if (p.stock > 0 && p.stock <= 3) { %>
+          <span class="badge badge-low">Tükeniyor</span>
+        <% } else if (Date.now() - new Date(p.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000) { %>
+          <span class="badge badge-new">Yeni</span>
+        <% } %>
+      </div>
       <div class="card-body">
         <span class="card-title"><%= p.title %></span>
         <span class="price"><%= p.price %> TL</span>

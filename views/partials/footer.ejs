@@ -1,5 +1,28 @@
   </main>
   <footer class="site-footer">
+    <!-- Disturbia/Killstar referansındaki çok sütunlu footer yapısı, Nocturne'ün
+         kendi gerçek linkleriyle (uydurma sosyal medya/kampanya linki eklenmedi). -->
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Sayfalar</h3>
+        <a href="/urunler">Ürünler</a>
+        <a href="/duyurular">Duyurular</a>
+        <a href="/galeri">Galeri</a>
+        <a href="/sss">S.S.S.</a>
+        <a href="/site-haritasi">Site Haritası</a>
+      </div>
+      <div class="footer-col">
+        <h3>Hesabım</h3>
+        <% if (isAuth) { %>
+          <a href="/kullanici/<%= userSlug %>">Profilim</a>
+          <% if (approved) { %><a href="/siparislerim">Siparişlerim</a><% } %>
+          <% if (isAdmin) { %><a href="/admin">Admin Panel</a><% } %>
+        <% } else { %>
+          <a href="/giris">Giriş</a>
+          <a href="/kayit">Üye Ol</a>
+        <% } %>
+      </div>
+    </div>
     <!-- Madde 2/3: eski-web "ziyaretçi sayacı" rozetinin retro karşılığı, her sayfada görünür -->
     <div class="retro-counters">
       <span class="retro-counter">
@@ -12,8 +35,7 @@
         <span class="digits"><%= String(onlineCount || 0).padStart(3, '0') %></span>
       </span>
     </div>
-    &copy; <%= new Date().getFullYear() %> Nocturne — MYAZ470 Dönem Projesi ·
-    <a href="/site-haritasi">Site Haritası</a>
+    <p class="footer-copy">&copy; <%= new Date().getFullYear() %> Nocturne — MYAZ470 Dönem Projesi</p>
   </footer>
 </body>
 </html>
