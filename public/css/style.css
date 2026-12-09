@@ -262,6 +262,23 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
 
 .price { color: var(--gold); font-size: 1.3rem; }
 
+/* --- Giriş/Üye Ol: Disturbia/Killstar referansındaki ortalanmış tek-kart form
+   yapısı (yuvarlak köşe yerine piksel temasının "pixel-corners" kesik köşesiyle). --- */
+.auth-wrap { display: flex; justify-content: center; padding: 2.5rem 1rem; }
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 3px solid var(--border);
+  padding: 2rem 1.8rem;
+  text-align: center;
+}
+.auth-card h1 { text-align: center; }
+.auth-card form.stacked { text-align: left; }
+.auth-sub { color: var(--text-dim); margin-top: -0.6rem; margin-bottom: 1.4rem; }
+.auth-switch { margin-top: 1.4rem; }
+.auth-demo { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.8rem; }
+
 /* --- Formlar --- */
 form.stacked { display: flex; flex-direction: column; gap: 0.9rem; max-width: 480px; }
 

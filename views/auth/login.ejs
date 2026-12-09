@@ -1,23 +1,30 @@
 <%- include('../partials/header', { title: 'Giriş' }) %>
 
-<h1 class="page-title">Giriş Yap</h1>
+<!-- Disturbia/Killstar referansı: ortalanmış, dar, tek kart halinde giriş ekranı
+     (tam genişlik nav yerine odaklanmış bir form) - piksel temasına uyarlandı. -->
+<div class="auth-wrap">
+  <div class="auth-card pixel-corners">
+    <h1>Giriş Yap</h1>
+    <p class="auth-sub">Hesabına gir, karanlık koleksiyona devam et.</p>
 
-<% if (error) { %><p class="error-text"><%= error %></p><% } %>
+    <% if (error) { %><p class="error-text" style="text-align: center;"><%= error %></p><% } %>
 
-<form class="stacked" action="/giris" method="POST">
-  <!-- Madde 7: CSRF token her formda hidden input olarak gönderilir -->
-  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-  <!-- Admin paneline gitmeye çalışıp giriş sayfasına yönlendirilen kullanıcı,
-       giriş yaptıktan sonra tekrar gitmek istediği sayfaya dönsün diye -->
-  <input type="hidden" name="next" value="<%= next %>">
-  <label for="email">E-posta</label>
-  <input id="email" type="email" name="email" required>
-  <label for="password">Şifre</label>
-  <input id="password" type="password" name="password" required>
-  <button class="btn" type="submit">Giriş Yap</button>
-</form>
+    <form class="stacked" action="/giris" method="POST">
+      <!-- Madde 7: CSRF token her formda hidden input olarak gönderilir -->
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <!-- Admin paneline gitmeye çalışıp giriş sayfasına yönlendirilen kullanıcı,
+           giriş yaptıktan sonra tekrar gitmek istediği sayfaya dönsün diye -->
+      <input type="hidden" name="next" value="<%= next %>">
+      <label for="email">E-posta</label>
+      <input id="email" type="email" name="email" required>
+      <label for="password">Şifre</label>
+      <input id="password" type="password" name="password" required>
+      <button class="btn" type="submit" style="width: 100%; margin-top: 0.4rem;">Giriş Yap</button>
+    </form>
 
-<p>Hesabınız yok mu? <a href="/kayit">Üye olun</a>.</p>
-<p style="color: var(--text-dim); font-size: 0.9rem;">Demo admin: admin@nocturne.local / Admin123!<br>Demo üye: uye@nocturne.local / Uye123!</p>
+    <p class="auth-switch">Hesabın yok mu? <a href="/kayit">Üye ol</a></p>
+    <p class="auth-demo">Demo admin: admin@nocturne.local / Admin123!<br>Demo üye: uye@nocturne.local / Uye123!</p>
+  </div>
+</div>
 
 <%- include('../partials/footer') %>
