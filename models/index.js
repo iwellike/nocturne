@@ -2,7 +2,7 @@
 // burada kuruyor ve db.sync() çağrısını tek yerden yapıyor. Her model dosyasının kendi
 // başına "require edip ilişki kur" demesi yerine ilişkiler merkezi burada tanımlanınca
 // hangi tablonun hangisine bağlı olduğu bir bakışta görülüyor.
-const sequelize = require('../config/database');
+const sequelize = require('../data/db');
 const User = require('./user');
 const Category = require('./category');
 const Product = require('./product');

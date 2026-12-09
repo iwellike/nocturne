@@ -18,6 +18,7 @@ exports.postLogin = async (req, res, next) => {
     const match = await bcrypt.compare(password, user.password);
     if (!match) return res.render('auth/login', { next: req.body.next || '/', error: genericError });
 
+    req.session.isAuth = true; // ders kalıbı: isAuth bayrağı + user nesnesi ayrı tutulur
     req.session.user = { id: user.id, name: user.name, role: user.role };
     res.redirect(req.body.next || '/');
   } catch (err) {
@@ -38,6 +39,7 @@ exports.postRegister = async (req, res, next) => {
     }
     const hashed = await bcrypt.hash(password, 10); // Madde: şifreler asla düz metin saklanmaz
     const user = await User.create({ name, email, password: hashed, role: 'member' });
+    req.session.isAuth = true;
     req.session.user = { id: user.id, name: user.name, role: user.role };
     res.redirect('/');
   } catch (err) {

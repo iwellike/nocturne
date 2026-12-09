@@ -1,10 +1,9 @@
 const express = require('express');
-const session = require('express-session');
-const SequelizeStore = require('connect-session-sequelize')(session.Store);
 const path = require('path');
 
-const sequelize = require('./config/database');
+const sequelize = require('./data/db');
 const seed = require('./models/dummy-data');
+const { configSession, sessionStore } = require('./middleware/config_Session');
 const { csrfUnlessMultipart, exposeCsrfToken } = require('./middleware/csrf');
 const locals = require('./middleware/locals');
 const { visitorCounter, onlineTracker } = require('./middleware/counters');
@@ -20,14 +19,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // express-session + connect-session-sequelize: oturumlar veritabanında tutuluyor
 // (hoca kuralı), uygulama yeniden başlasa da kullanıcılar login state'ini korur.
-const sessionStore = new SequelizeStore({ db: sequelize });
-app.use(session({
-  secret: 'nocturne-myaz470-donem-projesi', // sadece ders projesi, gerçek bir ortamda .env'den gelmeli
-  store: sessionStore,
-  resave: false,
-  saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 },
-}));
+app.use(configSession);
 
 // Madde 7 (CSRF) ve ortak view değişkenleri (isAuth/isAdmin/sepet sayacı) her route'tan
 // önce tek yerden kuruluyor; Madde 2/3 (ziyaretçi+online sayaç) de aynı şekilde global.

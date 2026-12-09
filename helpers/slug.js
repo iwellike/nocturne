@@ -3,8 +3,18 @@
 // otomatik benzersiz hale getiriyoruz (ör. ikinci "kara-ayin" -> "kara-ayin-2").
 const slugify = require('slugify');
 
+// dersteki helpers/slugfield.js ile aynı options: locale 'tr' olmadan slugify
+// Türkçe karakterleri (ş, ğ, ı...) çevirmeden siler, bu yüzden strict'ten önce gerekli.
+const options = {
+  replacement: '-',
+  lower: true,
+  strict: true,
+  locale: 'tr',
+  trim: true,
+};
+
 async function uniqueSlug(Model, text, excludeId = null) {
-  const base = slugify(text, { lower: true, strict: true });
+  const base = slugify(text, options);
   let slug = base;
   let counter = 2;
   // Döngü: taban slug doluysa -2, -3... diye artan bir sonek dener, boşu bulunca döner.

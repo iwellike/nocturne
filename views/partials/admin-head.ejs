@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | Nocturne Admin' : 'Nocturne Admin' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Admin paneli: dersteki "startbootstrap-simple-sidebar" şablonuyla aynı iskelet
+       (#wrapper > #sidebar-wrapper + #page-content-wrapper, #sidebarToggle ile açılıp
+       kapanır), Nocturne'ün piksel-sanat temasıyla kaplandı. -->
+  <div class="d-flex" id="wrapper">
+    <div id="sidebar-wrapper">
+      <div class="sidebar-heading">NOC<span>TURNE</span><br>Admin</div>
+      <nav class="sidebar-nav">
+        <a href="/admin">Panel</a>
+        <a href="/admin/urunler">Ürünler</a>
+        <a href="/admin/kategoriler">Kategoriler</a>
+        <a href="/admin/duyurular">Duyurular</a>
+        <a href="/admin/galeri">Galeri</a>
+        <a href="/admin/sss">S.S.S.</a>
+        <a href="/admin/siparisler">Siparişler</a>
+      </nav>
+    </div>
+    <div id="page-content-wrapper">
+      <nav class="admin-topbar">
+        <button class="btn btn-ghost" id="sidebarToggle" type="button">☰ Menü</button>
+        <div class="nav-links">
+          <a href="/">Siteye Dön</a>
+          <span>Merhaba, <%= fullname %></span>
+          <form class="inline-form" action="/cikis" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-ghost" type="submit">Çıkış</button>
+          </form>
+        </div>
+      </nav>
+      <main class="admin-main">
