@@ -187,7 +187,82 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
 
 .error-text { color: var(--blood-bright); }
 
-/* --- Anasayfa hero --- */
+/* --- Anasayfa hero/slider: Killstar/Disturbia referansındaki tam genişlik banner.
+   Container'ın max-width'ini kırıp viewport genişliğine yayılıyor (left/right 50% trick). --- */
+.hero-slider {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  border-bottom: 3px solid var(--border);
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-height: 56vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background-color: var(--bg-panel);
+  background-size: cover;
+  background-position: center;
+}
+/* Görsel üstünde metnin okunabilmesi için koyu bir örtü (Killstar bannerlarındaki gibi) */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10,8,16,0.55), rgba(10,8,16,0.85));
+}
+.slide-content { position: relative; z-index: 1; max-width: 640px; padding: 2rem 1.2rem; }
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(10,8,16,0.6);
+  border: 2px solid var(--border);
+  color: var(--bone);
+  font-size: 1.8rem;
+  line-height: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  cursor: pointer;
+  z-index: 2;
+}
+.slider-arrow:hover { border-color: var(--blood-bright); color: var(--gold); }
+.slider-arrow.prev { left: 1rem; }
+.slider-arrow.next { right: 1rem; }
+
+.slider-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 2;
+}
+.slider-dots .dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: rgba(228,223,230,0.35);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+.slider-dots .dot.active { background: var(--gold); }
+
 .hero {
   text-align: center;
   padding: 1.6rem 0 2rem;

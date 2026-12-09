@@ -17,7 +17,41 @@ exports.home = async (req, res, next) => {
       })
     );
 
-    res.render('home', { featuredProducts, latestAnnouncements, categoryTiles });
+    // Killstar/Disturbia referansındaki tam genişlik banner/slider: gerçek verilerle
+    // (uydurma kampanya değil) 3 kayan panel - marka tanıtımı, son duyuru, öne çıkan kategori.
+    const heroSlides = [
+      {
+        brand: true,
+        overline: 'Karanlık Koleksiyon · Sınırlı Üretim',
+        title: 'NOCTURNE',
+        sub: 'Karanlığın İçindeki Sanat',
+        cta: 'Koleksiyonu Gör',
+        href: '/urunler',
+        image: featuredProducts[0] ? featuredProducts[0].image : null,
+      },
+    ];
+    if (latestAnnouncements[0]) {
+      heroSlides.push({
+        overline: 'Son Duyuru',
+        title: latestAnnouncements[0].title,
+        sub: 'Detaylar için duyuruyu okuyun',
+        cta: 'Duyuruyu Oku',
+        href: `/duyuru/${latestAnnouncements[0].slug}`,
+        image: latestAnnouncements[0].image,
+      });
+    }
+    if (categoryTiles[0]) {
+      heroSlides.push({
+        overline: 'Kategori',
+        title: categoryTiles[0].name,
+        sub: 'Bu kategorideki ürünlere göz atın',
+        cta: 'Kategoriye Git',
+        href: `/urunler?kategori=${categoryTiles[0].slug}`,
+        image: categoryTiles[0].image,
+      });
+    }
+
+    res.render('home', { featuredProducts, latestAnnouncements, categoryTiles, heroSlides });
   } catch (err) {
     next(err);
   }
