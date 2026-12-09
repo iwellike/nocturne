@@ -22,7 +22,10 @@
           <a href="/admin">Admin Panel</a>
         <% } %>
         <% if (isAuth) { %>
-          <span>Merhaba, <%= fullname %></span>
+          <!-- Madde 6: "Siparişlerim" sadece admin onayladığı üyelere açılır -->
+          <% if (approved) { %><a href="/siparislerim">Siparişlerim</a><% } %>
+          <a href="/kullanici/<%= userSlug %>">Merhaba, <%= fullname %></a>
+          <% if (!approved) { %><span class="error-text" style="font-size: 0.65rem;">(onay bekliyor)</span><% } %>
           <form class="inline-form" action="/cikis" method="POST">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <button class="btn btn-ghost" type="submit">Çıkış</button>

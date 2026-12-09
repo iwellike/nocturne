@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: profileUser.name }) %>
+
+<h1 class="page-title"><%= profileUser.name %></h1>
+
+<div class="card" style="padding: 1.2rem 1.4rem; max-width: 420px;">
+  <p>
+    <strong>Rol:</strong>
+    <%= profileUser.role === 'admin' ? 'Admin' : (profileUser.approved ? 'Onaylı Üye' : 'Onay Bekliyor') %>
+  </p>
+  <p><strong>Üye olma tarihi:</strong> <%= profileUser.createdAt.toLocaleDateString('tr-TR') %></p>
+</div>
+
+<%- include('../partials/footer') %>

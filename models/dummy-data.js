@@ -6,6 +6,7 @@ const bcrypt = require('bcrypt');
 const slugify = require('slugify');
 const { User, Category, Product, Announcement, GalleryImage, Faq, SiteStat } = require('./index');
 const buildMotifSvg = require('../helpers/motifSvg');
+const { options: slugOptions } = require('../helpers/slug');
 
 const UPLOAD_ROOT = path.join(__dirname, '..', 'public', 'uploads');
 
@@ -80,21 +81,23 @@ async function seed() {
 
   await SiteStat.create({ totalVisits: 0 });
 
+  // Madde 6: 3 örnek üye - admin, onaylı üye (daha fazla menü görür) ve onay bekleyen üye.
   await User.bulkCreate([
-    { name: 'Nocturne Admin', email: 'admin@nocturne.local', password: await bcrypt.hash('Admin123!', 10), role: 'admin' },
-    { name: 'Elif Karanlık', email: 'uye@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member' },
+    { name: 'Nocturne Admin', slug: 'nocturne-admin', email: 'admin@nocturne.local', password: await bcrypt.hash('Admin123!', 10), role: 'admin', approved: true },
+    { name: 'Elif Karanlık', slug: 'elif-karanlik', email: 'uye@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member', approved: true },
+    { name: 'Deniz Bekleyen', slug: 'deniz-bekleyen', email: 'onaysiz@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member', approved: false },
   ]);
 
   const categories = await Category.bulkCreate(
     // slugify "&" karakterini varsayılan olarak İngilizce "and"e çeviriyor (ör. "kitap-and-grimoire");
     // Türkçe bir sitede bu garip durduğundan slug üretmeden önce "&"yı "ve" ile değiştiriyoruz.
-    CATEGORY_DEFS.map((c) => ({ name: c.name, slug: slugify(c.name.replace(/&/g, 've'), { lower: true, strict: true }) }))
+    CATEGORY_DEFS.map((c) => ({ name: c.name, slug: slugify(c.name.replace(/&/g, 've'), slugOptions) }))
   );
   const categoryIdByName = Object.fromEntries(categories.map((c) => [c.name, c.id]));
 
   await Product.bulkCreate(
     PRODUCT_DEFS.map(([categoryName, title, description, price, stock, motif]) => {
-      const slug = slugify(title, { lower: true, strict: true });
+      const slug = slugify(title, slugOptions);
       return {
         title,
         slug,
@@ -109,14 +112,14 @@ async function seed() {
 
   await Announcement.bulkCreate(
     ANNOUNCEMENT_DEFS.map(([title, body, motif]) => {
-      const slug = slugify(title, { lower: true, strict: true });
+      const slug = slugify(title, slugOptions);
       return { title, slug, body, image: writePlaceholder('announcements', slug, title, motif) };
     })
   );
 
   await GalleryImage.bulkCreate(
     GALLERY_DEFS.map(([album, title, motif]) => {
-      const slug = slugify(`${album}-${title}`, { lower: true, strict: true });
+      const slug = slugify(`${album}-${title}`, slugOptions);
       return { album, title, image: writePlaceholder('gallery', slug, title, motif) };
     })
   );

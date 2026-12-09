@@ -1,0 +1,27 @@
+<%- include('../partials/admin-head', { title: 'Admin - Üyeler' }) %>
+
+<h1 class="page-title">Üyeler</h1>
+
+<table>
+  <thead><tr><th>Ad</th><th>E-posta</th><th>Durum</th><th></th></tr></thead>
+  <tbody>
+    <% users.forEach(u => { %>
+      <tr>
+        <td><a href="/kullanici/<%= u.slug %>"><%= u.name %></a></td>
+        <td><%= u.email %></td>
+        <td><%= u.approved ? 'Onaylı' : 'Onay Bekliyor' %></td>
+        <td>
+          <% if (!u.approved) { %>
+            <form class="inline-form" action="/admin/uyeler/<%= u.id %>/onayla" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn" type="submit">Onayla</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+    <% if (users.length === 0) { %><tr><td colspan="4">Henüz üye yok.</td></tr><% } %>
+  </tbody>
+</table>
+
+<%- include('../partials/admin-foot') %>

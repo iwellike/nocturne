@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const { User } = require('../models');
+const { uniqueSlug } = require('../helpers/slug');
 
 exports.getLogin = (req, res) => {
   res.render('auth/login', { next: req.query.next || '/', error: null });
@@ -38,7 +39,9 @@ exports.postRegister = async (req, res, next) => {
       return res.render('auth/register', { error: 'Bu e-posta zaten kayıtlı.', values: { name, email } });
     }
     const hashed = await bcrypt.hash(password, 10); // Madde: şifreler asla düz metin saklanmaz
-    const user = await User.create({ name, email, password: hashed, role: 'member' });
+    // Madde 6: yeni üye admin onaylayana kadar approved:false kalır (model varsayılanı).
+    const slug = await uniqueSlug(User, name);
+    const user = await User.create({ name, email, password: hashed, role: 'member', slug });
     req.session.isAuth = true;
     req.session.user = { id: user.id, name: user.name, role: user.role };
     res.redirect('/');

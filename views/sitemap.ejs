@@ -3,10 +3,15 @@
 <h1 class="page-title">Site Haritası</h1>
 <p>Arama motorları için <a href="/sitemap.xml">/sitemap.xml</a> adresi de mevcuttur.</p>
 
-<ul>
-  <% urls.forEach(url => { %>
-    <li><a href="<%= url %>"><%= url %></a></li>
-  <% }) %>
-</ul>
+<% sections.forEach(section => { %>
+  <% if (section.items.length > 0) { %>
+    <h2 style="margin-top: 2rem;"><%= section.title %></h2>
+    <ul class="sitemap-list">
+      <% section.items.forEach(item => { %>
+        <li><a href="<%= item.path %>"><%= item.label %></a></li>
+      <% }) %>
+    </ul>
+  <% } %>
+<% }) %>
 
 <%- include('partials/footer') %>

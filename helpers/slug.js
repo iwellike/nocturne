@@ -27,4 +27,4 @@ async function uniqueSlug(Model, text, excludeId = null) {
   }
 }
 
-module.exports = { uniqueSlug };
+module.exports = { uniqueSlug, options };

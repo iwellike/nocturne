@@ -355,6 +355,9 @@ th { color: var(--gold); font-family: 'Press Start 2P', monospace; font-size: 0.
   .hero-title { line-height: 1.7; }
 }
 
+/* --- Site haritası: bölümlere ayrılmış link listesi --- */
+.sitemap-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.4rem 1rem; list-style: none; padding: 0; }
+
 /* --- Admin paneli: startbootstrap-simple-sidebar iskeleti, piksel temasıyla kaplı --- */
 #wrapper { display: flex; min-height: 100vh; }
 

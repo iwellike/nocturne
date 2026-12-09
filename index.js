@@ -29,6 +29,7 @@ app.use(visitorCounter, onlineTracker);
 
 app.use(require('./routes/index'));
 app.use(require('./routes/auth'));
+app.use(require('./routes/account'));
 app.use(require('./routes/cart'));
 app.use(require('./routes/product'));
 app.use(require('./routes/announcement'));
