@@ -9,6 +9,19 @@
   <% }) %>
 </div>
 
+<div class="list-toolbar">
+  <span><%= products.length %> ürün bulundu</span>
+  <form method="GET" action="/urunler" class="sort-form">
+    <% if (activeCategory) { %><input type="hidden" name="kategori" value="<%= activeCategory.slug %>"><% } %>
+    <label for="sirala">Sırala:</label>
+    <select id="sirala" name="sirala" onchange="this.form.submit()">
+      <% Object.entries(sortOptions).forEach(([key, opt]) => { %>
+        <option value="<%= key %>" <%= sort === key ? 'selected' : '' %>><%= opt.label %></option>
+      <% }) %>
+    </select>
+  </form>
+</div>
+
 <div class="grid">
   <% products.forEach(p => { %>
     <a class="card" href="/urun/<%= p.slug %>">

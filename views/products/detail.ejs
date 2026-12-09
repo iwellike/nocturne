@@ -1,13 +1,22 @@
 <%- include('../partials/header', { title: product.title }) %>
 
 <div class="detail-grid">
-  <img src="<%= product.image %>" alt="<%= product.title %>" style="border: 1px solid var(--border);">
+  <div class="card-media" style="border: 3px solid var(--border);">
+    <img src="<%= product.image %>" alt="<%= product.title %>">
+    <% if (product.stock > 0 && product.stock <= 3) { %>
+      <span class="badge badge-low">Tükeniyor</span>
+    <% } else if (Date.now() - new Date(product.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000) { %>
+      <span class="badge badge-new">Yeni</span>
+    <% } %>
+  </div>
   <div>
-    <h1><%= product.title %></h1>
-    <p><a href="/urunler?kategori=<%= product.Category.slug %>"><%= product.Category.name %></a></p>
+    <a class="btn btn-ghost" style="font-size: 0.6rem; padding: 0.4rem 0.7rem;" href="/urunler?kategori=<%= product.Category.slug %>"><%= product.Category.name %></a>
+    <h1 style="margin-top: 0.8rem;"><%= product.title %></h1>
+    <p class="price" style="font-size: 1.8rem;"><%= product.price %> TL</p>
+    <p style="color: <%= product.stock > 0 ? 'var(--text-dim)' : 'var(--blood-bright)' %>;">
+      <%= product.stock > 0 ? product.stock + ' adet stokta' : 'Stokta yok' %>
+    </p>
     <p><%= product.description %></p>
-    <p class="price" style="font-size: 1.6rem;"><%= product.price %> TL</p>
-    <p><%= product.stock > 0 ? product.stock + ' adet stokta' : 'Stokta yok' %></p>
 
     <% if (product.stock > 0) { %>
       <!-- Sepete ekleme bir veri değişikliği olduğundan GET link değil POST form -->
@@ -15,7 +24,7 @@
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label for="quantity">Adet</label>
         <input id="quantity" type="number" name="quantity" value="1" min="1" max="<%= product.stock %>">
-        <button class="btn" type="submit">Sepete Ekle</button>
+        <button class="btn" type="submit" style="width: 100%;">Sepete Ekle</button>
       </form>
     <% } %>
   </div>

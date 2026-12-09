@@ -5,6 +5,13 @@ const { uniqueSlug } = require('../helpers/slug');
 
 // --- Ziyaretçi/üye tarafı ---
 
+// Killstar/Disturbia referansındaki "Sort by" araç çubuğu
+const SORT_OPTIONS = {
+  yeni: { label: 'En Yeni', order: [['createdAt', 'DESC']] },
+  'fiyat-artan': { label: 'Fiyat: Düşükten Yükseğe', order: [['price', 'ASC']] },
+  'fiyat-azalan': { label: 'Fiyat: Yüksekten Düşüğe', order: [['price', 'DESC']] },
+};
+
 exports.list = async (req, res, next) => {
   try {
     const categories = await Category.findAll({ order: [['name', 'ASC']] });
@@ -15,8 +22,9 @@ exports.list = async (req, res, next) => {
       activeCategory = categories.find((c) => c.slug === req.query.kategori);
       if (activeCategory) where.categoryId = activeCategory.id;
     }
-    const products = await Product.findAll({ where, order: [['createdAt', 'DESC']] });
-    res.render('products/list', { products, categories, activeCategory });
+    const sort = SORT_OPTIONS[req.query.sirala] ? req.query.sirala : 'yeni';
+    const products = await Product.findAll({ where, order: SORT_OPTIONS[sort].order });
+    res.render('products/list', { products, categories, activeCategory, sort, sortOptions: SORT_OPTIONS });
   } catch (err) {
     next(err);
   }

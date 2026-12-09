@@ -122,8 +122,11 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   gap: 1.1rem;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 1.15rem;
+  font-size: 0.95rem;
 }
+
+/* Disturbia/Killstar referansındaki ince harf aralıklı büyük harf navigasyon */
+.nav-links a { text-transform: uppercase; letter-spacing: 0.05em; }
 
 .nav-links a.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
 
@@ -203,6 +206,61 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   letter-spacing: 0.1em;
   color: var(--text-dim);
   font-size: 1.3rem;
+}
+
+/* --- Killstar/Disturbia referansındaki liste araç çubuğu (sonuç sayısı + sırala) --- */
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 0.7rem 0;
+  margin-bottom: 1.5rem;
+  color: var(--text-dim);
+}
+.sort-form { display: flex; align-items: center; gap: 0.5rem; }
+.sort-form select {
+  background: var(--bg-panel);
+  color: var(--text);
+  border: 2px solid var(--border);
+  padding: 0.3rem 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.05rem;
+}
+
+/* --- Killstar "Shop by Category" referansı: görsel + ortalanmış büyük başlık kutucuğu --- */
+.category-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+.category-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--card);
+  border: 3px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.category-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%);
+}
+.category-tile:hover { border-color: var(--blood-bright); }
+.category-tile span {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0.8rem;
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.72rem;
+  color: var(--bone);
+  text-shadow: 2px 2px 0 #000;
 }
 
 /* --- Kartlar / grid --- */
@@ -345,6 +403,7 @@ th { color: var(--gold); font-family: 'Press Start 2P', monospace; font-size: 0.
 .footer-col h3 { font-family: 'Press Start 2P', monospace; font-size: 0.75rem; color: var(--gold); margin: 0 0 0.6rem; }
 .footer-col a { display: block; color: var(--text); margin-bottom: 0.4rem; }
 .footer-col a:hover { color: var(--blood-bright); }
+.footer-tagline { font-size: 0.95rem; }
 .footer-copy { margin-top: 0.4rem; }
 
 .retro-counters { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }

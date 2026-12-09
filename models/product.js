@@ -2,7 +2,7 @@ const { DataTypes } = require('sequelize');
 const db = require('../data/db');
 
 // "Ürün" = karanlık sanat & koleksiyon eşyası (poster, vinil, figür, kitap...)
-const Product = db.define('product', {
+const Product = db.define('Product', {
   title: { type: DataTypes.STRING, allowNull: false },
   // Madde 8 (Slugify): "/urun/sac-orgulu-kazak" örneğindeki gibi SEO dostu adres için
   slug: { type: DataTypes.STRING, allowNull: false, unique: true },

@@ -8,7 +8,16 @@
 </div>
 <div class="pixel-divider" aria-hidden="true" style="margin-bottom: 1.6rem;"></div>
 
-<h2>Son Eklenen Ürünler</h2>
+<h2>Kategoriye Göre Keşfet</h2>
+<div class="category-tiles">
+  <% categoryTiles.forEach(c => { %>
+    <a class="category-tile" href="/urunler?kategori=<%= c.slug %>" style="background-image: url('<%= c.image %>');">
+      <span><%= c.name %></span>
+    </a>
+  <% }) %>
+</div>
+
+<h2 style="margin-top: 2.5rem;">Son Eklenen Ürünler</h2>
 <div class="grid">
   <% featuredProducts.forEach(p => { %>
     <a class="card" href="/urun/<%= p.slug %>">

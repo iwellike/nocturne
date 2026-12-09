@@ -7,7 +7,7 @@
 const { DataTypes } = require('sequelize');
 const db = require('../data/db');
 
-const User = db.define('user', {
+const User = db.define('User', {
   name: { type: DataTypes.STRING, allowNull: false },
   // Madde 8 (Slugify): herkese açık profil sayfası için (/kullanici/:slug)
   slug: { type: DataTypes.STRING, allowNull: false, unique: true },
