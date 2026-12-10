@@ -1,26 +1,27 @@
-/* Madde 10 (Tasarım, Düzen, Emek): hazır bir UI kiti kullanmak yerine özgün bir tema
-   yazıldı. Yön: "modern karanlık + piksel sanatı" - 2000'lerin maksimalist/dağınık
-   Y2K süslemelerinden (damla, dantel, örümcek ağı) vazgeçilip onun yerine temiz,
-   düzenli bir ızgara + retro piksel-oyun arayüzü diline (keskin köşeler, piksel
-   fontlar, "pencere başlık çubuğu" kartlar, tarama çizgisi dokusu) geçildi.
-   Fontlar: "Press Start 2P" başlık/marka/buton için klasik 8-bit görünüm,
-   "VT323" gövde metninde okunaklı bir terminal/piksel hissi veriyor. */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+/* Madde 10 (Tasarım, Düzen, Emek): Killstar/Disturbia gibi gotik moda sitelerinin
+   görsel dili referans alındı - beyaz zemin, ince büyük harf navigasyon, hafif
+   serif başlıklar, siyah footer. Kendi orijinal kodumuzla yeniden kuruldu (başka
+   bir markanın gerçek CSS/görselleri kullanılmadı); fotoğraflar yerine kendi
+   ürettiğimiz nötr SVG motifler duruyor, gerçek fotoğraflar eklenince kolayca
+   değişir. "piksel" tema daha sonra katman olarak eklenecek - şimdilik devre dışı. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
 
 :root {
-  --bg: #0a0810;
-  --bg-panel: #15101c;
-  --card: #1a1424;
-  --border: #35283e;
-  --blood: #c81e32;
-  --blood-bright: #f0394f;
-  --blood-dark: #6b0f1c;
-  --gold: #e8c547;
-  --bone: #ece6e0;
-  --text: #e4dfe6;
-  --text-dim: #8d8396;
+  --bg: #ffffff;
+  --bg-panel: #f5f5f3;
+  --card: #f2f2f0;
+  --border: #e3e2de;
+  --blood: #111111;
+  --blood-bright: #b02a2a;
+  --blood-dark: #000000;
+  --gold: #b02a2a;
+  --bone: #ffffff;
+  --text: #111111;
+  --text-dim: #6b6b68;
+  --footer-bg: #111111;
+  --footer-text: #dcdcd0;
   --radius: 0px;
-  --cut: 8px;
+  --cut: 0px;
 }
 
 * { box-sizing: border-box; }
@@ -28,160 +29,134 @@
 body {
   margin: 0;
   background-color: var(--bg);
-  /* İnce piksel ızgara dokusu: düz/smooth bir modern zemin yerine "piksel tuvali"
-     hissi veren çok hafif bir kılavuz çizgisi deseni - tamamen CSS, asset yok. */
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 8px 8px;
   color: var(--text);
-  font-family: 'VT323', 'Courier New', monospace;
-  font-size: 22px;
-  line-height: 1.5;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-/* CRT tarama çizgisi (scanline) efekti: tüm sayfanın üstünde sabit, tıklamayı
-   engellemeyen ince yatay çizgiler - retro ekran hissini güçlendiriyor. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 80;
-  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
-  mix-blend-mode: multiply;
-}
-
 h1, h2, h3 {
-  font-family: 'Press Start 2P', monospace;
-  letter-spacing: 0.02em;
-  color: var(--gold);
-  line-height: 1.6;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  line-height: 1.3;
 }
-h1 { font-size: 1.3rem; }
-h2 { font-size: 1rem; }
-h3 { font-size: 0.85rem; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
 
-a { color: var(--blood-bright); text-decoration: none; }
-a:hover { color: var(--gold); text-decoration: underline; }
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--blood-bright); text-decoration: underline; }
 
-img { max-width: 100%; display: block; image-rendering: pixelated; }
+img { max-width: 100%; display: block; }
 
-/* Piksel-sanatında yuvarlak köşe olmaz: köşeleri "merdiven" şeklinde kesen bu
-   clip-path, border-radius'un keskin/piksel karşılığı. Kartlarda, panellerde ve
-   butonlarda tekrar kullanılıyor. */
-.pixel-corners {
-  clip-path: polygon(
-    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
-  );
-}
+/* Eski piksel-kesik-köşe efekti artık devre dışı (düz dikdörtgen); class'ı view'larda
+   bırakıldı ki ileride "piksel tema" katmanı eklenince tekrar kullanılabilsin. */
+.pixel-corners { clip-path: none; }
 
-/* --- Piksel ayraç: döngüsel kare bloklardan oluşan sade bölüm çizgisi
-   (eski damla/dantel süslemelerinin yerini alan, "daha modern" sade karşılığı) --- */
-.pixel-divider {
-  height: 6px;
-  background-image: repeating-linear-gradient(to right, var(--blood) 0 6px, transparent 6px 12px);
-}
+/* --- İnce bölüm ayracı --- */
+.pixel-divider { height: 1px; background: var(--border); }
 
 /* --- Üst menü --- */
 .site-header {
-  background: #070509;
-  border-bottom: 3px solid var(--border);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 20;
 }
 
 .nav {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.2rem;
+  padding: 1rem 1.2rem;
   flex-wrap: wrap;
   gap: 0.8rem;
 }
 
 .brand {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 1.1rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
   margin: 0;
-  color: var(--bone);
+  color: var(--text);
   letter-spacing: 0.02em;
 }
 .brand span { color: var(--blood-bright); }
 
 .nav-links {
   display: flex;
-  gap: 1.1rem;
+  gap: 1.3rem;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
 }
 
-/* Disturbia/Killstar referansındaki ince harf aralıklı büyük harf navigasyon */
-.nav-links a { text-transform: uppercase; letter-spacing: 0.05em; }
+/* Killstar/Disturbia referansındaki ince harf aralıklı büyük harf navigasyon */
+.nav-links a { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; color: var(--text); }
+.nav-links a:hover { color: var(--blood-bright); text-decoration: none; }
 
-.nav-links a.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
+.nav-links a.active { color: var(--blood-bright); border-bottom: 2px solid var(--blood-bright); }
 
 .nav-badge {
-  background: var(--blood);
-  color: var(--bone);
+  background: var(--blood-bright);
+  color: #fff;
+  border-radius: 50%;
   padding: 0.05rem 0.4rem;
-  font-size: 0.75rem;
-  margin-left: 0.2rem;
-  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  margin-left: 0.3rem;
 }
 
 /* --- Ortak layout --- */
 .container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1.2rem;
+  padding: 2.4rem 1.2rem;
   flex: 1;
   width: 100%;
 }
 
-/* "Kriz raporu" tarzı başlık kartı: ince kırmızı çubuk + kalın başlık - Oreate AI
-   referansındaki sunum başlık slaytı dilinin (üst çizgi + vurgulu başlık) karşılığı.
-   Tek bir CSS değişikliği olduğu için her sayfadaki <h1 class="page-title"> otomatik
-   bu görünümü alıyor, tek tek view dosyalarına dokunmaya gerek kalmadı. */
+/* Her sayfadaki <h1 class="page-title"> için ortak başlık kalıbı: ince alt çizgi. */
 .page-title {
-  border-bottom: 3px solid var(--border);
-  padding-bottom: 0.8rem;
-  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
   position: relative;
-  padding-top: 1rem;
+  padding-top: 0;
 }
 .page-title::before {
   content: '';
   display: block;
-  width: 70px;
-  height: 6px;
-  background: var(--blood);
-  margin-bottom: 0.8rem;
+  width: 48px;
+  height: 2px;
+  background: var(--blood-bright);
+  margin-bottom: 1rem;
 }
 
 /* Üstyazı etiketi: küçük, aralıklı, soluk - başlığın üstünde kullanılır (bkz. home.ejs hero) */
 .overline {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.25em;
-  color: var(--blood-bright);
-  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.8rem;
 }
 
 .flash {
   background: var(--card);
-  border: 3px solid var(--gold);
-  color: var(--gold);
-  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood-bright);
+  color: var(--text);
+  padding: 0.9rem 1.1rem;
   margin-bottom: 1.2rem;
 }
 
@@ -197,7 +172,7 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   margin-left: -50vw;
   margin-right: -50vw;
   overflow: hidden;
-  border-bottom: 3px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .slider-track {
@@ -213,7 +188,7 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   justify-content: center;
   text-align: center;
   position: relative;
-  background-color: var(--bg-panel);
+  background-color: #1a1a1a;
   background-size: cover;
   background-position: center;
 }
@@ -222,25 +197,27 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(10,8,16,0.55), rgba(10,8,16,0.85));
+  background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55));
 }
 .slide-content { position: relative; z-index: 1; max-width: 640px; padding: 2rem 1.2rem; }
+.slide-content .overline { color: #e8e8e4; }
+.slide-content .hero-sub { color: #e8e8e4; }
 
 .slider-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(10,8,16,0.6);
-  border: 2px solid var(--border);
-  color: var(--bone);
-  font-size: 1.8rem;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  color: var(--text);
+  font-size: 1.6rem;
   line-height: 1;
   width: 2.4rem;
   height: 2.4rem;
   cursor: pointer;
   z-index: 2;
 }
-.slider-arrow:hover { border-color: var(--blood-bright); color: var(--gold); }
+.slider-arrow:hover { background: #fff; color: var(--blood-bright); }
 .slider-arrow.prev { left: 1rem; }
 .slider-arrow.next { right: 1rem; }
 
@@ -254,33 +231,33 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   z-index: 2;
 }
 .slider-dots .dot {
-  width: 0.7rem;
-  height: 0.7rem;
-  background: rgba(228,223,230,0.35);
-  border: 1px solid var(--border);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  border: none;
   cursor: pointer;
   padding: 0;
 }
-.slider-dots .dot.active { background: var(--gold); }
+.slider-dots .dot.active { background: #fff; }
 
 .hero {
   text-align: center;
   padding: 1.6rem 0 2rem;
 }
 .hero-title {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(1.4rem, 5vw, 2.6rem);
-  color: var(--bone);
-  text-shadow: 4px 4px 0 var(--blood-dark);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  color: #fff;
   margin: 0 0 0.9rem;
-  line-height: 1.5;
+  line-height: 1.1;
 }
-/* Oreate AI referansındaki iki-tonlu başlık (ör. "CRISIS" beyaz + "RESILIENCE" kırmızı) */
-.hero-accent { color: var(--blood-bright); text-shadow: 4px 4px 0 #000; }
+.hero-accent { color: var(--blood-bright); }
 .hero-sub {
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--text-dim);
-  font-size: 1.3rem;
+  font-size: 1.1rem;
 }
 
 /* --- Killstar/Disturbia referansındaki liste araç çubuğu (sonuç sayısı + sırala) --- */
@@ -290,20 +267,25 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   align-items: center;
   flex-wrap: wrap;
   gap: 0.8rem;
-  border-top: 2px solid var(--border);
-  border-bottom: 2px solid var(--border);
-  padding: 0.7rem 0;
-  margin-bottom: 1.5rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+  margin-bottom: 1.8rem;
   color: var(--text-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .sort-form { display: flex; align-items: center; gap: 0.5rem; }
 .sort-form select {
-  background: var(--bg-panel);
+  background: var(--bg);
   color: var(--text);
-  border: 2px solid var(--border);
-  padding: 0.3rem 0.5rem;
-  font-family: 'VT323', monospace;
-  font-size: 1.05rem;
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* --- Killstar "Shop by Category" referansı: görsel + ortalanmış büyük başlık kutucuğu --- */
@@ -314,7 +296,7 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   background-size: cover;
   background-position: center;
   background-color: var(--card);
-  border: 3px solid var(--border);
+  border: 1px solid var(--border);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -323,87 +305,83 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%);
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 60%);
 }
 .category-tile:hover { border-color: var(--blood-bright); }
 .category-tile span {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 0.8rem;
+  padding: 1rem 0.8rem;
   text-align: center;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.72rem;
-  color: var(--bone);
-  text-shadow: 2px 2px 0 #000;
+  font-size: 0.8rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
 /* --- Kartlar / grid --- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1.4rem;
+  gap: 1.6rem;
 }
 
 .card {
-  background: var(--card);
-  border: 3px solid var(--border);
+  background: var(--bg);
+  border: 1px solid var(--border);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: box-shadow 0.15s ease;
 }
 
-.card:hover { border-color: var(--blood-bright); }
+.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
 
-.card-media { position: relative; }
+.card-media { position: relative; background: var(--card); }
 
 .card img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-bottom: 3px solid var(--border);
+  background: var(--card);
 }
 
-/* Disturbia/Killstar referansındaki ürün etiketleri ("Selling Fast!", "New") - gerçek
-   veriden türetiliyor: az stok kaldıysa veya ürün son 14 günde eklendiyse. */
+/* Killstar referansındaki ürün etiketleri ("NEW", "% OFF") - gerçek veriden
+   türetiliyor: az stok kaldıysa veya ürün son 14 günde eklendiyse. */
 .badge {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.55rem;
-  padding: 0.35rem 0.5rem;
-  color: var(--bone);
+  top: 0.6rem;
+  left: 0.6rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  color: #fff;
   z-index: 1;
 }
-.badge-low { background: var(--blood); }
-.badge-new { background: var(--gold); color: #1a1424; }
+.badge-low { background: var(--blood-bright); }
+.badge-new { background: #111111; }
 
-.card-body { padding: 0.9rem 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-body { padding: 0.9rem 1rem 1.1rem; flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
 
-/* Kart başlığı artık tam genişlikte bir "pencere başlık çubuğu" - her kartı küçük bir
-   retro-OS penceresi gibi gösteriyor, daha düzenli/modern bir hiyerarşi veriyor. */
 .card-title {
   display: block;
-  margin: -0.9rem -1rem 0.3rem;
-  padding: 0.55rem 0.8rem;
-  background: var(--blood-dark);
-  color: var(--bone);
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.68rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
 }
 
-.price { color: var(--gold); font-size: 1.3rem; }
+.price { color: var(--text); font-size: 1rem; font-weight: 600; }
 
-/* --- Giriş/Üye Ol: Disturbia/Killstar referansındaki ortalanmış tek-kart form
-   yapısı (yuvarlak köşe yerine piksel temasının "pixel-corners" kesik köşesiyle). --- */
-.auth-wrap { display: flex; justify-content: center; padding: 2.5rem 1rem; }
+/* --- Giriş/Üye Ol: ortalanmış tek-kart form yapısı. --- */
+.auth-wrap { display: flex; justify-content: center; padding: 3rem 1rem; }
 .auth-card {
   width: 100%;
   max-width: 400px;
-  background: var(--card);
-  border: 3px solid var(--border);
-  padding: 2rem 1.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2.4rem 2rem;
   text-align: center;
 }
 .auth-card h1 { text-align: center; }
@@ -415,56 +393,58 @@ img { max-width: 100%; display: block; image-rendering: pixelated; }
 /* --- Formlar --- */
 form.stacked { display: flex; flex-direction: column; gap: 0.9rem; max-width: 480px; }
 
-label { color: var(--text-dim); font-size: 1.05rem; }
+label { color: var(--text-dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
 input, textarea, select {
-  background: var(--bg-panel);
-  border: 3px solid var(--border);
+  background: var(--bg);
+  border: 1px solid var(--border);
   color: var(--text);
-  padding: 0.5rem 0.7rem;
+  padding: 0.6rem 0.7rem;
   font-family: inherit;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 
-input:focus, textarea:focus, select:focus { outline: none; border-color: var(--blood-bright); }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--text); }
 
-/* Klasik 8-bit buton: yumuşak gölge/geçiş yerine sert/dik bir "kabartma" kenarlığı,
-   basılınca (active) kenarlık ters dönüp butonu "basılmış" gösteriyor. */
+/* Killstar referansındaki düz, büyük harf, dolgun siyah buton. */
 .btn {
   display: inline-block;
   background: var(--blood);
-  color: var(--bone);
+  color: #fff;
   border: none;
-  padding: 0.6rem 1.2rem;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.7rem;
+  padding: 0.75rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: inset -4px -4px 0 0 var(--blood-dark), inset 4px 4px 0 0 #ff6b7d;
 }
 
 .btn:hover { background: var(--blood-bright); text-decoration: none; }
-.btn:active { box-shadow: inset 4px 4px 0 0 var(--blood-dark), inset -4px -4px 0 0 #ff6b7d; }
-.btn-ghost { background: var(--bg-panel); color: var(--text); box-shadow: inset -4px -4px 0 0 #000, inset 4px 4px 0 0 var(--border); }
-.btn-danger { background: var(--blood-dark); box-shadow: inset -4px -4px 0 0 #2e0710, inset 4px 4px 0 0 var(--blood); }
+.btn:active { opacity: 0.85; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--text); }
+.btn-ghost:hover { background: var(--text); color: #fff; }
+.btn-danger { background: var(--blood-bright); }
 
 .inline-form { display: inline; }
 
 /* --- Tablo (admin) --- */
 table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
-th, td { border-bottom: 2px solid var(--border); padding: 0.6rem 0.5rem; text-align: left; }
-th { color: var(--gold); font-family: 'Press Start 2P', monospace; font-size: 0.65rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 0.7rem 0.6rem; text-align: left; }
+th { color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
 
 .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-.stat-box { background: var(--card); border: 3px solid var(--border); padding: 1.1rem; text-align: center; }
-.stat-box .num { font-size: 1.8rem; color: var(--gold); display: block; font-family: 'VT323', monospace; font-weight: bold; }
+.stat-box { background: var(--card); border: 1px solid var(--border); padding: 1.2rem; text-align: center; }
+.stat-box .num { font-size: 1.8rem; color: var(--text); display: block; font-weight: 700; }
 
 /* --- Footer + retro ziyaretçi sayacı (Madde 2/3) --- */
 .site-footer {
-  border-top: 3px solid var(--border);
+  background: var(--footer-bg);
+  color: var(--footer-text);
   text-align: center;
-  padding: 1.2rem;
-  color: var(--text-dim);
-  font-size: 1rem;
+  padding: 2.4rem 1.2rem 1.6rem;
+  font-size: 0.9rem;
 }
 
 .footer-cols {
@@ -473,106 +453,98 @@ th { color: var(--gold); font-family: 'Press Start 2P', monospace; font-size: 0.
   gap: 3rem;
   flex-wrap: wrap;
   text-align: left;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
 }
-.footer-col h3 { font-family: 'Press Start 2P', monospace; font-size: 0.75rem; color: var(--gold); margin: 0 0 0.6rem; }
-.footer-col a { display: block; color: var(--text); margin-bottom: 0.4rem; }
-.footer-col a:hover { color: var(--blood-bright); }
-.footer-tagline { font-size: 0.95rem; }
-.footer-copy { margin-top: 0.4rem; }
+.footer-col h3 { font-family: 'Inter', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; margin: 0 0 0.8rem; font-weight: 600; }
+.footer-col a { display: block; color: var(--footer-text); margin-bottom: 0.5rem; font-size: 0.9rem; }
+.footer-col a:hover { color: #fff; }
+.footer-tagline { font-size: 0.85rem; opacity: 0.8; }
+.footer-copy { margin-top: 0.6rem; opacity: 0.6; font-size: 0.8rem; }
 
-.retro-counters { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.retro-counters { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 
 .retro-counter {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #050505;
-  border: 2px solid var(--gold);
-  padding: 0.3rem 0.7rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 0.35rem 0.8rem;
 }
 
-.retro-counter .label { font-size: 0.6rem; color: var(--text-dim); font-family: 'Press Start 2P', monospace; }
+.retro-counter .label { font-size: 0.7rem; color: var(--footer-text); text-transform: uppercase; letter-spacing: 0.06em; }
 
 .retro-counter .digits {
-  color: #ffcf6b;
-  text-shadow: 0 0 6px #ffcf6b;
-  letter-spacing: 2px;
-  font-size: 1.2rem;
-  font-family: 'VT323', monospace;
+  color: #fff;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .pulse-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--blood-bright);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3fcf6b;
   display: inline-block;
-  animation: pulse 1.2s steps(2) infinite;
+  animation: pulse 1.2s ease-in-out infinite;
 }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  50% { opacity: 0.3; }
 }
 
-/* --- Özel piksel kaydırma çubuğu (Chrome/Edge) --- */
-::-webkit-scrollbar { width: 14px; }
-::-webkit-scrollbar-track { background: var(--bg-panel); }
-::-webkit-scrollbar-thumb { background: var(--blood-dark); border: 3px solid var(--bg-panel); }
-::-webkit-scrollbar-thumb:hover { background: var(--blood); }
-
 /* --- Responsive (telefon/tablet) --- */
-.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; }
 
 @media (max-width: 768px) {
-  .container { padding: 1.2rem 0.9rem; }
+  .container { padding: 1.6rem 0.9rem; }
   .nav { flex-direction: column; align-items: flex-start; }
   .detail-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
-  body { font-size: 20px; }
   .grid { grid-template-columns: 1fr; }
-  .hero-title { line-height: 1.7; }
 }
 
 /* --- Site haritası: bölümlere ayrılmış link listesi --- */
 .sitemap-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.4rem 1rem; list-style: none; padding: 0; }
 
-/* --- Admin paneli: startbootstrap-simple-sidebar iskeleti, piksel temasıyla kaplı --- */
+/* --- Admin paneli: startbootstrap-simple-sidebar iskeleti, koyu sidebar + açık içerik --- */
 #wrapper { display: flex; min-height: 100vh; }
 
 #sidebar-wrapper {
   width: 230px;
   flex-shrink: 0;
-  background: var(--bg-panel);
-  border-right: 3px solid var(--border);
+  background: #111111;
   overflow: hidden;
   transition: width 0.15s ease, opacity 0.15s ease;
 }
-body.sb-sidenav-toggled #sidebar-wrapper { width: 0; opacity: 0; border-right: 0; }
+body.sb-sidenav-toggled #sidebar-wrapper { width: 0; opacity: 0; }
 
 .sidebar-heading {
-  padding: 1.2rem 1rem;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.8rem;
-  color: var(--bone);
-  border-bottom: 3px solid var(--border);
-  line-height: 1.6;
+  padding: 1.4rem 1.2rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  line-height: 1.5;
 }
 .sidebar-heading span { color: var(--blood-bright); }
 
 .sidebar-nav { display: flex; flex-direction: column; }
 .sidebar-nav a {
-  padding: 0.8rem 1rem;
-  color: var(--text);
-  border-bottom: 1px solid var(--border);
-  font-family: 'VT323', monospace;
-  font-size: 1.1rem;
+  padding: 0.8rem 1.2rem;
+  color: #dcdcd0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
-.sidebar-nav a:hover, .sidebar-nav a.active { background: var(--card); color: var(--gold); text-decoration: none; }
+.sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(255,255,255,0.06); color: #fff; text-decoration: none; }
 
-#page-content-wrapper { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#page-content-wrapper { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
 
 .admin-topbar {
   display: flex;
@@ -580,13 +552,13 @@ body.sb-sidenav-toggled #sidebar-wrapper { width: 0; opacity: 0; border-right: 0
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 0.8rem 1.4rem;
-  border-bottom: 3px solid var(--border);
-  background: var(--bg-panel);
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
-.admin-topbar .nav-links { display: flex; align-items: center; gap: 1rem; font-size: 0.95rem; }
+.admin-topbar .nav-links { display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; }
 
-.admin-main { padding: 1.6rem; flex: 1; }
+.admin-main { padding: 1.8rem; flex: 1; }
 
 @media (max-width: 768px) {
   #sidebar-wrapper { position: fixed; z-index: 10; height: 100%; }
