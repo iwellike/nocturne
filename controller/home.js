@@ -51,7 +51,11 @@ exports.home = async (req, res, next) => {
       });
     }
 
-    res.render('home', { featuredProducts, latestAnnouncements, categoryTiles, heroSlides });
+    // TemplateMo Parallax Starter referansındaki "stats-row" bölümü - gerçek site
+    // sayılarıyla (ürün/kategori sayısı), uydurma "150+ proje" gibi bir şey değil.
+    const [productCount, categoryCount] = await Promise.all([Product.count(), Category.count()]);
+
+    res.render('home', { featuredProducts, latestAnnouncements, categoryTiles, heroSlides, productCount, categoryCount });
   } catch (err) {
     next(err);
   }
