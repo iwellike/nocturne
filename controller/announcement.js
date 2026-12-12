@@ -1,5 +1,4 @@
-const fs = require('fs');
-const path = require('path');
+const { removeUpload } = require('../helpers/upload');
 const { Announcement } = require('../models');
 const { uniqueSlug } = require('../helpers/slug');
 
@@ -77,10 +76,8 @@ exports.remove = async (req, res, next) => {
   try {
     const announcement = await Announcement.findByPk(req.params.id);
     if (!announcement) return next();
-    if (announcement.image) {
-      fs.unlink(path.join(__dirname, '..', 'public', announcement.image), () => {});
-    }
     await announcement.destroy();
+    removeUpload(announcement.image);
     res.redirect('/admin/duyurular');
   } catch (err) {
     next(err);

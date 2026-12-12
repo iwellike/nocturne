@@ -14,7 +14,7 @@
        kapanır), Nocturne'ün piksel-sanat temasıyla kaplandı. -->
   <div class="d-flex" id="wrapper">
     <div id="sidebar-wrapper">
-      <div class="sidebar-heading">NOC<span>TURNE</span><br>Admin</div>
+      <a class="sidebar-heading" href="/admin"><img src="/art/crest.png" alt="Nocturne Yönetim"></a>
       <nav class="sidebar-nav">
         <a href="/admin">Panel</a>
         <a href="/admin/urunler">Ürünler</a>
@@ -28,7 +28,7 @@
     </div>
     <div id="page-content-wrapper">
       <nav class="admin-topbar">
-        <button class="btn btn-ghost" id="sidebarToggle" type="button">☰ Menü</button>
+        <button class="btn btn-ghost" id="sidebarToggle" aria-controls="sidebar-wrapper" aria-expanded="true" type="button">☰ Menü</button>
         <div class="nav-links">
           <a href="/">Siteye Dön</a>
           <span>Merhaba, <%= fullname %></span>

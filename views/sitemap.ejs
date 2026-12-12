@@ -7,7 +7,7 @@
   pages.items.push({label: 'Sepet', path: '/sepet'});
   if (isAuth) {
     account.splice(0, account.length, {label: 'Profilim', path: '/kullanici/' + userSlug});
-    if (approved) account.push({label: 'Siparişlerim', path: '/siparislerim'});
+    if (approved) account.push({label: 'Siparişlerim', path: '/siparislerim'}, {label: 'Yorumlarım', path: '/yorumlarim'});
     if (isAdmin) account.push({label: 'Admin Paneli', path: '/admin'});
   }
   groups.splice(1, 0, {title: 'Hesap', items: account});

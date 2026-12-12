@@ -1,0 +1,17 @@
+﻿<%- include('../partials/header', {title:'Yorumlarım'}) %>
+<h1 class="page-title">Yorumlarım</h1>
+<% if (!reviews.length) { %>
+  <p class="selection">Henüz yorumun yok. <a href="/urunler">Koleksiyonu keşfet</a></p>
+<% } %>
+<div class="grid">
+  <% reviews.forEach(review => { %>
+    <article class="card">
+      <div class="card-body">
+        <a class="card-title" href="/urun/<%= review.Product.slug %>#yorumlar"><%= review.Product.title %> ↗</a>
+        <span class="stars"><%= review.rating %> / 5 ★</span>
+        <p style="overflow-wrap:anywhere"><%= review.body %></p>
+      </div>
+    </article>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

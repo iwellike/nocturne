@@ -4,7 +4,7 @@ const path = require('path');
 const sequelize = require('./data/db');
 const seed = require('./models/dummy-data');
 const { configSession, sessionStore } = require('./middleware/config_Session');
-const { csrfUnlessMultipart, exposeCsrfToken } = require('./middleware/csrf');
+const { csrfProtection, exposeCsrfToken } = require('./middleware/csrf');
 const locals = require('./middleware/locals');
 const { visitorCounter, onlineTracker } = require('./middleware/counters');
 
@@ -23,7 +23,7 @@ app.use(configSession);
 
 // Madde 7 (CSRF) ve ortak view değişkenleri (isAuth/isAdmin/sepet sayacı) her route'tan
 // önce tek yerden kuruluyor; Madde 2/3 (ziyaretçi+online sayaç) de aynı şekilde global.
-app.use(csrfUnlessMultipart, exposeCsrfToken);
+app.use(require('./helpers/upload').parseUpload, csrfProtection, exposeCsrfToken);
 app.use(locals);
 app.use(visitorCounter, onlineTracker);
 
@@ -48,7 +48,7 @@ app.use((req, res) => {
 // diğer her şey için genel bir hata sayfası.
 app.use((err, req, res, next) => {
   if (err.code === 'EBADCSRFTOKEN') {
-    return res.status(403).render('error', { message: 'Oturumunuz zaman aşımına uğradı, sayfayı yenileyip tekrar deneyin.' });
+    return res.status(403).send('Form doğrulanamadı. Sayfayı yenileyip tekrar deneyin.');
   }
   console.error(err);
   res.status(500).render('error', { message: 'Beklenmeyen bir hata oluştu.' });

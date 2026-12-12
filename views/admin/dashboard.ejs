@@ -1,15 +1,21 @@
-<%- include('../partials/admin-head', { title: 'Admin Panel' }) %>
-
-<h1 class="page-title">Admin Panel</h1>
-
-<!-- Madde 2 ve 3: ziyaretçi sayacı ve online kullanıcı sayısı burada tek bakışta görünüyor -->
+﻿<%- include('../partials/admin-head', {title:'Yönetim'}) %>
+<header class="admin-hero">
+  <span class="overline">NOCTURNE &nbsp; / &nbsp; YÖNETİM</span>
+  <h1>Mağaza özeti</h1>
+  <a class="btn" href="/admin/urunler/yeni">+ Ürün ekle</a>
+</header>
 <div class="stat-row">
-  <div class="stat-box"><span class="num"><%= totalVisits %></span>Toplam Ziyaretçi</div>
-  <div class="stat-box"><span class="num"><%= onlineCount %></span>Şu An Online</div>
-  <div class="stat-box"><span class="num"><%= orderCount %></span>Sipariş</div>
-  <div class="stat-box"><span class="num"><%= productCount %></span>Ürün</div>
-  <div class="stat-box"><span class="num"><%= memberCount %></span>Üye</div>
-  <div class="stat-box"><span class="num"><%= pendingCount %></span>Onay Bekleyen</div>
+  <div class="stat-box"><span class="num"><%= totalVisits %></span>Toplam ziyaretçi</div>
+  <div class="stat-box"><span class="num"><%= onlineCount %></span><span class="pulse-dot"></span> Çevrim içi</div>
+  <a class="stat-box" href="/admin/siparisler"><span class="num"><%= orderCount %></span>Siparişler ↗</a>
+  <a class="stat-box" href="/admin/urunler"><span class="num"><%= productCount %></span>Ürünler ↗</a>
+  <a class="stat-box" href="/admin/uyeler"><span class="num"><%= memberCount %></span>Üyeler ↗</a>
+  <a class="stat-box" href="/admin/uyeler"><span class="num"><%= pendingCount %></span>Onay bekleyen ↗</a>
 </div>
-
+<h2>İçerik yönetimi</h2>
+<div class="admin-actions">
+  <a href="/admin/duyurular/yeni">Duyuru yaz ↗</a>
+  <a href="/admin/galeri">Galeriyi düzenle ↗</a>
+  <a href="/admin/sss">Soruları yanıtla ↗</a>
+</div>
 <%- include('../partials/admin-foot') %>

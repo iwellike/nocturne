@@ -132,6 +132,7 @@ async function seed() {
       answered: !!answer,
     }))
   );
+  await require('../data/db').transaction(require('../data/collection'));
 }
 
 module.exports = seed;

@@ -15,7 +15,7 @@ const collections = [
   ]],
 ];
 
-db.transaction(async transaction => {
+async function addCollection(transaction) {
   for (const [name, slug, description, price, items] of collections) {
     const [category] = await Category.findOrCreate({ where: { slug }, defaults: { name }, transaction });
     for (const [title, key, art] of items) {
@@ -45,4 +45,9 @@ db.transaction(async transaction => {
     await Announcement.update({ image: '/art/' + art + '.jpg' },
       { where: { image: '/uploads/announcements/' + file + '.svg' }, transaction });
   }
-}).catch(error => { console.error(error); process.exitCode = 1; }).finally(() => db.close());
+}
+
+module.exports = addCollection;
+if (require.main === module) {
+  db.transaction(addCollection).catch(error => { console.error(error); process.exitCode = 1; }).finally(() => db.close());
+}

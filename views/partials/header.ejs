@@ -14,7 +14,7 @@
     <nav class="nav">
       <a href="/" class="brand"><img src="/art/seal.svg" alt="">NOC<span>TURNE</span></a>
       <!-- Parallax Starter referansındaki mobil hamburger düğmesi -->
-      <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç/kapat">
         <span></span><span></span><span></span>
       </button>
       <div class="nav-links" id="navLinks">
@@ -29,7 +29,7 @@
         <% } %>
         <% if (isAuth) { %>
           <!-- Madde 6: "Siparişlerim" sadece admin onayladığı üyelere açılır -->
-          <% if (approved) { %><a href="/siparislerim">Siparişlerim</a><% } %>
+          <% if (approved) { %><a href="/siparislerim">Siparişlerim</a> <a href="/yorumlarim">Yorumlarım</a><% } %>
           <a href="/kullanici/<%= userSlug %>">Merhaba, <%= fullname %></a>
           <% if (!approved) { %><span class="error-text" style="font-size: 0.65rem;">(onay bekliyor)</span><% } %>
           <form class="inline-form" action="/cikis" method="POST">

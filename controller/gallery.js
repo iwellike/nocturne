@@ -1,5 +1,4 @@
-const fs = require('fs');
-const path = require('path');
+const { removeUpload } = require('../helpers/upload');
 const { GalleryImage } = require('../models');
 
 // Madde 5: Resim Galerisi
@@ -40,8 +39,8 @@ exports.remove = async (req, res, next) => {
   try {
     const image = await GalleryImage.findByPk(req.params.id);
     if (!image) return next();
-    fs.unlink(path.join(__dirname, '..', 'public', image.image), () => {});
     await image.destroy();
+    removeUpload(image.image);
     res.redirect('/admin/galeri');
   } catch (err) {
     next(err);

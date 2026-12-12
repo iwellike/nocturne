@@ -15,7 +15,7 @@ test('Harita ve erişim kuralları kullanıcı rolüyle eşleşir', async () => 
       cartCount:0, tickerItems:[], csrfToken:'test', onlineCount:1, totalVisits:1,
     });
     const map = html.split('class="atlas"')[1].split('</main>')[0];
-    for (const [path, visible] of [['/admin',admin],['/siparislerim',approved],['/kullanici/deneme',isAuth],['/giris',!isAuth]]) {
+    for (const [path, visible] of [['/admin',admin],['/siparislerim',approved],['/yorumlarim',approved],['/kullanici/deneme',isAuth],['/giris',!isAuth]]) {
       assert.equal(map.includes('href="'+path+'"'), visible);
     }
     const req = {session:{isAuth,user:{role:admin?'admin':'member'}}};

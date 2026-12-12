@@ -40,6 +40,11 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
   req.body = { rating:'4',body:'<deneme>' };
   await products.review(req,res,fail);
   assert.equal(await Review.count(),1);
+  const account = require('./controller/account');
+  await account.myReviews(req,res,fail);
+  assert.match(html,/&lt;deneme&gt;/);
+  await account.myReviews({session:{user:{id:user.id+1}}},res,fail);
+  assert.doesNotMatch(html,/&lt;deneme&gt;/);
   await products.detail(req,res,fail);
   assert.match(html,/&lt;deneme&gt;/);
   assert.match(html,/★★★★/);

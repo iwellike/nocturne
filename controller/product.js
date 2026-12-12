@@ -1,5 +1,4 @@
-const fs = require('fs');
-const path = require('path');
+const { removeUpload } = require('../helpers/upload');
 const { Op } = require('sequelize');
 const { Product, Category, User, Review } = require('../models');
 const { uniqueSlug } = require('../helpers/slug');
@@ -138,9 +137,8 @@ exports.remove = async (req, res, next) => {
     // (bu route zaten router.post olarak tanımlı, bkz. routes/product.js).
     const product = await Product.findByPk(req.params.id);
     if (!product) return next();
-    const filePath = path.join(__dirname, '..', 'public', product.image);
-    fs.unlink(filePath, () => {}); // dosya zaten yoksa hata görmezden gelinir, kritik değil
     await product.destroy();
+    removeUpload(product.image);
     res.redirect('/admin/urunler');
   } catch (err) {
     next(err);

@@ -67,12 +67,13 @@ window.addEventListener('DOMContentLoaded', () => {
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
       navToggle.classList.toggle('active');
-      navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(navLinks.classList.toggle('open')));
     });
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         navToggle.classList.remove('active');
         navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
