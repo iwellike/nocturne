@@ -1,0 +1,18 @@
+﻿<%- include('../partials/header', {title:'Ayarlar'}) %>
+<%- include('menu', {active:'Ayarlar'}) %>
+<section class="member-panel">
+  <h1>Ayarlar</h1>
+  <% if (error) { %><p role="alert" class="error-text"><%= error %></p><% } %>
+  <% if (saved) { %><p role="status">Değişikliklerin kaydedildi.</p><% } %>
+  <form class="stacked" method="post" action="/hesabim/ayarlar">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="display-name">Görünen ad</label>
+    <input id="display-name" name="name" value="<%= fullname %>" autocomplete="name" required maxlength="80">
+    <label for="current-password">Mevcut şifre</label>
+    <input id="current-password" type="password" name="current" autocomplete="current-password" required>
+    <label for="new-password">Yeni şifre (isteğe bağlı)</label>
+    <input id="new-password" type="password" name="replacement" autocomplete="new-password" minlength="8" placeholder="Değiştirmek istemiyorsan boş bırak">
+    <button type="submit" class="btn">Kaydet</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

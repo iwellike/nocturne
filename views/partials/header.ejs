@@ -24,18 +24,8 @@
         <a href="/sss">S.S.S.</a>
         <a href="/site-haritasi">Site Haritası</a>
         <a id="cart-link" href="/sepet">Sepet<% if (cartCount > 0) { %><span class="nav-badge"><%= cartCount %></span><% } %></a>
-        <% if (isAdmin) { %>
-          <a href="/admin">Admin Panel</a>
-        <% } %>
         <% if (isAuth) { %>
-          <!-- Madde 6: "Siparişlerim" sadece admin onayladığı üyelere açılır -->
-          <% if (approved) { %><a href="/siparislerim">Siparişlerim</a> <a href="/yorumlarim">Yorumlarım</a><% } %>
-          <a href="/kullanici/<%= userSlug %>">Merhaba, <%= fullname %></a>
-          <% if (!approved) { %><span class="error-text" style="font-size: 0.65rem;">(onay bekliyor)</span><% } %>
-          <form class="inline-form" action="/cikis" method="POST">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <button class="btn btn-ghost" type="submit">Çıkış</button>
-          </form>
+          <a class="account-link" href="/hesabim">Hesabım</a>
         <% } else { %>
           <a href="/giris">Giriş</a>
           <a href="/kayit">Üye Ol</a>
@@ -55,4 +45,9 @@
       </div>
     <% } %>
   </header>
+  <% if (isAdmin) { %>
+    <a class="admin-tab" href="/admin" aria-label="Admin panelini a?">
+      <span aria-hidden="true">?</span> Admin
+    </a>
+  <% } %>
   <main class="container">

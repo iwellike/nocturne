@@ -18,8 +18,7 @@
       <div class="footer-col">
         <h3>Hesabım</h3>
         <% if (isAuth) { %>
-          <a href="/kullanici/<%= userSlug %>">Profilim</a>
-          <% if (approved) { %><a href="/siparislerim">Siparişlerim</a> <a href="/yorumlarim">Yorumlarım</a><% } %>
+          <a href="/hesabim">Profilim</a>
           <% if (isAdmin) { %><a href="/admin">Admin Panel</a><% } %>
         <% } else { %>
           <a href="/giris">Giriş</a>

@@ -1,3 +1,4 @@
+const bcrypt = require('bcrypt');
 const { Order, OrderItem, Product, User, Review } = require('../models');
 
 // Madde 6: onaylı üyeye açılan ekstra menü - kendi sipariş geçmişi.
@@ -36,4 +37,36 @@ exports.myReviews = async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+};
+
+exports.home = async (req, res, next) => {
+  try {
+    const member = await User.findByPk(req.session.user.id, { attributes: ['email', 'createdAt'] });
+    res.render('account/home', { member });
+  } catch (err) { next(err); }
+};
+
+exports.settings = (req, res) => {
+  const saved = !!req.session.settingsSaved;
+  delete req.session.settingsSaved;
+  res.render('account/settings', { error: null, saved });
+};
+
+exports.updateSettings = async (req, res, next) => {
+  try {
+    const { name, current, replacement = '' } = req.body;
+    const reject = error => res.status(400).render('account/settings', { error, saved:false });
+    if (typeof name !== 'string' || !name.trim() || name.trim().length > 80)
+      return reject('Görünen ad 1–80 karakter olmalı.');
+    const member = await User.findByPk(req.session.user.id);
+    if (typeof current !== 'string' || !await bcrypt.compare(current, member.password))
+      return reject('Mevcut şifre doğru değil.');
+    if (typeof replacement !== 'string' || (replacement && (replacement.length < 8 || Buffer.byteLength(replacement) > 72)))
+      return reject('Yeni şifre en az 8 karakter ve en fazla 72 bayt olmalı.');
+    if (replacement) member.password = await bcrypt.hash(replacement, 10);
+    member.name = name.trim();
+    await member.save();
+    req.session.settingsSaved = true;
+    res.redirect('/hesabim/ayarlar');
+  } catch (err) { next(err); }
 };
