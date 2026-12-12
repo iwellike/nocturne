@@ -1,8 +1,12 @@
   </main>
   <footer class="site-footer">
-    <!-- Disturbia/Killstar referansındaki çok sütunlu footer yapısı, Nocturne'ün
-         kendi gerçek linkleriyle (uydurma sosyal medya/kampanya linki eklenmedi). -->
+    <!-- Çok sütunlu footer: sol tarafta dev iki satırlık marka adı + gerçek tanıtım
+         metni, sağda gerçek sayfa/hesap linkleri (uydurma sosyal medya/kampanya yok). -->
     <div class="footer-cols">
+      <div class="footer-col footer-brand-col">
+        <p class="footer-brand">NOC<br>TURNE</p>
+        <p class="footer-tagline">Karanlık sanat, vinil, koleksiyon figürleri ve grimoire — sınırlı üretim, el yapımı.</p>
+      </div>
       <div class="footer-col">
         <h3>Sayfalar</h3>
         <a href="/urunler">Ürünler</a>
@@ -35,7 +39,6 @@
         <span class="digits"><%= String(onlineCount || 0).padStart(3, '0') %></span>
       </span>
     </div>
-    <p class="footer-tagline">Karanlık sanat, vinil, koleksiyon figürleri ve grimoire — sınırlı üretim, el yapımı.</p>
     <p class="footer-copy">&copy; <%= new Date().getFullYear() %> Nocturne — MYAZ470 Dönem Projesi</p>
   </footer>
 </body>

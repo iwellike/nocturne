@@ -36,8 +36,17 @@
         <% } %>
       </div>
     </nav>
-    <!-- Sade piksel ayracı: tekrar eden kare bloklardan oluşan ince bir şerit -
-         eski damla/dantel süslemelerinin "daha modern" ve temiz karşılığı. -->
-    <div class="pixel-divider" aria-hidden="true"></div>
+    <!-- Referans template'teki monospace kayan yazı şeridi - gerçek duyuru
+         başlıklarından (uydurma kampanya metni değil). İki kopya art arda
+         konur ki CSS animasyonu kesintisiz döngü yapsın. -->
+    <% if (tickerItems && tickerItems.length > 0) { %>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <% [1, 2].forEach(() => { %>
+            <% tickerItems.forEach(t => { %><span><%= t %></span><% }) %>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
   </header>
   <main class="container">

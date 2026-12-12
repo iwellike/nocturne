@@ -6,7 +6,7 @@
 // değişebileceği için her istekte veritabanından tazeleniyoruz (Ilmek örneğindeki
 // locals.js'in "ben = await Kullanici.findByPk(...)" kalıbıyla aynı fikir) - yoksa
 // admin onayladıktan sonra üye çıkış/giriş yapana kadar menüsü açılmaz.
-const { User } = require('../models');
+const { User, Announcement } = require('../models');
 
 module.exports = async function locals(req, res, next) {
   try {
@@ -29,6 +29,8 @@ module.exports = async function locals(req, res, next) {
     res.locals.fullname = user ? user.name : null;
     res.locals.userSlug = user ? user.slug : null;
     res.locals.cartCount = (req.session.cart || []).reduce((sum, item) => sum + item.quantity, 0);
+    // Üst menüdeki kayan yazı (ticker) şeridi için gerçek duyuru başlıkları.
+    res.locals.tickerItems = (await Announcement.findAll({ limit: 5, order: [['createdAt', 'DESC']], attributes: ['title'] })).map((a) => a.title);
     next();
   } catch (err) {
     next(err);
