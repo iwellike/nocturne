@@ -5,11 +5,11 @@
 <div class="hero-slider" id="heroSlider">
   <a class="down" href="#hikaye" aria-label="Hikayemize in">⌄</a>
   <div class="slider-track" id="sliderTrack">
-    <% heroSlides.forEach(slide => { %>
+    <% heroSlides.forEach((slide, i) => { %>
       <!-- TemplateMo Parallax Starter referansı: data-speed ile JS'teki yumuşak
            parallax kaydırma etkisi uygulanıyor (public/js/effects.js). -->
-      <div class="slide" data-speed="0.4">
-        <% if (slide.image) { %><div class="slide-bg" style="background-image: url('<%= slide.image %>');"></div><% } %>
+      <div class="slide<%= i && featuredProducts[i-1] ? ' showcase' : '' %>" data-speed="0.14">
+        <div class="slide-bg" style="background-image: url('<%= ['/art/glass.jpg', '/art/studio.jpg', '/art/roses.jpg'][i] %>');"></div>
         <div class="slide-content">
           <span class="overline"><%= slide.overline %></span>
           <% if (slide.brand) { %>
@@ -20,6 +20,12 @@
           <p class="hero-sub"><%= slide.sub %></p>
           <a class="btn" href="<%= slide.href %>" style="margin-top: 1.2rem; display: inline-block;"><%= slide.cta %></a>
         </div>
+        <% if (i && featuredProducts[i-1]) { const piece = featuredProducts[i-1]; %>
+          <a class="window-piece" href="/urun/<%= piece.slug %>">
+            <img src="<%= piece.photo %>" alt="">
+            <span>✦ &nbsp; <%= piece.title %> &nbsp; ↗</span>
+          </a>
+        <% } %>
       </div>
     <% }) %>
   </div>
@@ -65,7 +71,7 @@
       <div class="about-thumb"><img src="<%= aboutImages[0].image %>" alt="<%= aboutImages[0].title %>"></div>
     <% } %>
     <p>Nocturne, karanlık sanatı seven koleksiyonerler için kurulmuş bir atölye mağazası. Her ürün elle çizilir, basılır ya da dökülür; seri üretim yoktur, bu yüzden stoklar sınırlıdır.</p>
-    <p>Dört kategoride (karanlık sanat, vinil & müzik, koleksiyon figürleri, kitap & grimoire) küçük ama özenle seçilmiş bir koleksiyon sunuyoruz.</p>
+    <p><%= categoryCount %> kategoride, sanat baskılarından kartpostallara uzanan bir koleksiyon sunuyoruz.</p>
   </div>
   <div class="about-col">
     <% if (aboutImages[1]) { %>

@@ -1,17 +1,38 @@
-<%- include('partials/header', { title: 'Site Haritası' }) %>
-
-<h1 class="page-title">Site Haritası</h1>
-<p>Arama motorları için <a href="/sitemap.xml">/sitemap.xml</a> adresi de mevcuttur.</p>
-
-<% sections.forEach(section => { %>
-  <% if (section.items.length > 0) { %>
-    <h2 style="margin-top: 2rem;"><%= section.title %></h2>
-    <ul class="sitemap-list">
-      <% section.items.forEach(item => { %>
-        <li><a href="<%= item.path %>"><%= item.label %></a></li>
-      <% }) %>
-    </ul>
-  <% } %>
-<% }) %>
-
+﻿<%- include('partials/header', { title: 'Site Haritası' }) %>
+<%
+  const groups = sections.filter(s => s.items.length).map(s => ({ ...s, items: [...s.items] }));
+  const pages = groups[0];
+  const account = pages.items.filter(item => ['/giris','/kayit'].includes(item.path));
+  pages.items = pages.items.filter(item => !account.includes(item));
+  pages.items.push({label: 'Sepet', path: '/sepet'});
+  if (isAuth) {
+    account.splice(0, account.length, {label: 'Profilim', path: '/kullanici/' + userSlug});
+    if (approved) account.push({label: 'Siparişlerim', path: '/siparislerim'});
+    if (isAdmin) account.push({label: 'Admin Paneli', path: '/admin'});
+  }
+  groups.splice(1, 0, {title: 'Hesap', items: account});
+  groups.sort((a,b) => Number(a.title === 'Ürünler') - Number(b.title === 'Ürünler'));
+  const covers = {Sayfalar:'glass', Hesap:'velvet', Kategoriler:'hall', Duyurular:'studio', Ürünler:'roses'};
+%>
+<div class="atlas">
+  <header class="atlas-head">
+    <h1>Site Haritası</h1>
+    <a href="/sitemap.xml">XML haritasını aç ↗</a>
+  </header>
+  <div class="atlas-search">
+    <input type="search" id="map-search" aria-label="Site haritasında ara" placeholder="Sayfa, kategori veya ürün ara…" autocomplete="off">
+    <span role="status"><%= groups.reduce((n,s) => n+s.items.length,0) %> bağlantı</span>
+  </div>
+  <% groups.forEach(group => { %>
+    <section class="atlas-panel<%= group.title === 'Ürünler' ? ' atlas-wide' : '' %>">
+      <h2 style="--cover:url('/art/<%= covers[group.title] %>.jpg')"><%= group.title %><small><%= group.items.length %></small></h2>
+      <ul>
+        <% group.items.forEach(item => { %>
+          <li><a href="<%= item.path %>"><%= item.label %></a></li>
+        <% }) %>
+      </ul>
+    </section>
+  <% }) %>
+</div>
+<script src="/js/sitemap.js"></script>
 <%- include('partials/footer') %>

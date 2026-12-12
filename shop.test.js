@@ -49,7 +49,8 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
   await products.list(req,res,fail);
   assert.match(html,/data-favorite="ay-tutulmasi"/);
   await require('./controller/home').home(req,res,fail);
-  assert.match(html,/cathedral.jpg/);
+  assert.ok(html.includes('/art/glass.jpg'));
+  assert.ok(html.includes('/js/flight.js'));
   req.body = {quantity:'2'};
   await cart.add(req,res,fail);
   assert.equal(result.count,2);
