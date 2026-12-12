@@ -6,7 +6,7 @@
    "karanlık sanat" konusu ve çok sayfalı mağaza yapısı korundu, sadece tipografi/
    buton/hero bileşenleri bu şablonun gerçek CSS/JS tekniğiyle uyarlandı.
    Fotoğraflar yerine kendi ürettiğimiz nötr SVG motifler duruyor. */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
 
 :root {
   color-scheme: dark;
@@ -26,7 +26,7 @@
   --radius: 0px;
   --cut: 0px;
   --mono: 'Oswald', Arial, sans-serif;
-  --display: Georgia, 'Times New Roman', serif;
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
 * { box-sizing: border-box; }
@@ -820,7 +820,7 @@ body.sb-sidenav-toggled #sidebar-wrapper { display: none; }
   font-size: clamp(1.65rem, 5vw, 4.6rem);
   letter-spacing: .055em; line-height: 1.12; overflow-wrap: anywhere;
 }
-#heroSlider .slide:first-child .hero-title { font-size: min(10vw, 7.6rem); }
+#heroSlider .slide:first-child .hero-title { text-wrap: nowrap; }
 #heroSlider .overline { display: block; color: var(--gold); margin-bottom: 1.25rem; letter-spacing: .22em; }
 #heroSlider .hero-sub { color: var(--text); font-size: clamp(.75rem, 1.4vw, 1rem); }
 #heroSlider .btn { border-color: var(--gold); background: #210b15bf; padding: 1rem 2rem; }
@@ -922,4 +922,90 @@ table .btn { margin: .2rem 0; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .ticker-track { animation: none; }
+}
+
+/* Koleksiyon */
+[hidden] { display: none !important; }
+.brand, #heroSlider .slide:first-child .hero-title, .lost h1 {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+}
+#heroSlider .slide:first-child .hero-title { font-size: min(9.5vw, 7rem); }
+.category-tile { background-position: center; border: 1px solid var(--border); }
+.category-tile span { font: 500 1.25rem var(--display); background: linear-gradient(transparent, #0a0509ed); }
+.detail-grid .card-media { overflow: hidden; }
+.brand { display: inline-flex; align-items: center; }
+.brand img { width: 2.1rem; margin-right: .55rem; }
+#heroSlider .slide:first-child .slide-bg {
+  top: -36%; height: 172%; opacity: .94; mix-blend-mode: normal; filter: none;
+}
+#heroSlider .slide:first-child::before {
+  background: linear-gradient(#06030855,#10060cb8 54%,#09050ae6);
+  opacity: 1;
+}
+#heroSlider .slide:first-child::after {
+  content: ''; position: absolute; inset: -20% 0; pointer-events: none;
+  background: radial-gradient(circle,#ffdfa788 1px,transparent 2px) 0 0 / 163px 207px,
+              radial-gradient(circle,#e7b57366 1px,transparent 1.6px) 40px 18px / 251px 147px;
+}
+.process, .finder, .thumbs { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .8rem; }
+.process { list-style: none; padding: 0; margin: 0 0 2rem; font-family: var(--display); color: var(--gold); }
+.process li + li::before { content: '✦'; margin-right: .8rem; }
+.selection { text-align: center; margin: -2rem 0 2rem; color: var(--text-dim); }
+.finder { margin: 1rem 0; }
+.finder input[type=search] { flex: 1 1 15rem; }
+.finder input[type=number] { width: 7rem; }
+.finder .btn { padding: .6rem .9rem; }
+.finder label { cursor: pointer; }
+.piece { position: relative; min-width: 0; }
+.piece .card { height: 100%; }
+.piece .card-media { overflow: hidden; }
+.piece .card-media img { transition: transform .6s; }
+.piece .card:hover img { transform: scale(1.055); }
+.piece .card-body { position: relative; }
+.piece .card-body::after, .auth-card::before {
+  content: ''; width: .9rem; height: .9rem; position: absolute; inset: auto .45rem .45rem auto;
+  border: solid var(--gold); border-width: 0 1px 1px 0; pointer-events: none;
+}
+.auth-card { position: relative; }
+.heart, .close, #top {
+  background: #130b12ea; color: var(--gold); border: 1px solid var(--border); cursor: pointer;
+  font: 1.55rem Georgia; width: 44px; height: 44px; border-radius: 50%;
+}
+.heart { position: absolute; right: .65rem; top: .65rem; z-index: 2; }
+.heart[aria-pressed=true] { color: #ff9baf; border-color: var(--blood-bright); }
+#top { position: fixed; z-index: 10; bottom: 1.25rem; right: 1.25rem; }
+.close { float: right; }
+#toast:not(:empty) { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 30; padding: 1rem; background: var(--blood); color: white; }
+dialog { background: var(--bg-panel); border: 1px solid var(--border); color: var(--text); }
+dialog::backdrop { background: #09050ad6; backdrop-filter: blur(5px); }
+#bag { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(26rem,100%); max-width: 100%; padding: 1.6rem; }
+#bag-items p { display: flex; align-items: center; gap: .8rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+#bag-items img { width: 5rem; }
+#bag-items strong { display: block; margin: 2rem 0; color: var(--gold); }
+#zoom img { width: min(78vw,850px); max-height: 75vh; object-fit: contain; }
+.enlarge, .thumbs button { display: block; padding: 0; background: none; border: 0; cursor: zoom-in; width: 100%; }
+.thumbs { padding: .6rem; }
+.thumbs button { width: 5rem; cursor: pointer; border: 1px solid var(--border); }
+.thumbs button:hover { border-color: var(--gold); }
+blockquote { margin: 1.6rem 0; font: italic 1.3rem/1.55 var(--display); color: var(--gold); }
+details, #yorumlar { padding: 1rem 0; border-top: 1px solid var(--border); }
+summary { cursor: pointer; }
+#add-cart, #yorumlar { margin-top: 1.5rem; }
+#yorumlar { overflow-wrap: anywhere; scroll-margin-top: 8rem; }
+.stars, output, .toggle-pass { color: var(--gold); }
+.toggle-pass { align-self: end; cursor: pointer; background: none; border: 0; }
+.lost { text-align: center; padding: 4rem 0; }
+.lost img { width: 6rem; margin: auto; }
+.lost h1 { font-size: 6rem; margin: 0; }
+progress { accent-color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ember { to { transform: translateY(-12%); opacity: .5; } }
+  @keyframes entrance { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes drawer { from { transform: translateX(100%); } }
+  #heroSlider .slide:first-child::after { animation: ember 12s ease-in-out infinite alternate; }
+  .brand img, main.container:not(:has(#heroSlider)) { animation: entrance .55s ease-out; }
+  #bag[open] { animation: drawer .25s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece .card:hover img { transform: none; }
 }

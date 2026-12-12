@@ -19,6 +19,11 @@ exports.view = async (req, res, next) => {
       return { product, quantity: i.quantity, lineTotal: product ? product.price * i.quantity : 0 };
     }).filter((i) => i.product);
     const total = items.reduce((sum, i) => sum + i.lineTotal, 0);
+    if (req.query.ozet === '1') {
+      return res.json({ total, items: items.map(({ product, quantity }) => ({
+        title: product.title, photo: product.photo, quantity, price: product.price,
+      })) });
+    }
     res.render('cart', { items, total });
   } catch (err) {
     next(err);
@@ -28,11 +33,16 @@ exports.view = async (req, res, next) => {
 exports.add = async (req, res, next) => {
   try {
     const productId = Number(req.params.id);
-    const quantity = Math.max(1, Number(req.body.quantity) || 1);
+    const quantity = Number(req.body.quantity ?? 1);
     const cart = getCart(req);
     const existing = cart.find((i) => i.productId === productId);
+    const product = await Product.findByPk(productId);
+    if (!product || quantity < 1 || !Number.isSafeInteger(quantity) || quantity + (existing?.quantity || 0) > product.stock) {
+      return res.status(400).send('Sepetinizdeki miktarla birlikte stok sınırı aşılıyor.');
+    }
     if (existing) existing.quantity += quantity;
     else cart.push({ productId, quantity });
+    if (req.query.ozet === '1') return res.json({ count: cart.reduce((n, i) => n + i.quantity, 0) });
     req.session.message = 'Ürün sepete eklendi.';
     res.redirect('/sepet');
   } catch (err) {

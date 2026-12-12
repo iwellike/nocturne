@@ -1,0 +1,19 @@
+<article class="piece" data-price="<%= p.price %>" data-stock="<%= p.stock %>">
+  <a class="card" href="/urun/<%= p.slug %>">
+      <div class="card-media">
+        <img loading="lazy" src="<%= p.photo %>" alt="<%= p.title %>">
+        <% if (p.stock <= 0) { %>
+          <span class="badge badge-low">Tükendi</span>
+        <% } else if (p.stock <= 3) { %>
+          <span class="badge badge-low">Tükeniyor</span>
+        <% } else if (Date.now() - new Date(p.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000) { %>
+          <span class="badge badge-new">Yeni</span>
+        <% } %>
+      </div>
+      <div class="card-body">
+        <span class="card-title"><%= p.title %></span>
+        <span class="price"><%= p.price %> TL</span>
+      </div>
+    </a>
+  <%- include('favorite', { p }) %>
+</article>

@@ -9,8 +9,16 @@
   <% }) %>
 </div>
 
+<div class="finder" hidden>
+  <input type="search" id="search" aria-label="Ürün ara" placeholder="Koleksiyonda ara…">
+  <input type="number" id="low" min="0" aria-label="En düşük fiyat" placeholder="Min TL">
+  <input type="number" id="high" min="0" aria-label="En yüksek fiyat" placeholder="Maks TL">
+  <label><input type="checkbox" id="stock"> Stokta</label>
+  <label><input type="checkbox" id="saved"> ♡ Favorilerim</label>
+  <button type="button" class="btn btn-ghost" id="clear">Temizle</button>
+</div>
 <div class="list-toolbar">
-  <span><%= products.length %> ürün bulundu</span>
+  <span id="results" aria-live="polite"><%= products.length %> ürün bulundu</span>
   <form method="GET" action="/urunler" class="sort-form">
     <% if (activeCategory) { %><input type="hidden" name="kategori" value="<%= activeCategory.slug %>"><% } %>
     <label for="sirala">Sırala:</label>
@@ -24,20 +32,7 @@
 
 <div class="grid">
   <% products.forEach(p => { %>
-    <a class="card" href="/urun/<%= p.slug %>">
-      <div class="card-media">
-        <img src="<%= p.image %>" alt="<%= p.title %>">
-        <% if (p.stock > 0 && p.stock <= 3) { %>
-          <span class="badge badge-low">Tükeniyor</span>
-        <% } else if (Date.now() - new Date(p.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000) { %>
-          <span class="badge badge-new">Yeni</span>
-        <% } %>
-      </div>
-      <div class="card-body">
-        <span class="card-title"><%= p.title %></span>
-        <span class="price"><%= p.price %> TL</span>
-      </div>
-    </a>
+    <%- include('../partials/product-card', { p }) %>
   <% }) %>
   <% if (products.length === 0) { %>
     <p>Bu kategoride henüz ürün yok.</p>

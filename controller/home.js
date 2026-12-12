@@ -13,7 +13,7 @@ exports.home = async (req, res, next) => {
     const categoryTiles = await Promise.all(
       categories.map(async (c) => {
         const sample = await Product.findOne({ where: { categoryId: c.id } });
-        return { name: c.name, slug: c.slug, image: sample ? sample.image : null };
+        return { name: c.name, slug: c.slug, image: sample ? sample.photo : null };
       })
     );
 
@@ -27,7 +27,7 @@ exports.home = async (req, res, next) => {
         sub: 'Karanlığın İçindeki Sanat',
         cta: 'Koleksiyonu Gör',
         href: '/urunler',
-        image: featuredProducts[0] ? featuredProducts[0].image : null,
+        image: '/art/cathedral.jpg',
       },
     ];
     if (latestAnnouncements[0]) {

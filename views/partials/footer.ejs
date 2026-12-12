@@ -42,5 +42,13 @@
     <p class="footer-copy">&copy; <%= new Date().getFullYear() %> Nocturne — MYAZ470 Dönem Projesi</p>
   </footer>
   <script src="/js/effects.js"></script>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <form method="dialog"><button class="close" aria-label="Kapat">×</button></form>
+    <h2 id="bag-title">Sepetim</h2><div id="bag-items" aria-live="polite"></div>
+    <a class="btn" href="/sepet">Sepete git</a>
+  </dialog>
+  <div role="status" id="toast"></div>
+  <button id="top" hidden aria-label="Başa dön">☾</button>
+  <script src="/js/shop.js"></script>
 </body>
 </html>

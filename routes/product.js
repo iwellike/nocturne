@@ -8,6 +8,7 @@ const { csrfProtection } = require('../middleware/csrf');
 const upload = makeUploader('products');
 
 // --- Ziyaretçi/üye tarafı ---
+router.post('/urun/:slug/yorum', require('../middleware/isAuth'), product.review);
 router.get('/urunler', product.list);
 router.get('/urun/:slug', product.detail); // Madde 8: slug ile erişim
 

@@ -57,7 +57,8 @@
 
 <!-- Parallax Starter "About" bölümü referansı: gerçek atölye fotoğrafları (galeri) +
      gerçek marka metni (uydurma "ekibimiz" biyografisi değil). -->
-<h2>Hikayemiz</h2>
+<h2>Hikâyemiz</h2>
+<ol class="process"><li>01 · Eskiz</li><li>02 · Baskı ve döküm</li><li>03 · Son dokunuşlar</li></ol>
 <div class="about-cols">
   <div class="about-col">
     <% if (aboutImages[0]) { %>
@@ -117,23 +118,11 @@
 
 </section>
 <section class="chapter recent">
-<h2>Son Eklenen Ürünler</h2>
+<h2>Gecenin Seçkisi</h2>
+<p class="selection">Koleksiyona son eklenenler</p>
 <div class="grid">
   <% featuredProducts.forEach(p => { %>
-    <a class="card" href="/urun/<%= p.slug %>">
-      <div class="card-media">
-        <img src="<%= p.image %>" alt="<%= p.title %>">
-        <% if (p.stock > 0 && p.stock <= 3) { %>
-          <span class="badge badge-low">Tükeniyor</span>
-        <% } else if (Date.now() - new Date(p.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000) { %>
-          <span class="badge badge-new">Yeni</span>
-        <% } %>
-      </div>
-      <div class="card-body">
-        <span class="card-title"><%= p.title %></span>
-        <span class="price"><%= p.price %> TL</span>
-      </div>
-    </a>
+    <%- include('partials/product-card', { p }) %>
   <% }) %>
 </div>
 

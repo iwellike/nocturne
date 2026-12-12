@@ -2,8 +2,18 @@
 
 <div class="detail-grid">
   <div class="card-media" style="border: 3px solid var(--border);">
-    <img src="<%= product.image %>" alt="<%= product.title %>">
-    <% if (product.stock > 0 && product.stock <= 3) { %>
+    <button class="enlarge" type="button" aria-label="Görseli büyüt"><img src="<%= product.photo %>" alt="<%= product.title %>"></button>
+    <% if(product.story) { %>
+      <div class="thumbs">
+        <% for (const src of [product.photo, product.image]) { %>
+          <button type="button"><img src="<%= src %>" alt="<%= src === product.photo ? 'Ürün görünümü' : 'Motif çizimi' %>"></button>
+        <% } %>
+      </div>
+    <% } %>
+    <%- include('../partials/favorite',{p:product}) %>
+    <% if (product.stock <= 0) { %>
+      <span class="badge badge-low">Tükendi</span>
+    <% } else if (product.stock <= 3) { %>
       <span class="badge badge-low">Tükeniyor</span>
     <% } else if (Date.now() - new Date(product.createdAt).getTime() < 14 * 24 * 60 * 60 * 1000) { %>
       <span class="badge badge-new">Yeni</span>
@@ -16,11 +26,13 @@
     <p style="color: <%= product.stock > 0 ? 'var(--text-dim)' : 'var(--blood-bright)' %>;">
       <%= product.stock > 0 ? product.stock + ' adet stokta' : 'Stokta yok' %>
     </p>
-    <p><%= product.description %></p>
+    <% if (product.story) { %><blockquote><%= product.story %></blockquote><% } %>
+    <details open><summary>Ürün özellikleri</summary><p><%= product.description %></p></details>
+    <details><summary>Kargo</summary><p>Ortalama 2–4 iş gününde kargoya verilir.</p></details>
 
     <% if (product.stock > 0) { %>
       <!-- Sepete ekleme bir veri değişikliği olduğundan GET link değil POST form -->
-      <form class="stacked" action="/sepet/ekle/<%= product.id %>" method="POST">
+      <form id="add-cart" class="stacked" action="/sepet/ekle/<%= product.id %>" method="POST">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <label for="quantity">Adet</label>
         <input id="quantity" type="number" name="quantity" value="1" min="1" max="<%= product.stock %>">
@@ -30,4 +42,26 @@
   </div>
 </div>
 
+<dialog id="zoom" aria-label="Ürün görseli"><form method="dialog"><button class="close" aria-label="Kapat">×</button></form><img alt="<%= product.title %>"></dialog>
+<section id="yorumlar">
+  <h2>Değerlendirmeler (<%= reviews.length %>)</h2>
+  <% for(const r of reviews) { %>
+    <p><strong><%= r.User.name.split(' ')[0] %></strong> <span class="stars" aria-label="<%= r.rating %> yıldız"><%= '★'.repeat(r.rating) %></span><br><%= r.body %></p>
+  <% } %>
+  <% if (isAuth) { %>
+    <form class="stacked" method="post" action="/urun/<%= product.slug %>/yorum">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="rating">Puanınız</label>
+      <select id="rating" name="rating" required><option value="">Puan seçin</option>
+        <% for(let i=5;i>0;i--) { %><option value="<%= i %>" <%= mine?.rating === i ? 'selected' : '' %>><%= '★'.repeat(i) %></option><% } %>
+      </select>
+      <label for="body">Yorumunuz</label><textarea name="body" id="body" maxlength="600" required><%= mine?.body || '' %></textarea>
+      <button class="btn"><%= mine ? 'Güncelle' : 'Yayımla' %></button>
+    </form>
+  <% } else { %><a href="/giris?next=/urun/<%= product.slug %>">Yorum yazmak için giriş yapın</a><% } %>
+</section>
+<% if (similar.length) { %>
+  <h2>Aynı koleksiyondan</h2>
+  <div class="grid"><% similar.forEach(p=>{ %><%- include('../partials/product-card',{p}) %><% }) %></div>
+<% } %>
 <%- include('../partials/footer') %>

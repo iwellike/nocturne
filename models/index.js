@@ -15,6 +15,14 @@ const SiteStat = require('./siteStat');
 
 // Kategori 1 - N Ürün: primaryKey/foreignKey elle yazılmıyor, Sequelize
 // "categoryId" alanını kendisi otomatik ekliyor (ders örneklerindeki gibi).
+const { DataTypes } = require('sequelize');
+const Review = sequelize.define('Review', {
+  rating: { type: DataTypes.INTEGER, allowNull: false, validate: { min: 1, max: 5 } },
+  body: { type: DataTypes.STRING(600), allowNull: false },
+}, { indexes: [{ unique: true, fields: ['userId', 'productId'] }] });
+Review.belongsTo(User, { foreignKey: 'userId', onDelete: 'CASCADE' });
+Review.belongsTo(Product, { foreignKey: 'productId', onDelete: 'CASCADE' });
+
 Category.hasMany(Product, { foreignKey: 'categoryId' });
 Product.belongsTo(Category, { foreignKey: 'categoryId' });
 
@@ -39,4 +47,5 @@ module.exports = {
   GalleryImage,
   Faq,
   SiteStat,
+  Review,
 };

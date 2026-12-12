@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
-const { Product, Category } = require('../models');
+const { Op } = require('sequelize');
+const { Product, Category, User, Review } = require('../models');
 const { uniqueSlug } = require('../helpers/slug');
 
 // --- Ziyaretçi/üye tarafı ---
@@ -35,13 +36,35 @@ exports.detail = async (req, res, next) => {
     // Ürünü id değil slug ile arıyoruz (/urun/sac-orgulu-kazak gibi) - SEO dostu adres gereği.
     const product = await Product.findOne({ where: { slug: req.params.slug }, include: Category });
     if (!product) return next();
-    res.render('products/detail', { product });
+    const similar = await Product.findAll({
+      where: { categoryId: product.categoryId, id: { [Op.ne]: product.id } }, limit: 4,
+    });
+    const reviews = await Review.findAll({
+      where: { productId: product.id }, include: { model: User, attributes: ['name'] },
+      order: [['updatedAt', 'DESC']],
+    });
+    const mine = reviews.find(r => r.userId === req.session.user?.id);
+    res.render('products/detail', { product, similar, reviews, mine });
   } catch (err) {
     next(err);
   }
 };
 
 // --- Admin tarafı (CRUD) ---
+
+exports.review = async (req, res, next) => {
+  try {
+    const { rating, body } = req.body;
+    if (typeof rating !== 'string' || !/^[1-5]$/.test(rating) ||
+        typeof body !== 'string' || !body.trim() || body.length > 600) {
+      return res.status(400).send('1–5 yıldız seçin ve en fazla 600 karakterlik bir yorum yazın.');
+    }
+    const product = await Product.findOne({ where: { slug: req.params.slug } });
+    if (!product) return next();
+    await Review.upsert({ productId: product.id, userId: req.session.user.id, rating: Number(rating), body: body.trim() });
+    res.redirect('/urun/' + product.slug + '#yorumlar');
+  } catch (err) { next(err); }
+};
 
 exports.adminList = async (req, res, next) => {
   try {

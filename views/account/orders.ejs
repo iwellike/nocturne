@@ -14,7 +14,10 @@
           <% }) %>
         </td>
         <td><%= o.total %> TL</td>
-        <td><%= o.status %></td>
+        <% const stages = { alindi:'Alındı', hazirlaniyor:'Hazırlanıyor', kargoda:'Kargoda', 'teslim-edildi':'Teslim edildi' }; %>
+        <td><%= stages[o.status] || o.status %><br>
+          <progress aria-label="Sipariş aşaması" max="4" value="<%= Object.keys(stages).indexOf(o.status)+1 %>"></progress>
+        </td>
       </tr>
     <% }) %>
     <% if (orders.length === 0) { %><tr><td colspan="4">Henüz siparişiniz yok.</td></tr><% } %>
