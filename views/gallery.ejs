@@ -2,10 +2,10 @@
 
 <h1 class="page-title">Galeri</h1>
 
-<div style="margin-bottom: 1.5rem;">
-  <a class="btn btn-ghost" href="/galeri">Tümü</a>
+<div class="filters">
+  <a class="btn btn-ghost" <% if (!activeAlbum) { %>aria-current="page"<% } %> href="/galeri">Tümü</a>
   <% albums.forEach(album => { %>
-    <a class="btn btn-ghost" href="/galeri?album=<%= encodeURIComponent(album) %>"><%= album %></a>
+    <a class="btn btn-ghost" <% if (activeAlbum === album) { %>aria-current="page"<% } %> href="/galeri?album=<%= encodeURIComponent(album) %>"><%= album %></a>
   <% }) %>
 </div>
 

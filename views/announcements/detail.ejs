@@ -1,7 +1,9 @@
 <%- include('../partials/header', { title: announcement.title }) %>
 
+<article class="announcement">
 <h1 class="page-title"><%= announcement.title %></h1>
-<% if (announcement.image) { %><img src="<%= announcement.image %>" alt="" style="margin-bottom: 1rem; max-width: 500px;"><% } %>
+<% if (announcement.image) { %><img src="<%= announcement.image %>" alt=""><% } %>
 <p><%= announcement.body %></p>
+</article>
 
 <%- include('../partials/footer') %>

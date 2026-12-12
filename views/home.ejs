@@ -3,6 +3,7 @@
 <!-- Killstar/Disturbia referansındaki tam genişlik banner/slider: gerçek verilerle
      (marka tanıtımı + son duyuru + öne çıkan kategori) kayan panel. -->
 <div class="hero-slider" id="heroSlider">
+  <a class="down" href="#hikaye" aria-label="Hikayemize in">⌄</a>
   <div class="slider-track" id="sliderTrack">
     <% heroSlides.forEach(slide => { %>
       <!-- TemplateMo Parallax Starter referansı: data-speed ile JS'teki yumuşak
@@ -32,7 +33,7 @@
     </div>
   <% } %>
 </div>
-<div class="pixel-divider" aria-hidden="true" style="margin-bottom: 1.6rem;"></div>
+<section id="hikaye" class="chapter story">
 
 <!-- TemplateMo Parallax Starter referansındaki "stats-row" - gerçek site sayıları. -->
 <div class="stats-row">
@@ -69,14 +70,16 @@
     <% if (aboutImages[1]) { %>
       <div class="about-thumb-wide"><img src="<%= aboutImages[1].image %>" alt="<%= aboutImages[1].title %>"></div>
     <% } %>
-    <p>MYAZ470 dönem projesi kapsamında geliştirilen bu site, gerçek bir e-ticaret akışını (sepet, ödeme adımı, üyelik, admin paneli) uçtan uca çalışır şekilde gösteriyor.</p>
+    <p>Bir baskının ilk çizgisinden reçinenin kalıptan çıktığı ana kadar, atölyede her parçanın ayrı bir hikâyesi var.</p>
     <p>Daha fazla fotoğraf ve atölye anısı için <a href="/galeri">galeri sayfamıza</a> göz atabilirsiniz.</p>
   </div>
 </div>
 
 <!-- Parallax Starter "Services" bölümü referansı: uydurma istatistik değil, 3
      gerçek/somut özellik. -->
-<h2 style="margin-top: 2.5rem;">Neden Nocturne</h2>
+</section>
+<section class="chapter craft">
+<h2>Neden Nocturne</h2>
 <div class="services-grid">
   <div class="service-item">
     <div class="service-icon">
@@ -97,11 +100,13 @@
       <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M20 4 34 10v10c0 9-6 14.5-14 16-8-1.5-14-7-14-16V10L20 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
     </div>
     <h3>Güvenli Alışveriş</h3>
-    <p class="caps">CSRF korumalı formlar, bcrypt ile şifrelenmiş hesaplar</p>
+    <p class="caps">Hesabınız ve siparişleriniz şifreyle korunur</p>
   </div>
 </div>
 
-<h2 style="margin-top: 2.5rem;">Kategoriye Göre Keşfet</h2>
+</section>
+<section class="chapter collection">
+<h2>Kategoriye Göre Keşfet</h2>
 <div class="category-tiles">
   <% categoryTiles.forEach(c => { %>
     <a class="category-tile" href="/urunler?kategori=<%= c.slug %>" style="background-image: url('<%= c.image %>');">
@@ -110,7 +115,9 @@
   <% }) %>
 </div>
 
-<h2 style="margin-top: 2.5rem;">Son Eklenen Ürünler</h2>
+</section>
+<section class="chapter recent">
+<h2>Son Eklenen Ürünler</h2>
 <div class="grid">
   <% featuredProducts.forEach(p => { %>
     <a class="card" href="/urun/<%= p.slug %>">
@@ -130,13 +137,16 @@
   <% }) %>
 </div>
 
-<h2 style="margin-top: 2.5rem;">Son Duyurular</h2>
+</section>
+<section class="chapter news">
+<h2>Son Duyurular</h2>
 <ul>
   <% latestAnnouncements.forEach(a => { %>
     <li><a href="/duyuru/<%= a.slug %>"><%= a.title %></a></li>
   <% }) %>
 </ul>
 
+</section>
 <script src="/js/hero-slider.js"></script>
 
 <%- include('partials/footer') %>

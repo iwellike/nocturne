@@ -21,7 +21,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (next) next.addEventListener('click', () => go(index + 1));
   dots.forEach((d, di) => d.addEventListener('click', () => go(di)));
 
-  if (slides.length > 1) {
+  if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setInterval(() => go(index + 1), 6000);
   }
 });

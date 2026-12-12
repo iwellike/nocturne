@@ -2,10 +2,10 @@
 
 <h1 class="page-title">Ürünler</h1>
 
-<div style="margin-bottom: 1.5rem;">
-  <a class="btn btn-ghost" href="/urunler">Tümü</a>
+<div class="filters">
+  <a class="btn btn-ghost" <% if (!activeCategory) { %>aria-current="page"<% } %> href="/urunler">Tümü</a>
   <% categories.forEach(c => { %>
-    <a class="btn <%= activeCategory && activeCategory.id === c.id ? 'btn' : 'btn-ghost' %>" href="/urunler?kategori=<%= c.slug %>"><%= c.name %></a>
+    <a class="btn btn-ghost" <% if (activeCategory && activeCategory.id === c.id) { %>aria-current="page"<% } %> href="/urunler?kategori=<%= c.slug %>"><%= c.name %></a>
   <% }) %>
 </div>
 
