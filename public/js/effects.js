@@ -49,4 +49,31 @@ window.addEventListener('DOMContentLoaded', () => {
     );
     update();
   }
+
+  // --- Nav scroll efekti: anasayfada saydam nav, aşağı kaydırılınca katılaşır
+  // (diğer sayfalarda .scrolled class'ı eklenir ama görünür etkisi yok). ---
+  const header = document.getElementById('siteHeader');
+  if (header) {
+    function handleNavScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    }
+    window.addEventListener('scroll', handleNavScroll, { passive: true });
+    handleNavScroll();
+  }
+
+  // --- Mobil hamburger menü ---
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+  }
 });

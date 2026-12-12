@@ -1,4 +1,4 @@
-const { Product, Category, Announcement } = require('../models');
+const { Product, Category, Announcement, GalleryImage } = require('../models');
 
 // Ana sayfa: vitrin niteliğinde - en yeni 6 ürün ve en yeni 3 duyuru gösterilir,
 // tüm listeyi görmek isteyen /urunler veya /duyurular sayfasına gider.
@@ -55,7 +55,10 @@ exports.home = async (req, res, next) => {
     // sayılarıyla (ürün/kategori sayısı), uydurma "150+ proje" gibi bir şey değil.
     const [productCount, categoryCount] = await Promise.all([Product.count(), Category.count()]);
 
-    res.render('home', { featuredProducts, latestAnnouncements, categoryTiles, heroSlides, productCount, categoryCount });
+    // Referans şablondaki "About" bölümü: gerçek galeri fotoğraflarımızla (Atölye albümü).
+    const aboutImages = await GalleryImage.findAll({ where: { album: 'Atölye' }, limit: 2, order: [['createdAt', 'ASC']] });
+
+    res.render('home', { featuredProducts, latestAnnouncements, categoryTiles, heroSlides, productCount, categoryCount, aboutImages });
   } catch (err) {
     next(err);
   }

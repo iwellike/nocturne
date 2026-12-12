@@ -128,6 +128,46 @@ img { max-width: 100%; display: block; }
   margin-left: 0.3rem;
 }
 
+/* --- Parallax Starter referansı: anasayfada nav başlangıçta saydam, hero
+   görselinin üstünde yüzüyor; aşağı kaydırılınca beyaz zemine dönüşüyor (diğer
+   sayfalarda zaten hep beyaz/sabit, çünkü altlarında parallax görsel yok). --- */
+.site-header--overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.site-header--overlay .brand,
+.site-header--overlay .nav-links a { color: #fff; }
+.site-header--overlay .nav-links a:hover { color: rgba(255,255,255,0.65); }
+.site-header--overlay .nav-toggle span { background: #fff; }
+.site-header--overlay.scrolled {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom-color: var(--border);
+}
+.site-header--overlay.scrolled .brand,
+.site-header--overlay.scrolled .nav-links a { color: var(--text-dim); }
+.site-header--overlay.scrolled .brand { color: var(--text); }
+.site-header--overlay.scrolled .nav-links a:hover { color: var(--text); }
+.site-header--overlay.scrolled .nav-toggle span { background: var(--text); }
+
+/* --- Parallax Starter referansındaki mobil hamburger düğmesi --- */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  flex-direction: column;
+  gap: 5px;
+}
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); transition: all 0.3s ease; }
+.nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
 /* --- Referans şablondaki monospace kayan yazı (ticker) şeridi --- */
 .ticker {
   background: #000;
@@ -211,6 +251,12 @@ img { max-width: 100%; display: block; }
   margin-right: -50vw;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
+}
+/* Saydam nav anasayfada en tepeden başladığı için (.site-header--overlay) hero de
+   container'ın üst boşluğunu kırıp tam viewport'un en üstünden başlamalı. */
+.container > .hero-slider:first-child { margin-top: -2.4rem; }
+@media (max-width: 768px) {
+  .container > .hero-slider:first-child { margin-top: -1.6rem; }
 }
 
 .slider-track {
@@ -529,6 +575,54 @@ th { color: var(--text-dim); font-family: var(--mono); font-size: 0.72rem; text-
 }
 .stat-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.15em; color: var(--text-dim); }
 
+/* --- Parallax Starter "About" bölümü referansı: iki sütun + yuvarlak köşeli
+   fotoğraflar. Orijinalde koyu zemin üstünde beyazdı, burada açık sayfa içeriğine
+   (beyaz zemin, koyu metin) uyarlandı. --- */
+.about-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.about-col p { margin-bottom: 1rem; color: var(--text); font-weight: 300; }
+.about-col p:last-child { margin-bottom: 0; }
+.about-thumb {
+  float: left;
+  width: 110px;
+  height: 110px;
+  margin: 0 1.2rem 0.8rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.about-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.about-thumb-wide {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+.about-thumb-wide img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --- Parallax Starter "Services" bölümü referansı: 3'lü ikon ızgarası - burada
+   gerçek, iddialı olmayan 3 somut özellik ("Neden Nocturne"). --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+.service-item { text-align: center; }
+.service-icon { margin-bottom: 1rem; color: var(--blood-bright); }
+.service-icon svg { margin: 0 auto; }
+.service-item h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+.service-item p { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
+
+@media (max-width: 768px) {
+  .about-cols { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
 /* --- Footer + retro ziyaretçi sayacı (Madde 2/3) --- */
 .site-footer {
   background: var(--footer-bg);
@@ -609,8 +703,28 @@ th { color: var(--text-dim); font-family: var(--mono); font-size: 0.72rem; text-
 
 @media (max-width: 768px) {
   .container { padding: 1.6rem 0.9rem; }
-  .nav { flex-direction: column; align-items: flex-start; }
   .detail-grid { grid-template-columns: 1fr; }
+
+  /* Parallax Starter referansı: nav-links tam ekran açılır menüye dönüşür. */
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .nav-links.open { opacity: 1; visibility: visible; }
+  .nav-links a { color: var(--text) !important; font-size: 1rem; }
+  /* Menü açıkken arka plan hep beyaz olduğu için hamburger ikonu da (saydam
+     nav üstünde olsa bile) koyu renge zorlanıyor. */
+  .nav-toggle.active span { background: var(--text) !important; }
 }
 
 @media (max-width: 480px) {
