@@ -5,7 +5,7 @@
 <div class="grid">
   <% images.forEach(img => { %>
     <div class="card">
-      <img src="<%= img.image %>" alt="<%= img.title %>">
+      <img loading="lazy" src="/galeri/<%= img.id %>/foto" alt="<%= img.title %>">
       <div class="card-body">
         <span class="card-title"><%= img.title %></span>
         <span style="color: var(--text-dim);"><%= img.album %></span>
@@ -24,9 +24,13 @@
   <label for="title">Başlık</label>
   <input id="title" type="text" name="title" required>
   <label for="album">Albüm</label>
-  <input id="album" type="text" name="album" placeholder="Atölye, Etkinlik..." required>
-  <label for="image">Görsel</label>
-  <input id="image" type="file" name="image" accept="image/*" required>
+  <input id="album" type="text" name="album" placeholder="Takı, Dekorasyon…" required>
+  <label for="productId">Ürüne ek fotoğraf olarak bağla</label>
+  <select id="productId" name="productId"><option value="">Yalnızca galeri</option>
+    <% for (const p of products) { %><option value="<%= p.id %>"><%= p.title %></option><% } %>
+  </select>
+  <label for="image">Görsel (JPEG, PNG, GIF veya WebP, en fazla 5 MB)</label>
+  <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" required>
   <button class="btn" type="submit">Ekle</button>
 </form>
 

@@ -6,7 +6,7 @@ const Announcement = db.define('Announcement', {
   title: { type: DataTypes.STRING, allowNull: false },
   slug: { type: DataTypes.STRING, allowNull: false, unique: true }, // Madde 8: /duyuru/:slug
   body: { type: DataTypes.TEXT, allowNull: false },
-  image: { type: DataTypes.STRING, allowNull: true }, // her duyurunun görseli olmak zorunda değil
+  image: { type: DataTypes.BLOB, allowNull: true }, // her duyurunun görseli olmak zorunda değil
 }, { timestamps: true });
 
 module.exports = Announcement;

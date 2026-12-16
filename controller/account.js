@@ -1,7 +1,6 @@
 const bcrypt = require('bcrypt');
 const { Order, OrderItem, Product, User, Review } = require('../models');
 
-// Madde 6: onaylı üyeye açılan ekstra menü - kendi sipariş geçmişi.
 exports.myOrders = async (req, res, next) => {
   try {
     const orders = await Order.findAll({

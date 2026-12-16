@@ -12,7 +12,7 @@
 <div class="grid">
   <% images.forEach(img => { %>
     <div class="card">
-      <img src="<%= img.image %>" alt="<%= img.title %>">
+      <button class="enlarge" type="button"><img loading="lazy" src="/galeri/<%= img.id %>/foto" alt="<%= img.title %>"></button>
       <div class="card-body">
         <span class="card-title"><%= img.title %></span>
         <span style="color: var(--text-dim);"><%= img.album %></span>
@@ -22,4 +22,13 @@
   <% if (images.length === 0) { %><p>Bu albümde görsel yok.</p><% } %>
 </div>
 
+<dialog id="viewer" aria-label="Fotoğraf galerisi">
+  <form method="dialog"><button class="close" aria-label="Kapat">×</button></form>
+  <img alt="">
+  <div class="filters">
+    <button class="btn" id="prev" aria-label="Önceki fotoğraf">←</button>
+    <span role="status"></span>
+    <button class="btn" id="next" aria-label="Sonraki fotoğraf">→</button>
+  </div>
+</dialog>
 <%- include('partials/footer') %>

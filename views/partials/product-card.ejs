@@ -12,6 +12,10 @@
       </div>
       <div class="card-body">
         <span class="card-title"><%= p.title %></span>
+        <% const ratings = p.Reviews || []; %>
+        <% if(ratings.length) { const avg = ratings.reduce((sum,r)=>sum+r.rating,0)/ratings.length; %>
+          <span class="stars" aria-label="5 üzerinden <%= avg.toFixed(1) %>"><%= '★'.repeat(Math.round(avg)) %><%= '☆'.repeat(5-Math.round(avg)) %> · <%= avg.toFixed(1) %> (<%= ratings.length %>)</span>
+        <% } else { %><small>Henüz puan yok</small><% } %>
         <span class="price"><%= p.price %> TL</span>
       </div>
     </a>

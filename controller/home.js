@@ -1,10 +1,16 @@
-const { Product, Category, Announcement, GalleryImage } = require('../models');
+const { Op } = require('sequelize');
+const { Product, Category, Announcement } = require('../models');
 
 // Ana sayfa: vitrin niteliğinde - en yeni 6 ürün ve en yeni 3 duyuru gösterilir,
 // tüm listeyi görmek isteyen /urunler veya /duyurular sayfasına gider.
 exports.home = async (req, res, next) => {
   try {
-    const featuredProducts = await Product.findAll({ limit: 6, order: [['createdAt', 'DESC']] });
+    const available = await Product.scope('rated').findAll({
+      where: { stock: { [Op.gt]: 0 } }, order: [['id', 'ASC']],
+    });
+    // Türkiye saatiyle gece yarısında seçkiyi döndür.
+    const day = Math.floor((Date.now() + 3 * 3600000) / 86400000);
+    const featuredProducts = available.slice(0, 6).map((_, i) => available[(day + i) % available.length]);
     const latestAnnouncements = await Announcement.findAll({ limit: 3, order: [['createdAt', 'DESC']] });
 
     // Killstar/Disturbia referansındaki "Shop by Category" görsel kutucukları:
@@ -27,7 +33,7 @@ exports.home = async (req, res, next) => {
         sub: 'Karanlığın İçindeki Sanat',
         cta: 'Koleksiyonu Gör',
         href: '/urunler',
-        image: '/art/cathedral.jpg',
+        image: '/tema/cathedral',
       },
     ];
     if (latestAnnouncements[0]) {
@@ -37,7 +43,7 @@ exports.home = async (req, res, next) => {
         sub: 'Detaylar için duyuruyu okuyun',
         cta: 'Duyuruyu Oku',
         href: `/duyuru/${latestAnnouncements[0].slug}`,
-        image: latestAnnouncements[0].image,
+
       });
     }
     if (categoryTiles[0]) {
@@ -55,8 +61,10 @@ exports.home = async (req, res, next) => {
     // sayılarıyla (ürün/kategori sayısı), uydurma "150+ proje" gibi bir şey değil.
     const [productCount, categoryCount] = await Promise.all([Product.count(), Category.count()]);
 
-    // Referans şablondaki "About" bölümü: gerçek galeri fotoğraflarımızla (Atölye albümü).
-    const aboutImages = await GalleryImage.findAll({ where: { album: 'Atölye' }, limit: 2, order: [['createdAt', 'ASC']] });
+    const aboutImages = [
+      { image: '/tema/engraving', title: 'Gravür masası' },
+      { image: '/tema/studio', title: 'Ressamın köşesi' },
+    ];
 
     res.render('home', { featuredProducts, latestAnnouncements, categoryTiles, heroSlides, productCount, categoryCount, aboutImages });
   } catch (err) {

@@ -10,16 +10,13 @@ const Product = db.define('Product', {
   description: { type: DataTypes.TEXT, allowNull: false },
   price: { type: DataTypes.FLOAT, allowNull: false },
   stock: { type: DataTypes.INTEGER, defaultValue: 0 },
-  // Hocanın ek kuralı: resim veritabanına konmaz, sadece dosya adresi (URL) tutulur.
-  image: { type: DataTypes.STRING, allowNull: false },
-}, { timestamps: true });
+  image: { type: DataTypes.BLOB, allowNull: false },
+  detail: DataTypes.BLOB,
+}, { timestamps: true, defaultScope: { attributes: { exclude: ['image', 'detail'] } } });
 
 Object.defineProperties(Product.prototype, {
-  story: { get() {
-    return this.image === '/uploads/products/' + this.slug + '.svg' && Object.hasOwn(stories, this.slug)
-      ? stories[this.slug] : null;
-  } },
-  photo: { get() { return this.story ? '/art/' + this.slug + '.jpg' : this.image; } },
+  story: { get() { return Object.hasOwn(stories, this.slug) ? stories[this.slug] : null; } },
+  photo: { get() { return '/urun/' + this.id + '/foto'; } },
 });
 
 module.exports = Product;

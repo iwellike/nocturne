@@ -2,11 +2,11 @@
 
 <div class="detail-grid">
   <div class="card-media" style="border: 3px solid var(--border);">
-    <button class="enlarge" type="button" aria-label="Görseli büyüt"><img src="<%= product.photo %>" alt="<%= product.title %>"></button>
-    <% if(product.story) { %>
+    <button class="enlarge <%= product.stock <= 0 ? 'sold-out' : '' %>" type="button" aria-label="Görseli büyüt"><img src="<%= product.photo %>" alt="<%= product.title %>"></button>
+    <% if(photos.length > 1) { %>
       <div class="thumbs">
-        <% for (const src of [product.photo, product.image]) { %>
-          <button type="button"><img src="<%= src %>" alt="<%= src === product.photo ? 'Ürün görünümü' : 'Motif çizimi' %>"></button>
+        <% for (const src of photos) { %>
+          <button type="button"><img src="<%= src %>" alt="<%= product.title + ' · Görsel ' + (photos.indexOf(src)+1) %>"></button>
         <% } %>
       </div>
     <% } %>
@@ -61,7 +61,7 @@
   <% } else { %><a href="/giris?next=/urun/<%= product.slug %>">Yorum yazmak için giriş yapın</a><% } %>
 </section>
 <% if (similar.length) { %>
-  <h2>Aynı koleksiyondan</h2>
+  <h2>Benzer ürünler</h2>
   <div class="grid"><% similar.forEach(p=>{ %><%- include('../partials/product-card',{p}) %><% }) %></div>
 <% } %>
 <%- include('../partials/footer') %>

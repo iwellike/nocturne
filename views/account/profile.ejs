@@ -5,7 +5,7 @@
 <div class="card" style="padding: 1.2rem 1.4rem; max-width: 420px;">
   <p>
     <strong>Rol:</strong>
-    <%= profileUser.role === 'admin' ? 'Admin' : (profileUser.approved ? 'Onaylı Üye' : 'Onay Bekliyor') %>
+    <%= profileUser.role === 'admin' ? 'Admin' : 'Üye' %>
   </p>
   <p><strong>Üye olma tarihi:</strong> <%= profileUser.createdAt.toLocaleDateString('tr-TR') %></p>
 </div>

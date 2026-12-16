@@ -4,7 +4,7 @@
          metni, sağda gerçek sayfa/hesap linkleri (uydurma sosyal medya/kampanya yok). -->
     <div class="footer-cols">
       <div class="footer-col footer-brand-col">
-        <img class="footer-crest" src="/art/crest.png" alt="Nocturne" width="216" height="144" loading="lazy">
+        <img class="footer-crest" src="/tema/crest" alt="Nocturne" width="216" height="144" loading="lazy">
         <p class="footer-tagline">Karanlık sanat, vinil, koleksiyon figürleri ve grimoire — sınırlı üretim, el yapımı.</p>
       </div>
       <div class="footer-col">
@@ -46,7 +46,7 @@
     <h2 id="bag-title">Sepetim</h2><div id="bag-items" aria-live="polite"></div>
     <a class="btn" href="/sepet">Sepete git</a>
   </dialog>
-  <div role="status" id="toast"></div>
+  <div role="status" id="toast"><%= typeof notice !== 'undefined' ? notice : '' %></div>
   <button id="top" hidden aria-label="Başa dön">☾</button>
   <script src="/js/shop.js"></script>
 </body>

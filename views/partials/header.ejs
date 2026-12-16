@@ -6,19 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title + ' | Nocturne' : 'Nocturne' %></title>
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="icon" href="/art/seal.svg">
+  <link rel="icon" href="/tema/seal">
   <script defer src="/js/flight.js"></script>
 </head>
 <body>
   <header class="site-header<%= typeof heroOverlay !== 'undefined' && heroOverlay ? ' site-header--overlay' : '' %>" id="siteHeader">
     <nav class="nav">
-      <a href="/" class="brand"><img src="/art/seal.svg" alt="">NOC<span>TURNE</span></a>
+      <a href="/" class="brand"><img src="/tema/seal" alt="">NOC<span>TURNE</span></a>
       <!-- Parallax Starter referansındaki mobil hamburger düğmesi -->
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç/kapat">
         <span></span><span></span><span></span>
       </button>
       <div class="nav-links" id="navLinks">
         <a href="/urunler">Ürünler</a>
+        <a href="/favorilerim">♡ Favorilerim</a>
         <a href="/duyurular">Duyurular</a>
         <a href="/galeri">Galeri</a>
         <a href="/sss">S.S.S.</a>
@@ -46,8 +47,8 @@
     <% } %>
   </header>
   <% if (isAdmin) { %>
-    <a class="admin-tab" href="/admin" aria-label="Admin panelini a?">
-      <span aria-hidden="true">?</span> Admin
+    <a class="admin-tab" href="/admin" aria-label="Admin panelini aç">
+      <span aria-hidden="true">✦</span> Admin
     </a>
   <% } %>
   <main class="container">

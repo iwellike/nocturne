@@ -1,4 +1,3 @@
-const { removeUpload } = require('../helpers/upload');
 const { Announcement } = require('../models');
 const { uniqueSlug } = require('../helpers/slug');
 
@@ -48,7 +47,7 @@ exports.create = async (req, res, next) => {
   try {
     const { title, body } = req.body;
     const slug = await uniqueSlug(Announcement, title);
-    const image = req.file ? `/uploads/announcements/${req.file.filename}` : null;
+    const image = req.file?.buffer || null;
     await Announcement.create({ title, slug, body, image });
     res.redirect('/admin/duyurular');
   } catch (err) {
@@ -64,7 +63,7 @@ exports.update = async (req, res, next) => {
     if (title !== announcement.title) announcement.slug = await uniqueSlug(Announcement, title, announcement.id);
     announcement.title = title;
     announcement.body = body;
-    if (req.file) announcement.image = `/uploads/announcements/${req.file.filename}`;
+    if (req.file) announcement.image = req.file.buffer;
     await announcement.save();
     res.redirect('/admin/duyurular');
   } catch (err) {
@@ -77,7 +76,6 @@ exports.remove = async (req, res, next) => {
     const announcement = await Announcement.findByPk(req.params.id);
     if (!announcement) return next();
     await announcement.destroy();
-    removeUpload(announcement.image);
     res.redirect('/admin/duyurular');
   } catch (err) {
     next(err);

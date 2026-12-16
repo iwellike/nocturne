@@ -9,7 +9,7 @@
       <!-- TemplateMo Parallax Starter referansı: data-speed ile JS'teki yumuşak
            parallax kaydırma etkisi uygulanıyor (public/js/effects.js). -->
       <div class="slide<%= i && featuredProducts[i-1] ? ' showcase' : '' %>" data-speed="0.14">
-        <div class="slide-bg" style="background-image: url('<%= ['/art/glass.jpg', '/art/studio.jpg', '/art/roses.jpg'][i] %>');"></div>
+        <div class="slide-bg" style="background-image: url('<%= ['/tema/glass', '/tema/studio', '/tema/roses'][i] %>');"></div>
         <div class="slide-content">
           <span class="overline"><%= slide.overline %></span>
           <% if (slide.brand) { %>
@@ -61,8 +61,6 @@
   </div>
 </div>
 
-<!-- Parallax Starter "About" bölümü referansı: gerçek atölye fotoğrafları (galeri) +
-     gerçek marka metni (uydurma "ekibimiz" biyografisi değil). -->
 <h2>Hikâyemiz</h2>
 <ol class="process"><li>01 · Eskiz</li><li>02 · Baskı ve döküm</li><li>03 · Son dokunuşlar</li></ol>
 <div class="about-cols">
@@ -71,14 +69,14 @@
       <div class="about-thumb"><img src="<%= aboutImages[0].image %>" alt="<%= aboutImages[0].title %>"></div>
     <% } %>
     <p>Nocturne, karanlık sanatı seven koleksiyonerler için kurulmuş bir atölye mağazası. Her ürün elle çizilir, basılır ya da dökülür; seri üretim yoktur, bu yüzden stoklar sınırlıdır.</p>
-    <p><%= categoryCount %> kategoride, sanat baskılarından kartpostallara uzanan bir koleksiyon sunuyoruz.</p>
+    <p><%= categoryCount %> kategoride, sanat baskılarından takılara uzanan bir koleksiyon sunuyoruz.</p>
   </div>
   <div class="about-col">
     <% if (aboutImages[1]) { %>
       <div class="about-thumb-wide"><img src="<%= aboutImages[1].image %>" alt="<%= aboutImages[1].title %>"></div>
     <% } %>
     <p>Bir baskının ilk çizgisinden reçinenin kalıptan çıktığı ana kadar, atölyede her parçanın ayrı bir hikâyesi var.</p>
-    <p>Daha fazla fotoğraf ve atölye anısı için <a href="/galeri">galeri sayfamıza</a> göz atabilirsiniz.</p>
+    <p>Koleksiyonu fotoğraflarla keşfetmek için <a href="/galeri">galeri sayfamıza</a> göz atabilirsiniz.</p>
   </div>
 </div>
 
@@ -113,6 +111,13 @@
 
 </section>
 <section class="chapter collection">
+<h2>Karanlık Koleksiyonlar</h2>
+<div class="filters">
+  <a class="btn" href="/urunler?tema=vampir">Vampir</a>
+  <a class="btn" href="/urunler?tema=kuzgun">Kuzgun</a>
+  <a class="btn" href="/urunler?tema=ay">Ay</a>
+  <a class="btn" href="/urunler?tema=mimari">Gotik mimari</a>
+</div>
 <h2>Kategoriye Göre Keşfet</h2>
 <div class="category-tiles">
   <% categoryTiles.forEach(c => { %>
@@ -125,7 +130,7 @@
 </section>
 <section class="chapter recent">
 <h2>Gecenin Seçkisi</h2>
-<p class="selection">Koleksiyona son eklenenler</p>
+<p class="selection">Her gece yenilenen seçki</p>
 <div class="grid">
   <% featuredProducts.forEach(p => { %>
     <%- include('partials/product-card', { p }) %>

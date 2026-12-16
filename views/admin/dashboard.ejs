@@ -10,8 +10,23 @@
   <a class="stat-box" href="/admin/siparisler"><span class="num"><%= orderCount %></span>Siparişler ↗</a>
   <a class="stat-box" href="/admin/urunler"><span class="num"><%= productCount %></span>Ürünler ↗</a>
   <a class="stat-box" href="/admin/uyeler"><span class="num"><%= memberCount %></span>Üyeler ↗</a>
-  <a class="stat-box" href="/admin/uyeler"><span class="num"><%= pendingCount %></span>Onay bekleyen ↗</a>
+  <a class="stat-box" href="/admin/uyeler?durum=askida"><span class="num"><%= suspendedCount %></span>Askıdaki üyeler ↗</a>
 </div>
+<section class="overview">
+  <div><h2>Son 7 günün satışları</h2>
+    <% const peak = Math.max(1,...sales.map(d=>d.total)); %>
+    <% for(const day of sales) { %>
+      <div class="sales-line"><span><%= day.date.slice(0,5) %></span>
+        <meter min="0" max="<%= peak %>" value="<%= day.total %>" aria-label="<%= day.date %> satış tutarı"></meter>
+        <span><%= day.orders %> sipariş · <%= day.total.toLocaleString('tr-TR') %> TL</span>
+      </div>
+    <% } %>
+  </div>
+  <div><h2>Azalan stoklar</h2>
+    <% if (!low.length) { %><p>Stoklar yeterli.</p><% } %>
+    <% for(const p of low) { %><a class="stock-line" href="/admin/urunler/<%= p.id %>/duzenle"><%= p.title %> <strong><%= p.stock ? p.stock+' adet' : 'Tükendi' %> ↗</strong></a><% } %>
+  </div>
+</section>
 <h2>İçerik yönetimi</h2>
 <div class="admin-actions">
   <a href="/admin/duyurular/yeni">Duyuru yaz ↗</a>

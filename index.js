@@ -16,6 +16,12 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+const images = require('./controller/images');
+app.get('/galeri/:id/foto', images.gallery);
+app.get('/urun/:id/foto', images.product);
+app.get('/urun/:id/detay', images.detail);
+app.get('/duyuru/:id/foto', images.announcement);
+app.get('/tema/:id', images.theme);
 
 // express-session + connect-session-sequelize: oturumlar veritabanında tutuluyor
 // (hoca kuralı), uygulama yeniden başlasa da kullanıcılar login state'ini korur.
@@ -61,6 +67,19 @@ async function start() {
   // şema her değiştiğinde veriyi bozabiliyor; bu ölçekte tabloyu silip yeniden
   // oluşturmak (sync) yeterli ve daha öngörülebilir.
   await sequelize.sync();
+  // Eski hesaplar onay durumundan bağımsız olarak aktif başlar.
+  const schema = sequelize.getQueryInterface();
+  const { User } = require('./models');
+  if (!(await schema.describeTable(User.tableName)).suspended) {
+    await schema.addColumn(User.tableName, 'suspended', User.rawAttributes.suspended);
+  }
+  const { Order, GalleryImage } = require('./models');
+  for (const [model, fields] of [[Order, ['address','phone']], [GalleryImage, ['productId']]]) {
+    const columns = await schema.describeTable(model.tableName);
+    for (const field of fields) {
+      if (!columns[field]) await schema.addColumn(model.tableName, field, model.rawAttributes[field]);
+    }
+  }
   await sessionStore.sync();
   await seed();
   app.listen(PORT, () => console.log(`Nocturne http://localhost:${PORT} adresinde çalışıyor`));

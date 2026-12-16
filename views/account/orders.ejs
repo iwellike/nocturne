@@ -8,14 +8,14 @@
   <tbody>
     <% orders.forEach(o => { %>
       <tr>
-        <td><%= o.id %></td>
+        <td><%= o.number %></td>
         <td>
           <% o.OrderItems.forEach(item => { %>
             <%= item.Product ? item.Product.title : 'silinmiş ürün' %> (x<%= item.quantity %>)<br>
           <% }) %>
         </td>
         <td><%= o.total %> TL</td>
-        <% const stages = { alindi:'Alındı', hazirlaniyor:'Hazırlanıyor', kargoda:'Kargoda', 'teslim-edildi':'Teslim edildi' }; %>
+        <% const stages = o.constructor.stages; %>
         <td><%= stages[o.status] || o.status %><br>
           <progress aria-label="Sipariş aşaması" max="4" value="<%= Object.keys(stages).indexOf(o.status)+1 %>"></progress>
         </td>

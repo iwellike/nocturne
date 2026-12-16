@@ -7,7 +7,6 @@
     <dt>Üyelik tarihi</dt><dd><%= member.createdAt.toLocaleDateString('tr-TR', {dateStyle:'long'}) %></dd>
     <dt>Herkese açık profil</dt><dd><a href="/kullanici/<%= userSlug %>">/kullanici/<%= userSlug %> ↗</a></dd>
   </dl>
-  <% if (!approved) { %><p>Hesabın onaylandığında Siparişlerim ve Yorumlarım sekmeleri açılacak.</p><% } %>
   <a class="btn" href="/hesabim/ayarlar">Profili düzenle</a>
 </section>
 <%- include('../partials/footer') %>

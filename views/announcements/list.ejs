@@ -5,7 +5,7 @@
 <div class="grid">
   <% announcements.forEach(a => { %>
     <a class="card" href="/duyuru/<%= a.slug %>">
-      <% if (a.image) { %><img src="<%= a.image %>" alt="<%= a.title %>"><% } %>
+      <% if (a.image) { %><img src="/duyuru/<%= a.id %>/foto" alt="<%= a.title %>"><% } %>
       <div class="card-body">
         <span class="card-title"><%= a.title %></span>
       </div>

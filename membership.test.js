@@ -1,0 +1,34 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { Sequelize } = require('sequelize');
+
+test('Üye hemen aktif olur, askıda oturum ve giriş engellenir, askı kaldırılabilir', async t => {
+  const db = new Sequelize({ dialect: 'sqlite', storage: ':memory:', logging: false });
+  require.cache[require.resolve('./data/db')] = { exports: db, loaded: true };
+  t.after(() => db.close());
+  const { User } = require('./models');
+  const auth = require('./controller/auth');
+  const admin = require('./controller/admin');
+  const locals = require('./middleware/locals');
+  await db.sync();
+  const req = { session: {}, body: { name: 'Test', email: 'test@example.org', password: 'test' } };
+  const res = { redirect() {}, sendStatus(code) { this.code = code; }, status(code) { this.code = code; return this; }, render() {} };
+  await auth.postRegister(req, res, assert.fail);
+  const id = req.session.user.id;
+  assert.equal((await User.findByPk(id)).suspended, false);
+  const change = action => admin.setSuspension({ params: { id }, body: { action } }, res, assert.fail);
+  await change('suspend');
+  req.session.destroy = done => { req.session = {}; done(); };
+  await locals(req, res, assert.fail);
+  assert.ok(!req.session.isAuth);
+  await auth.postLogin(req, res, assert.fail);
+  assert.equal(res.code, 403);
+  assert.ok(!req.session.isAuth);
+  await change('restore');
+  await auth.postLogin(req, res, assert.fail);
+  assert.equal(req.session.isAuth, true);
+  await User.update({ role: 'admin' }, { where: { id } });
+  await change('suspend');
+  assert.equal(res.code, 404);
+  assert.equal((await User.findByPk(id)).suspended, false);
+});

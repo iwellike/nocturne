@@ -2,6 +2,16 @@
 
 <h1 class="page-title">Üyeler</h1>
 
+<form class="filters" method="get">
+  <input type="search" name="q" value="<%= q %>" placeholder="Ad veya e-posta" aria-label="Üye ara">
+  <select name="durum" aria-label="Üyelik durumu">
+    <option value="">Tüm üyeler</option>
+    <option value="aktif" <%= state==='aktif'?'selected':'' %>>Aktif</option>
+    <option value="askida" <%= state==='askida'?'selected':'' %>>Askıda</option>
+  </select>
+  <button class="btn">Ara</button><a class="btn btn-ghost" href="/admin/uyeler">Temizle</a>
+</form>
+<p><%= count %> üye</p>
 <table>
   <thead><tr><th>Ad</th><th>E-posta</th><th>Durum</th><th></th></tr></thead>
   <tbody>
@@ -9,19 +19,23 @@
       <tr>
         <td><a href="/kullanici/<%= u.slug %>"><%= u.name %></a></td>
         <td><%= u.email %></td>
-        <td><%= u.approved ? 'Onaylı' : 'Onay Bekliyor' %></td>
+        <td><%= u.suspended ? 'Askıda' : 'Aktif' %></td>
         <td>
-          <% if (!u.approved) { %>
-            <form class="inline-form" action="/admin/uyeler/<%= u.id %>/onayla" method="POST">
+            <form class="inline-form" action="/admin/uyeler/<%= u.id %>/durum" method="POST">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-              <button class="btn" type="submit">Onayla</button>
+              <button class="btn" type="submit" name="action" value="<%= u.suspended ? 'restore' : 'suspend' %>"><%= u.suspended ? 'Askıyı kaldır' : 'Hesabı askıya al' %></button>
             </form>
-          <% } %>
         </td>
       </tr>
     <% }) %>
-    <% if (users.length === 0) { %><tr><td colspan="4">Henüz üye yok.</td></tr><% } %>
+    <% if (users.length === 0) { %><tr><td colspan="4">Eşleşen üye yok.</td></tr><% } %>
   </tbody>
 </table>
+<nav class="filters" aria-label="Üye sayfaları">
+  <% const link = n => '?' + new URLSearchParams({q,durum:state,sayfa:n}); %>
+  <% if(page>1) { %><a href="<%= link(page-1) %>">← Önceki</a><% } %>
+  <span><%= page %> / <%= pages %></span>
+  <% if(page<pages) { %><a href="<%= link(page+1) %>">Sonraki →</a><% } %>
+</nav>
 
 <%- include('../partials/admin-foot') %>

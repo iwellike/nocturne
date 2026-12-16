@@ -1,6 +1,5 @@
-const { removeUpload } = require('../helpers/upload');
-const { Op } = require('sequelize');
-const { Product, Category, User, Review } = require('../models');
+const { Op, literal } = require('sequelize');
+const { Product, Category, User, Review, GalleryImage } = require('../models');
 const { uniqueSlug } = require('../helpers/slug');
 
 // --- Ziyaretçi/üye tarafı ---
@@ -10,6 +9,13 @@ const SORT_OPTIONS = {
   yeni: { label: 'En Yeni', order: [['createdAt', 'DESC']] },
   'fiyat-artan': { label: 'Fiyat: Düşükten Yükseğe', order: [['price', 'ASC']] },
   'fiyat-azalan': { label: 'Fiyat: Yüksekten Düşüğe', order: [['price', 'DESC']] },
+};
+
+const themes = {
+  vampir: ['Vampir', 'vampir-kontes','lal-yuzuk','kadife-gerdanlik','yarasa-bros','ejderha-kadehi','gul-bahcesi-fincan-seti'],
+  kuzgun: ['Kuzgun', 'kuzgun-ruyasi','kuzgun-kolye','kutuphane-kuzgunu','tuy-kitap-ayraci'],
+  ay: ['Ay', 'ay-tutulmasi','hilal-kupe','altin-hilal-kupa','ay-guvesi-bez-canta','takimyildizi-atki','kehanet-gunlugu'],
+  mimari: ['Gotik mimari', 'gotik-katedral','tas-muhafiz','katedral-muzik-kutusu','saray-aynasi','siyah-kum-saati'],
 };
 
 exports.list = async (req, res, next) => {
@@ -22,9 +28,12 @@ exports.list = async (req, res, next) => {
       activeCategory = categories.find((c) => c.slug === req.query.kategori);
       if (activeCategory) where.categoryId = activeCategory.id;
     }
-    const sort = SORT_OPTIONS[req.query.sirala] ? req.query.sirala : 'yeni';
-    const products = await Product.findAll({ where, order: SORT_OPTIONS[sort].order });
-    res.render('products/list', { products, categories, activeCategory, sort, sortOptions: SORT_OPTIONS });
+    const favoritesOnly = req.path === '/favorilerim';
+    const theme = Object.hasOwn(themes, req.query.tema) ? req.query.tema : '';
+    if (theme) where.slug = themes[theme].slice(1);
+    const sort = Object.hasOwn(SORT_OPTIONS, req.query.sirala) ? req.query.sirala : 'yeni';
+    const products = await Product.scope('rated').findAll({ where, order: SORT_OPTIONS[sort].order });
+    res.render('products/list', { favoritesOnly, themes, theme, products, categories, activeCategory, sort, sortOptions: SORT_OPTIONS });
   } catch (err) {
     next(err);
   }
@@ -33,9 +42,9 @@ exports.list = async (req, res, next) => {
 exports.detail = async (req, res, next) => {
   try {
     // Ürünü id değil slug ile arıyoruz (/urun/sac-orgulu-kazak gibi) - SEO dostu adres gereği.
-    const product = await Product.findOne({ where: { slug: req.params.slug }, include: Category });
+    const product = await Product.findOne({ where: { slug: req.params.slug }, include: Category, attributes: { exclude: ['image','detail'], include: [[literal('Product.detail IS NOT NULL'), 'hasDetail']] } });
     if (!product) return next();
-    const similar = await Product.findAll({
+    const similar = await Product.scope('rated').findAll({
       where: { categoryId: product.categoryId, id: { [Op.ne]: product.id } }, limit: 4,
     });
     const reviews = await Review.findAll({
@@ -43,7 +52,11 @@ exports.detail = async (req, res, next) => {
       order: [['updatedAt', 'DESC']],
     });
     const mine = reviews.find(r => r.userId === req.session.user?.id);
-    res.render('products/detail', { product, similar, reviews, mine });
+    const extra = await GalleryImage.findAll({ where: { productId: product.id }, attributes: ['id'] });
+    const photos = [product.photo];
+    if (product.get('hasDetail')) photos.push('/urun/' + product.id + '/detay');
+    photos.push(...extra.map(row => '/galeri/' + row.id + '/foto'));
+    res.render('products/detail', { photos, product, similar, reviews, mine });
   } catch (err) {
     next(err);
   }
@@ -61,6 +74,7 @@ exports.review = async (req, res, next) => {
     const product = await Product.findOne({ where: { slug: req.params.slug } });
     if (!product) return next();
     await Review.upsert({ productId: product.id, userId: req.session.user.id, rating: Number(rating), body: body.trim() });
+    req.session.notice = 'Değerlendirmen kaydedildi.';
     res.redirect('/urun/' + product.slug + '#yorumlar');
   } catch (err) { next(err); }
 };
@@ -99,10 +113,11 @@ exports.editForm = async (req, res, next) => {
 exports.create = async (req, res, next) => {
   try {
     const { title, description, price, stock, categoryId } = req.body;
+    if (!Number.isSafeInteger(Number(stock)) || Number(stock) < 0 || !Number.isFinite(Number(price)) || Number(price) < 0)
+      return res.status(400).send('Stok ve fiyat geçerli olmalı.');
     const slug = await uniqueSlug(Product, title);
-    // multer dosyayı diske yazdı (helpers/upload.js), burada sadece yolunu alıyoruz -
-    // veritabanına resmin kendisi değil, bu string adres gidiyor.
-    const image = `/uploads/products/${req.file.filename}`;
+    if (!req.file) return res.status(400).send('Ürün görseli seçin.');
+    const image = req.file.buffer;
     await Product.create({ title, slug, description, price, stock, categoryId, image });
     res.redirect('/admin/urunler');
   } catch (err) {
@@ -115,14 +130,17 @@ exports.update = async (req, res, next) => {
     const product = await Product.findByPk(req.params.id);
     if (!product) return next();
     const { title, description, price, stock, categoryId } = req.body;
+    if (!Number.isSafeInteger(Number(stock)) || Number(stock) < 0 || !Number.isFinite(Number(price)) || Number(price) < 0)
+      return res.status(400).send('Stok ve fiyat geçerli olmalı.');
+    if (title !== product.title) product.slug = await uniqueSlug(Product, title, product.id);
     product.title = title;
     product.description = description;
     product.price = price;
     product.stock = stock;
     product.categoryId = categoryId;
-    if (title !== product.title) product.slug = await uniqueSlug(Product, title, product.id);
     if (req.file) {
-      product.image = `/uploads/products/${req.file.filename}`;
+      product.image = req.file.buffer;
+      product.detail = null;
     }
     await product.save();
     res.redirect('/admin/urunler');
@@ -138,7 +156,6 @@ exports.remove = async (req, res, next) => {
     const product = await Product.findByPk(req.params.id);
     if (!product) return next();
     await product.destroy();
-    removeUpload(product.image);
     res.redirect('/admin/urunler');
   } catch (err) {
     next(err);

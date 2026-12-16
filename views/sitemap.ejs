@@ -4,10 +4,10 @@
   const pages = groups[0];
   const account = pages.items.filter(item => ['/giris','/kayit'].includes(item.path));
   pages.items = pages.items.filter(item => !account.includes(item));
-  pages.items.push({label: 'Sepet', path: '/sepet'});
+  pages.items.push({label:'Favorilerim', path:'/favorilerim'}, {label: 'Sepet', path: '/sepet'});
   if (isAuth) {
     account.splice(0, account.length, {label: 'Profilim', path: '/hesabim'}, {label:'Ayarlar', path:'/hesabim/ayarlar'}, {label:'Herkese açık profil', path:'/kullanici/' + userSlug});
-    if (approved) account.push({label: 'Siparişlerim', path: '/siparislerim'}, {label: 'Yorumlarım', path: '/yorumlarim'});
+    account.push({label: 'Siparişlerim', path: '/siparislerim'}, {label: 'Yorumlarım', path: '/yorumlarim'});
     if (isAdmin) account.push({label: 'Admin Paneli', path: '/admin'});
   }
   groups.splice(1, 0, {title: 'Hesap', items: account});
@@ -25,7 +25,7 @@
   </div>
   <% groups.forEach(group => { %>
     <section class="atlas-panel<%= group.title === 'Ürünler' ? ' atlas-wide' : '' %>">
-      <h2 style="--cover:url('/art/<%= covers[group.title] %>.jpg')"><%= group.title %><small><%= group.items.length %></small></h2>
+      <h2 style="--cover:url('/tema/<%= covers[group.title] %>')"><%= group.title %><small><%= group.items.length %></small></h2>
       <ul>
         <% group.items.forEach(item => { %>
           <li><a href="<%= item.path %>"><%= item.label %></a></li>

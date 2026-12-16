@@ -8,7 +8,7 @@
   <tbody>
     <% products.forEach(p => { %>
       <tr>
-        <td><img src="<%= p.photo %>" alt="" style="width:60px; aspect-ratio:4/3; object-fit:cover;"></td>
+        <td><img src="<%= p.photo %>" alt="" style="width:60px; aspect-ratio:1; object-fit:contain;"></td>
         <td><%= p.title %></td>
         <td><%= p.Category ? p.Category.name : '-' %></td>
         <td><%= p.price %> TL</td>

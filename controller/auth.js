@@ -19,6 +19,9 @@ exports.postLogin = async (req, res, next) => {
     const match = await bcrypt.compare(password, user.password);
     if (!match) return res.render('auth/login', { next: req.body.next || '/', error: genericError });
 
+    if (user.suspended) {
+      return res.status(403).render('auth/login', { next: '/', error: 'Hesabınız askıya alındı. Lütfen yöneticiyle iletişime geçin.' });
+    }
     req.session.isAuth = true; // ders kalıbı: isAuth bayrağı + user nesnesi ayrı tutulur
     req.session.user = { id: user.id, name: user.name, role: user.role };
     res.redirect(req.body.next || '/');
@@ -39,7 +42,6 @@ exports.postRegister = async (req, res, next) => {
       return res.render('auth/register', { error: 'Bu e-posta zaten kayıtlı.', values: { name, email } });
     }
     const hashed = await bcrypt.hash(password, 10); // Madde: şifreler asla düz metin saklanmaz
-    // Madde 6: yeni üye admin onaylayana kadar approved:false kalır (model varsayılanı).
     const slug = await uniqueSlug(User, name);
     const user = await User.create({ name, email, password: hashed, role: 'member', slug });
     req.session.isAuth = true;

@@ -7,6 +7,8 @@ function notify(text) {
   timer = setTimeout(() => find('#toast').textContent = '', 3500);
 }
 
+if (find('#toast')?.textContent) notify(find('#toast').textContent);
+const likesOnly = !!find('#likes-only');
 let favorites = new Set();
 try { favorites = new Set(JSON.parse(localStorage.getItem('nocturne.likes') || '[]')); } catch {}
 function showHeart(button) {
@@ -22,7 +24,8 @@ document.querySelectorAll('[data-favorite]').forEach(button => {
     if (favorites.has(slug)) favorites.delete(slug);
     else favorites.add(slug);
     try { localStorage.setItem('nocturne.likes', JSON.stringify([...favorites])); }
-    catch { notify('Favoriler bu tarayıcıda saklanamadı.'); }
+    catch { notify('Favoriler bu tarayıcıda saklanamadı.'); return; }
+    if (find('#toast')) notify(favorites.has(slug) ? 'Favorilerine eklendi.' : 'Favorilerinden çıkarıldı.');
     showHeart(button);
     filter();
   };
@@ -38,10 +41,11 @@ function filter() {
     piece.hidden = !piece.querySelector('.card-title').textContent.toLocaleLowerCase('tr').includes(term)
       || price < Number(find('#low').value) || price > Number(find('#high').value || Infinity)
       || (find('#stock').checked && Number(piece.dataset.stock) <= 0)
-      || (find('#saved').checked && !favorites.has(piece.querySelector('.heart').dataset.favorite));
+      || ((likesOnly || find('#saved').checked) && !favorites.has(piece.querySelector('.heart').dataset.favorite));
     if (!piece.hidden) count++;
   });
-  find('#results').textContent = count + ' ürün bulundu';
+  if (likesOnly) find('.grid').hidden = false;
+  find('#results').textContent = count ? count + ' ürün bulundu' : 'Eşleşen ürün yok';
 }
 if (finder) {
   finder.hidden = false;
@@ -56,6 +60,29 @@ if (finder) {
   filter();
 }
 
+const viewer = find('#viewer');
+if (viewer) {
+  const buttons = [...document.querySelectorAll('.enlarge')];
+  let current = 0;
+  function display(index) {
+    current = (index + buttons.length) % buttons.length;
+    const source = buttons[current].querySelector('img');
+    const photo = viewer.querySelector('img');
+    photo.src = source.src;
+    photo.alt = source.alt;
+    viewer.querySelector('[role=status]').textContent = source.alt + ' · ' + (current+1) + ' / ' + buttons.length;
+  }
+  buttons.forEach((button, index) => button.onclick = () => {
+    display(index);
+    viewer.showModal();
+  });
+  find('#prev').onclick = () => display(current-1);
+  find('#next').onclick = () => display(current+1);
+  viewer.onkeydown = event => {
+    if (event.key === 'ArrowLeft') display(current-1);
+    if (event.key === 'ArrowRight') display(current+1);
+  };
+}
 const zoom = find('#zoom');
 if (zoom) {
   const image = find('.enlarge img');

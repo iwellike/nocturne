@@ -12,8 +12,8 @@
   <textarea id="body" name="body" rows="5" required><%= announcement ? announcement.body : '' %></textarea>
 
   <label for="image">Görsel (opsiyonel)</label>
-  <input id="image" type="file" name="image" accept="image/*">
-  <% if (announcement && announcement.image) { %><img src="<%= announcement.image %>" alt="" style="width:120px; margin-top:0.5rem;"><% } %>
+  <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
+  <% if (announcement && announcement.image) { %><img src="/duyuru/<%= announcement.id %>/foto" alt="" style="width:120px; margin-top:0.5rem;"><% } %>
 
   <button class="btn" type="submit">Kaydet</button>
 </form>

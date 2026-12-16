@@ -1,6 +1,3 @@
-﻿const fs = require('fs');
-const path = require('path');
-const { randomUUID } = require('crypto');
 const multer = require('multer');
 
 const parse = multer({
@@ -18,23 +15,20 @@ function parseUpload(req, res, next) {
   });
 }
 
-function saveUpload(folder, required = false) {
-  const dir = path.join(__dirname, '..', 'public', 'uploads', folder);
-  fs.mkdirSync(dir, { recursive: true });
-  return (req, res, next) => {
-    if (!req.file) return required ? res.status(400).send('Görsel seçin.') : next();
-    const ext = path.extname(req.file.originalname).toLowerCase();
-    if (!/^\.(jpe?g|png|gif|webp|svg)$/.test(ext)) return res.status(400).send('Geçersiz görsel türü.');
-    req.file.filename = randomUUID() + ext;
-    fs.writeFile(path.join(dir, req.file.filename), req.file.buffer, { flag: 'wx' }, next);
-  };
+function imageType(data) {
+  if (!data || data.length < 12) return null;
+  if (data.readUIntBE(0, 3) === 0xffd8ff) return 'image/jpeg';
+  if (data.toString('hex', 0, 8) === '89504e470d0a1a0a') return 'image/png';
+  if (['GIF87a', 'GIF89a'].includes(data.toString('latin1', 0, 6))) return 'image/gif';
+  if (data.toString('latin1', 0, 4) === 'RIFF' && data.toString('latin1', 8, 12) === 'WEBP') return 'image/webp';
+  return null;
 }
 
-function removeUpload(url) {
-  if (!/^\/uploads\/(products|announcements|gallery)\/[\w.-]+$/.test(url)) return;
-  fs.unlink(path.join(__dirname, '..', 'public', url), err => {
-    if (err && err.code !== 'ENOENT') console.error(err);
-  });
+function validateImage(req, res, next) {
+  if (req.file && !imageType(req.file.buffer)) {
+    return res.status(400).send('JPEG, PNG, GIF veya WebP görseli seçin.');
+  }
+  next();
 }
 
-module.exports = { parseUpload, saveUpload, removeUpload };
+module.exports = { parseUpload, validateImage, imageType };

@@ -19,9 +19,8 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
   const category = await Category.create({ name:'Sanat', slug:'sanat' });
   const slug = 'ay-tutulmasi';
   const product = await Product.create({ title:'Ay', slug, stock:2, price:320, categoryId:category.id,
-    image:'/uploads/products/ay-tutulmasi.svg', description:'Baskı' });
-  assert.equal(product.photo, '/art/ay-tutulmasi.jpg');
-  for (const name of Object.keys(require('./helpers/stories.json'))) assert.ok(fs.existsSync('public/art/'+name+'.jpg'));
+    image:Buffer.from('test'), description:'Baskı' });
+  assert.equal(product.photo, '/urun/'+product.id+'/foto');
   const req = { session:{user}, params:{ slug, id:product.id }, query:{ozet:'1'}, body:{rating:'5', body:'ilk'} };
   const fail = err => { throw err || Error('Ürün bulunamadı'); };
   let result, html;
@@ -31,7 +30,7 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
     status(code) { result = code; return {send(){}}; },
     render(view, values) {
       const filename = 'views/'+view+'.ejs';
-      html = ejs.render(fs.readFileSync(filename,'utf8'), { ...values, isAuth:true, approved:true,
+      html = ejs.render(fs.readFileSync(filename,'utf8'), { ...values, isAuth:true,
         fullname:'Test', userSlug:'test', isAdmin:false, cartCount:0, tickerItems:[], csrfToken:'token',
         onlineCount:1, totalVisits:1 }, {filename});
     }
@@ -71,7 +70,7 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
   await products.list(req,res,fail);
   assert.match(html,/data-favorite="ay-tutulmasi"/);
   await require('./controller/home').home(req,res,fail);
-  assert.ok(html.includes('/art/glass.jpg'));
+  assert.ok(html.includes('/tema/glass'));
   assert.ok(html.includes('/js/flight.js'));
   req.body = {quantity:'2'};
   await cart.add(req,res,fail);
@@ -80,6 +79,33 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
   assert.equal(result,400);
   await cart.view(req,res,fail);
   assert.equal(result.total,640);
+  const { Order } = require('./models');
+  const admin = require('./controller/admin');
+  req.query = {};
+  req.body = { delta: '-1' };
+  await cart.change(req,res,fail);
+  assert.equal(req.session.cart[0].quantity,1);
+  req.body = { address:'Deneme Mahallesi No 10', phone:'0555 123 45 67' };
+  req.session.cart.push({ productId: 9999, quantity: 1 });
+  await cart.checkout(req,res,fail);
+  assert.equal((await product.reload()).stock,2);
+  assert.equal(await Order.count(),0);
+  req.session.cart.pop();
+  await cart.checkout(req,res,fail);
+  assert.equal((await product.reload()).stock,1);
+  const order = await Order.findOne();
+  assert.equal(order.phone,'05551234567');
+  assert.equal(order.total,320);
+  assert.equal(req.session.cart.length,0);
+  await admin.setStatus({ session:req.session, params:{id:order.id}, body:{status:'kargoda'} },res,fail);
+  await account.myOrders(req,res,fail);
+  assert.ok(html.includes(order.number) && html.includes('Kargoda'));
+  await admin.orders(req,res,fail);
+  assert.match(html,/Deneme Mahallesi/);
+  await admin.dashboard(req,res,fail);
+  assert.match(html,/320 TL/);
+  await admin.listUsers({query:{q:'test@example.org',durum:'aktif'}},res,fail);
+  assert.match(html,/test@example.org/);
   await product.destroy();
   assert.equal(await Review.count(),0);
 });

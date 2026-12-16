@@ -1,25 +1,44 @@
-<%- include('../partials/header', { title: 'Ürünler' }) %>
+<%- include('../partials/header', { title: favoritesOnly ? 'Favorilerim' : 'Ürünler' }) %>
 
-<h1 class="page-title">Ürünler</h1>
+<h1 class="page-title"><%= favoritesOnly ? 'Favorilerim' : 'Ürünler' %></h1>
+<% if(favoritesOnly) { %>
+  <p id="likes-only">Bu tarayıcıda kalp simgesiyle kaydettiğin ürünler. <a href="/urunler">Mağazaya dön</a></p>
+  <noscript>Favorilerini görmek için JavaScript gereklidir.</noscript>
+<% } else { %>
+<details class="vault" <%= theme ? 'open' : '' %>>
+  <summary>Karanlık Koleksiyonlar · Gizli Sandık</summary>
+  <nav class="filters">
+    <% for(const [key,[label]] of Object.entries(themes)) { %>
+      <a class="btn btn-ghost" href="/urunler?tema=<%= key %>" <%- theme===key ? 'aria-current="page"' : '' %>><%= label %></a>
+    <% } %>
+  </nav>
+  <form method="post" action="/sepet/sandik">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <p>Gizli Sandık stoktan üç farklı ürünü normal fiyatlarıyla sepetine ekler. Sipariş vermeden önce seçimi değiştirebilirsin.</p>
+    <button class="btn">Gizli Sandığı aç</button>
+  </form>
+</details>
 
 <div class="filters">
-  <a class="btn btn-ghost" <% if (!activeCategory) { %>aria-current="page"<% } %> href="/urunler">Tümü</a>
+  <a class="btn btn-ghost" <% if (!activeCategory && !theme) { %>aria-current="page"<% } %> href="/urunler">Tümü</a>
   <% categories.forEach(c => { %>
     <a class="btn btn-ghost" <% if (activeCategory && activeCategory.id === c.id) { %>aria-current="page"<% } %> href="/urunler?kategori=<%= c.slug %>"><%= c.name %></a>
   <% }) %>
 </div>
 
+<% } %>
 <div class="finder" hidden>
   <input type="search" id="search" aria-label="Ürün ara" placeholder="Koleksiyonda ara…">
   <input type="number" id="low" min="0" aria-label="En düşük fiyat" placeholder="Min TL">
   <input type="number" id="high" min="0" aria-label="En yüksek fiyat" placeholder="Maks TL">
   <label><input type="checkbox" id="stock"> Stokta</label>
-  <label><input type="checkbox" id="saved"> ♡ Favorilerim</label>
+  <label <%= favoritesOnly ? "hidden" : "" %>><input type="checkbox" id="saved"> ♡ Favorilerim</label>
   <button type="button" class="btn btn-ghost" id="clear">Temizle</button>
 </div>
 <div class="list-toolbar">
   <span id="results" aria-live="polite"><%= products.length %> ürün bulundu</span>
-  <form method="GET" action="/urunler" class="sort-form">
+  <form method="GET" action="<%= favoritesOnly ? '/favorilerim' : '/urunler' %>" class="sort-form">
+    <% if(theme) { %><input type="hidden" name="tema" value="<%= theme %>"><% } %>
     <% if (activeCategory) { %><input type="hidden" name="kategori" value="<%= activeCategory.slug %>"><% } %>
     <label for="sirala">Sırala:</label>
     <select id="sirala" name="sirala" onchange="this.form.submit()">
@@ -30,7 +49,7 @@
   </form>
 </div>
 
-<div class="grid">
+<div class="grid" <%= favoritesOnly ? "hidden" : "" %>>
   <% products.forEach(p => { %>
     <%- include('../partials/product-card', { p }) %>
   <% }) %>
