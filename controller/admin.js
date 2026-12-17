@@ -6,11 +6,12 @@ const { DailyStat, Order, User, Product, OrderItem } = require('../models');
 // somut olarak görüldüğü yer burası - admin girişte sitenin "nabzını" tek ekranda görür.
 exports.dashboard = async (req, res, next) => {
   try {
-    const [orderCount, productCount, memberCount, suspendedCount] = await Promise.all([
+    const [orderCount, productCount, memberCount, suspendedCount, pendingCount] = await Promise.all([
       Order.count(),
       Product.count(),
       User.count({ where: { role: 'member' } }),
       User.count({ where: { role: 'member', suspended: true } }),
+      User.count({ where: { role: 'member', approved: false } }),
     ]);
     const start = new Date();
     start.setHours(0,0,0,0);
@@ -36,6 +37,7 @@ exports.dashboard = async (req, res, next) => {
       productCount,
       memberCount,
       suspendedCount,
+      pendingCount,
     });
   } catch (err) {
     next(err);
@@ -68,15 +70,17 @@ exports.setStatus = async (req, res, next) => {
 exports.listUsers = async (req, res, next) => {
   try {
     const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0,100) : '';
-    const state = ['aktif','askida'].includes(req.query.durum) ? req.query.durum : '';
+    const state = ['aktif','bekliyor','askida'].includes(req.query.durum) ? req.query.durum : '';
     const where = { role: 'member' };
     if (q) where[Op.or] = ['name','email'].map(key => ({ [key]: { [Op.substring]: q } }));
-    if (state) where.suspended = state === 'askida';
+    if (state === 'askida') where.suspended = true;
+    else if (state === 'bekliyor') { where.suspended = false; where.approved = false; }
+    else if (state === 'aktif') { where.suspended = false; where.approved = true; }
     const limit = 20;
     const count = await User.count({ where });
     const pages = Math.max(1, Math.ceil(count / limit));
     const page = Math.min(pages, Math.max(1, parseInt(req.query.sayfa,10) || 1));
-    const users = await User.findAll({ where, attributes: ['id','name','email','slug','suspended'],
+    const users = await User.findAll({ where, attributes: ['id','name','email','slug','suspended','approved'],
       order: [['id','DESC']], limit, offset: (page - 1) * limit });
     res.render('admin/users', { users, q, state, page, pages, count });
   } catch (err) {
@@ -93,6 +97,22 @@ exports.setSuspension = async (req, res, next) => {
     });
     if (!count) return res.sendStatus(404);
     if (req.session) req.session.notice = action === 'suspend' ? 'Hesap askıya alındı.' : 'Hesap etkinleştirildi.';
+    res.redirect('/admin/uyeler');
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Madde 6: onay bekleyen üyeyi onaylama/onayını geri alma (askıya almadan ayrı).
+exports.setApproval = async (req, res, next) => {
+  try {
+    const { action } = req.body;
+    if (!['approve', 'unapprove'].includes(action)) return res.sendStatus(400);
+    const [count] = await User.update({ approved: action === 'approve' }, {
+      where: { id: req.params.id, role: 'member' },
+    });
+    if (!count) return res.sendStatus(404);
+    req.session.notice = action === 'approve' ? 'Hesap onaylandı.' : 'Hesap onayı kaldırıldı.';
     res.redirect('/admin/uyeler');
   } catch (err) {
     next(err);

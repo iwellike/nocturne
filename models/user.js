@@ -9,6 +9,10 @@ const User = db.define('User', {
   password: { type: DataTypes.STRING, allowNull: false }, // bcrypt hash tutulur, düz metin asla
   role: { type: DataTypes.ENUM('member', 'admin'), defaultValue: 'member' },
   suspended: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+  // Madde 6: yeni üye kayıt olur olmaz "onaylı" değildir - admin onaylayana kadar
+  // "Siparişlerim"/"Yorumlarım" gibi ekstra menüler açılmaz (misafir < onaylı
+  // üye < admin hiyerarşisi). Suspended'dan ayrı: bu bir "ban" değil, bekleme kapısı.
+  approved: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
 }, { timestamps: true });
 
 module.exports = User;

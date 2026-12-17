@@ -55,6 +55,7 @@ exports.postRegister = async (req, res, next) => {
     await require('./promo').onLogin(req, user.id);
     req.session.isAuth = true;
     req.session.user = { id: user.id, name: user.name, role: user.role };
+    req.session.notice = 'Hesabın oluşturuldu. Siparişlerim ve Yorumlarım, admin onayından sonra açılacak.';
     res.redirect('/');
   } catch (err) {
     next(err);

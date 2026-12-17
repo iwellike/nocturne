@@ -2,12 +2,13 @@ const express = require('express');
 const router = express.Router();
 const account = require('../controller/account');
 const isAuth = require('../middleware/isAuth');
+const isApproved = require('../middleware/isApproved');
 router.get('/hesabim', isAuth, account.home);
 router.get('/hesabim/ayarlar', isAuth, account.settings);
 router.post('/hesabim/ayarlar', isAuth, account.updateSettings);
 
-router.get('/siparislerim', isAuth, account.myOrders);
+router.get('/siparislerim', isApproved, account.myOrders);
 router.get('/kullanici/:slug', account.publicProfile); // herkese açık, giriş gerekmiyor
 
-router.get('/yorumlarim', isAuth, account.myReviews);
+router.get('/yorumlarim', isApproved, account.myReviews);
 module.exports = router;

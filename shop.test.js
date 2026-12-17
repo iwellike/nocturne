@@ -30,7 +30,7 @@ test('Mağaza, yorumlar ve mini sepet', async t => {
     status(code) { result = code; return {send(){}}; },
     render(view, values) {
       const filename = 'views/'+view+'.ejs';
-      html = ejs.render(fs.readFileSync(filename,'utf8'), { ...values, isAuth:true,
+      html = ejs.render(fs.readFileSync(filename,'utf8'), { ...values, isAuth:true, approved:true,
         fullname:'Test', userSlug:'test', isAdmin:false, cartCount:0, tickerItems:[], csrfToken:'token',
         onlineCount:1, totalVisits:1, pageViews:2 }, {filename});
     }

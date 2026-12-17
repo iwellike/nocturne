@@ -2,16 +2,19 @@
   <div class="monogram" aria-hidden="true"><%= Array.from(fullname.trim())[0]?.toLocaleUpperCase('tr') %></div>
   <div>
     <strong><%= fullname %></strong>
-    <span><%= isAdmin ? 'Yönetici' : 'Üye' %></span>
+    <span><%= isAdmin ? 'Yönetici' : (approved ? 'Onaylı Üye' : 'Onay Bekliyor') %></span>
   </div>
   <form action="/cikis" method="post">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <button class="btn btn-ghost" type="submit">Çıkış yap</button>
   </form>
 </header>
+<% if (!approved) { %>
+  <p class="flash">Hesabın admin onayını bekliyor. Onaylanana kadar Siparişlerim ve Yorumlarım sekmeleri kapalı kalır.</p>
+<% } %>
 <nav class="member-tabs" aria-label="Hesabım">
   <% const tabs = [['/hesabim','Profilim']];
-     tabs.push(['/siparislerim','Siparişlerim'], ['/yorumlarim','Yorumlarım']);
+     if (approved) tabs.push(['/siparislerim','Siparişlerim'], ['/yorumlarim','Yorumlarım']);
      tabs.push(['/hesabim/ayarlar','Ayarlar']);
      for (const [path, label] of tabs) { %>
     <a href="<%= path %>" <% if (active === label) { %>aria-current="page"<% } %>><%= label %></a>

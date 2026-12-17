@@ -7,6 +7,7 @@
   <select name="durum" aria-label="Üyelik durumu">
     <option value="">Tüm üyeler</option>
     <option value="aktif" <%= state==='aktif'?'selected':'' %>>Aktif</option>
+    <option value="bekliyor" <%= state==='bekliyor'?'selected':'' %>>Onay Bekliyor</option>
     <option value="askida" <%= state==='askida'?'selected':'' %>>Askıda</option>
   </select>
   <button class="btn">Ara</button><a class="btn btn-ghost" href="/admin/uyeler">Temizle</a>
@@ -19,11 +20,17 @@
       <tr>
         <td><a href="/kullanici/<%= u.slug %>"><%= u.name %></a></td>
         <td><%= u.email %></td>
-        <td><%= u.suspended ? 'Askıda' : 'Aktif' %></td>
+        <td><%= u.suspended ? 'Askıda' : (u.approved ? 'Aktif' : 'Onay Bekliyor') %></td>
         <td>
+            <% if (!u.suspended && !u.approved) { %>
+              <form class="inline-form" action="/admin/uyeler/<%= u.id %>/onay" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn" type="submit" name="action" value="approve">Onayla</button>
+              </form>
+            <% } %>
             <form class="inline-form" action="/admin/uyeler/<%= u.id %>/durum" method="POST">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-              <button class="btn" type="submit" name="action" value="<%= u.suspended ? 'restore' : 'suspend' %>"><%= u.suspended ? 'Askıyı kaldır' : 'Hesabı askıya al' %></button>
+              <button class="btn btn-ghost" type="submit" name="action" value="<%= u.suspended ? 'restore' : 'suspend' %>"><%= u.suspended ? 'Askıyı kaldır' : 'Hesabı askıya al' %></button>
             </form>
         </td>
       </tr>

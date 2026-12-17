@@ -83,14 +83,10 @@ async function start() {
   // şema her değiştiğinde veriyi bozabiliyor; bu ölçekte tabloyu silip yeniden
   // oluşturmak (sync) yeterli ve daha öngörülebilir.
   await sequelize.sync();
-  // Eski hesaplar onay durumundan bağımsız olarak aktif başlar.
+  // Eski satırlar yeni alanlar eklenince de bozulmasın diye manuel migrasyon.
   const schema = sequelize.getQueryInterface();
-  const { User } = require('./models');
-  if (!(await schema.describeTable(User.tableName)).suspended) {
-    await schema.addColumn(User.tableName, 'suspended', User.rawAttributes.suspended);
-  }
-  const { Order, GalleryImage } = require('./models');
-  for (const [model, fields] of [[Order, ['address','phone']], [GalleryImage, ['productId']]]) {
+  const { User, Order, GalleryImage } = require('./models');
+  for (const [model, fields] of [[User, ['suspended', 'approved']], [Order, ['address','phone']], [GalleryImage, ['productId']]]) {
     const columns = await schema.describeTable(model.tableName);
     for (const field of fields) {
       if (!columns[field]) await schema.addColumn(model.tableName, field, model.rawAttributes[field]);

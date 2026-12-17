@@ -80,9 +80,10 @@ module.exports = async function seed(demo) {
       const media = new Map(rows.map(row => [row.slug, row]));
       await SiteStat.create({ totalVisits: 0 }, opt);
       if (demo) await User.bulkCreate([
-        { name: 'Nocturne Admin', slug: 'nocturne-admin', email: 'admin@nocturne.local', password: await bcrypt.hash('Admin123!', 10), role: 'admin' },
-        { name: 'Elif Karanlık', slug: 'elif-karanlik', email: 'uye@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member' },
-        { name: 'Deniz Ay', slug: 'deniz-ay', email: 'deniz@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member' },
+        { name: 'Nocturne Admin', slug: 'nocturne-admin', email: 'admin@nocturne.local', password: await bcrypt.hash('Admin123!', 10), role: 'admin', approved: true },
+        { name: 'Elif Karanlık', slug: 'elif-karanlik', email: 'uye@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member', approved: true },
+        // Onay bekleyen üyeyi canlı göstermek için admin onaylamadan bırakılıyor.
+        { name: 'Deniz Ay', slug: 'deniz-ay', email: 'deniz@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member', approved: false },
       ], opt);
       const categories = new Map();
       for (const [name, title, description, price, stock] of PRODUCT_DEFS) {

@@ -4,6 +4,7 @@
   <h1>Profilim</h1>
   <dl>
     <dt>E-posta</dt><dd><%= member.email %></dd>
+    <dt>Durum</dt><dd><%= isAdmin ? 'Yönetici' : (approved ? 'Onaylı üye' : 'Onay bekliyor') %></dd>
     <dt>Üyelik tarihi</dt><dd><%= member.createdAt.toLocaleDateString('tr-TR', {dateStyle:'long'}) %></dd>
     <dt>Herkese açık profil</dt><dd><a href="/kullanici/<%= userSlug %>">/kullanici/<%= userSlug %> ↗</a></dd>
   </dl>
