@@ -1,14 +1,29 @@
 const express = require('express');
 const path = require('path');
 
+const demo = require('./demo');
+if (demo && !process.env.SESSION_SECRET) {
+  const fs = require('node:fs');
+  const file = path.join(__dirname, '.env');
+  if (!fs.existsSync(file)) {
+    fs.writeFileSync(file, 'SESSION_SECRET=' + require('node:crypto').randomBytes(32).toString('hex') + '\n',
+      { flag: 'wx', mode: 0o600 });
+  }
+  process.loadEnvFile(file);
+}
+if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.trim().length < 32) {
+  throw new Error('SESSION_SECRET en az 32 karakter olmalı.');
+}
+
 const sequelize = require('./data/db');
 const seed = require('./models/dummy-data');
 const { configSession, sessionStore } = require('./middleware/config_Session');
 const { csrfProtection, exposeCsrfToken } = require('./middleware/csrf');
 const locals = require('./middleware/locals');
-const { visitorCounter, onlineTracker } = require('./middleware/counters');
+const { visitorCounter, liveCounters } = require('./middleware/counters');
 
 const app = express();
+app.locals.demo = demo;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -25,13 +40,14 @@ app.get('/tema/:id', images.theme);
 
 // express-session + connect-session-sequelize: oturumlar veritabanında tutuluyor
 // (hoca kuralı), uygulama yeniden başlasa da kullanıcılar login state'ini korur.
+app.get('/sayaclar', liveCounters);
 app.use(configSession);
 
 // Madde 7 (CSRF) ve ortak view değişkenleri (isAuth/isAdmin/sepet sayacı) her route'tan
 // önce tek yerden kuruluyor; Madde 2/3 (ziyaretçi+online sayaç) de aynı şekilde global.
 app.use(require('./helpers/upload').parseUpload, csrfProtection, exposeCsrfToken);
 app.use(locals);
-app.use(visitorCounter, onlineTracker);
+app.use(visitorCounter);
 
 app.use(require('./routes/index'));
 app.use(require('./routes/auth'));
@@ -81,8 +97,9 @@ async function start() {
     }
   }
   await sessionStore.sync();
-  await seed();
-  app.listen(PORT, () => console.log(`Nocturne http://localhost:${PORT} adresinde çalışıyor`));
+  await require('./controller/promo').seedCodes();
+  await seed(demo);
+  app.listen(PORT, '127.0.0.1', () => console.log(`Nocturne http://127.0.0.1:${PORT} adresinde çalışıyor`));
 }
 
 start();

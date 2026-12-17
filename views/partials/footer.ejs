@@ -26,18 +26,20 @@
         <% } %>
       </div>
     </div>
-    <!-- Madde 2/3: eski-web "ziyaretçi sayacı" rozetinin retro karşılığı, her sayfada görünür -->
     <div class="retro-counters">
-      <span class="retro-counter">
-        <span class="label">Ziyaretçi</span>
-        <span class="digits"><%= String(totalVisits || 0).padStart(6, '0') %></span>
-      </span>
-      <span class="retro-counter">
-        <span class="pulse-dot"></span>
-        <span class="label">Online</span>
-        <span class="digits"><%= String(onlineCount || 0).padStart(3, '0') %></span>
-      </span>
+      <% for (const [key, label, count, size] of [
+        ['totalVisits', 'Toplam ziyaretçi', totalVisits, 6],
+        ['pageViews', 'Sayfa görüntülenme', pageViews, 6],
+        ['onlineCount', 'Çevrim içi', onlineCount, 3]
+      ]) { %>
+        <span class="retro-counter">
+          <% if (key === 'onlineCount') { %><span class="pulse-dot"></span><% } %>
+          <span class="label"><%= label %></span>
+          <span class="digits" data-counter="<%= key %>" data-size="<%= size %>"><%= String(count).padStart(size, '0') %></span>
+        </span>
+      <% } %>
     </div>
+    <script defer src="/js/counters.js"></script>
     <p class="footer-copy">&copy; <%= new Date().getFullYear() %> Nocturne — MYAZ470 Dönem Projesi</p>
   </footer>
   <script src="/js/effects.js"></script>
@@ -48,6 +50,7 @@
   </dialog>
   <div role="status" id="toast"><%= typeof notice !== 'undefined' ? notice : '' %></div>
   <button id="top" hidden aria-label="Başa dön">☾</button>
+  <% if (typeof prizes !== 'undefined') { %><%- include('chest') %><% } %>
   <script src="/js/shop.js"></script>
 </body>
 </html>

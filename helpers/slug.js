@@ -14,7 +14,7 @@ const options = {
 };
 
 async function uniqueSlug(Model, text, excludeId = null) {
-  const base = slugify(text, options);
+  const base = slugify(text, options) || 'kayit';
   let slug = base;
   let counter = 2;
   // Döngü: taban slug doluysa -2, -3... diye artan bir sonek dener, boşu bulunca döner.

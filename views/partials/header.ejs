@@ -9,7 +9,7 @@
   <link rel="icon" href="/tema/seal">
   <script defer src="/js/flight.js"></script>
 </head>
-<body>
+<body<% if (isAuth) { %> data-likes="<%= JSON.stringify(typeof favoriteSlugs === 'undefined' ? [] : favoriteSlugs) %>" data-csrf="<%= csrfToken %>"<% } %>>
   <header class="site-header<%= typeof heroOverlay !== 'undefined' && heroOverlay ? ' site-header--overlay' : '' %>" id="siteHeader">
     <nav class="nav">
       <a href="/" class="brand"><img src="/tema/seal" alt="">NOC<span>TURNE</span></a>

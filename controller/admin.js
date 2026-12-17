@@ -1,12 +1,11 @@
 const { Op } = require('sequelize');
-const { SiteStat, Order, User, Product, OrderItem } = require('../models');
-const { getOnlineCount } = require('../middleware/counters');
+const { DailyStat, Order, User, Product, OrderItem } = require('../models');
+
 
 // Admin panel ana sayfası: Madde 2 ve 3'ün (ziyaretçi sayacı / online kullanıcı)
 // somut olarak görüldüğü yer burası - admin girişte sitenin "nabzını" tek ekranda görür.
 exports.dashboard = async (req, res, next) => {
   try {
-    const stat = await SiteStat.findOne();
     const [orderCount, productCount, memberCount, suspendedCount] = await Promise.all([
       Order.count(),
       Product.count(),
@@ -19,8 +18,13 @@ exports.dashboard = async (req, res, next) => {
     const sales = Array.from({ length: 7 }, (_, i) => {
       const day = new Date(start);
       day.setDate(day.getDate() + i);
-      return { date: day.toLocaleDateString('tr-TR'), total: 0, orders: 0 };
+      return { key: day.toLocaleDateString('sv-SE'), date: day.toLocaleDateString('tr-TR'), total: 0, orders: 0 };
     });
+    const traffic = await DailyStat.findAll({ order: [['day', 'DESC']], limit: 7 });
+    const firstDay = await DailyStat.min('day');
+    for (const day of sales) {
+      day.visitors = traffic.find(row => row.day === day.key)?.visitors ?? (firstDay && day.key >= firstDay ? 0 : null);
+    }
     const recent = await Order.findAll({ attributes: ['createdAt','total'], where: { createdAt: { [Op.gte]: start } } });
     for (const order of recent) {
       const day = sales.find(d => d.date === order.createdAt.toLocaleDateString('tr-TR'));
@@ -28,8 +32,6 @@ exports.dashboard = async (req, res, next) => {
     }
     const low = await Product.findAll({ where: { stock: { [Op.lte]: 3 } }, order: [['stock','ASC']] });
     res.render('admin/dashboard', { sales, low,
-      totalVisits: stat ? stat.totalVisits : 0,
-      onlineCount: getOnlineCount(),
       orderCount,
       productCount,
       memberCount,

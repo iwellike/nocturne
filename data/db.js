@@ -6,9 +6,10 @@
 const { Sequelize } = require('sequelize');
 const path = require('path');
 
+const demo = require('../demo');
 const db = new Sequelize({
   dialect: 'sqlite',
-  storage: path.join(__dirname, '..', 'database.sqlite'),
+  storage: path.join(__dirname, '..', demo ? 'database.sqlite' : 'app.sqlite'),
   logging: false, // konsolu her SQL sorgusuyla kirletmesin
   define: { freezeTableName: true }, // tablo adı model adıyla aynı olsun (çoğul yapma)
 });

@@ -14,6 +14,10 @@ test('Üye hemen aktif olur, askıda oturum ve giriş engellenir, askı kaldır�
   const req = { session: {}, body: { name: 'Test', email: 'test@example.org', password: 'test' } };
   const res = { redirect() {}, sendStatus(code) { this.code = code; }, status(code) { this.code = code; return this; }, render() {} };
   await auth.postRegister(req, res, assert.fail);
+  assert.equal(res.code, 400);
+  assert.ok(!req.session.isAuth);
+  req.body.password = 'Test123!';
+  await auth.postRegister(req, res, assert.fail);
   const id = req.session.user.id;
   assert.equal((await User.findByPk(id)).suspended, false);
   const change = action => admin.setSuspension({ params: { id }, body: { action } }, res, assert.fail);
@@ -25,7 +29,10 @@ test('Üye hemen aktif olur, askıda oturum ve giriş engellenir, askı kaldır�
   assert.equal(res.code, 403);
   assert.ok(!req.session.isAuth);
   await change('restore');
+  req.body.next = '//example.org';
+  res.redirect = url => { res.location = url; };
   await auth.postLogin(req, res, assert.fail);
+  assert.equal(res.location, '/');
   assert.equal(req.session.isAuth, true);
   await User.update({ role: 'admin' }, { where: { id } });
   await change('suspend');

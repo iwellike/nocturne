@@ -1,5 +1,5 @@
 const { Op, literal } = require('sequelize');
-const { Product, Category, User, Review, GalleryImage } = require('../models');
+const { Product, Category, User, Review, GalleryImage, Favorite } = require('../models');
 const { uniqueSlug } = require('../helpers/slug');
 
 // --- Ziyaretçi/üye tarafı ---
@@ -160,4 +160,17 @@ exports.remove = async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+};
+
+exports.favorite = async (req, res, next) => {
+  try {
+    const { slug, liked } = req.body;
+    if (typeof slug !== 'string' || typeof liked !== 'boolean') return res.sendStatus(400);
+    const product = await Product.findOne({ where: { slug }, attributes: ['id'] });
+    if (!product) return res.sendStatus(404);
+    const where = { userId: req.session.user.id, productId: product.id };
+    if (liked) await Favorite.upsert(where);
+    else await Favorite.destroy({ where });
+    res.json({ liked });
+  } catch (err) { next(err); }
 };

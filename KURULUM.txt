@@ -1,0 +1,8 @@
+﻿NOCTURNE | MYAZ470
+Node.js 24 ile bu klasörde npm ci ve ardından npm start çalıştırın.
+http://127.0.0.1:3000 adresini açın. Demo hesapları giriş ekranında görünür.
+Testler için node --test çalıştırın.
+
+npm start ve npm run dev yalnızca yerel sunum içindir. İlk açılışta örnek veriler database.sqlite içinde oluşur. SESSION_SECRET tanımlı değilse yerel kurulum .env dosyasına rastgele bir anahtar yazar. Bu dosyayı ve çalışma veritabanlarını paylaşmayın.
+
+Demo olmadan çalıştırmak için en az 32 karakterlik rastgele SESSION_SECRET ortam değişkeni tanımlayıp node index.js çalıştırın. NODE_ENV=production da demoyu kapatır. Bu mod ayrı app.sqlite kullanır, örnek kullanıcı ve yönetici oluşturmaz. Sunucu her iki modda da yalnızca bu bilgisayardan erişime açıktır.

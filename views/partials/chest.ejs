@@ -1,0 +1,103 @@
+<button id="chest" type="button" aria-haspopup="dialog" aria-controls="treasure">
+  <svg viewBox="0 0 108 90" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass" x2=".15" y2="1">
+        <stop stop-color="#744626"/><stop offset=".2" stop-color="#f6dc9f"/><stop offset=".47" stop-color="#947041"/>
+        <stop offset=".64" stop-color="#e2bf81"/><stop offset="1" stop-color="#845736"/>
+      </linearGradient>
+      <linearGradient id="leather" x2="0" y2="1">
+        <stop stop-color="#180d14"/><stop offset=".25" stop-color="#681d2b"/><stop offset=".46" stop-color="#250e18"/>
+        <stop offset=".55" stop-color="#0e070c"/><stop offset=".7" stop-color="#531424"/><stop offset="1" stop-color="#130b11"/>
+      </linearGradient>
+      <g id="clasp" stroke="url(#brass)" stroke-width="1.6">
+        <path d="M18 41V24q1-7 9-10v60l-5 5-5-5V41" fill="#160f12"/>
+        <path d="M22 23v50M13 54q20 3 23 18H13ZM30 36l6-12 5 12-5-3Z" fill="none" stroke="#b38a56"/>
+        <path d="M13 60q12 2 16 12M32 55q3 9 11 10" fill="none" stroke="#e6c081"/>
+        <circle cx="22" cy="30" r="2" fill="#efd39a"/><circle cx="22" cy="56" r="2" fill="#efd39a"/>
+      </g>
+    </defs>
+    <g id="chest-art" stroke="url(#brass)" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M7 44V28Q8 9 29 9h50q21 0 22 19v16h-3v33H10V44Z" fill="url(#leather)"/>
+      <use href="#clasp"/><use href="#clasp" transform="translate(108) scale(-1 1)"/>
+      <path d="M7 40h94v9H7zM8 74h92v5H8z" fill="#190f12"/>
+      <path d="M54 15l8 15-8 7-8-7z" fill="#271218"/>
+    </g>
+    <g id="ruby-lock" stroke="url(#brass)" stroke-width="2.8">
+      <path d="M40 41l14-9 14 9-4 17-10 9-10-9z" fill="#271218"/>
+      <path d="M54 38l8 8-8 13-8-13Z" fill="#a01334" stroke="#e8c077"/>
+      <path d="M50 46l4-5 3 4-4 1-1 5z" fill="#ff96a2" stroke="none"/>
+    </g>
+    <path fill="#f3d8a0" d="M85 0l2 9 7 2-7 2-2 9-2-9-7-2 7-2Z"/>
+  </svg>
+  <span>Gizli Sandık</span>
+</button>
+<dialog id="treasure" aria-labelledby="treasure-title">
+  <form method="dialog"><button class="close" aria-label="Kapat">×</button></form>
+  <div class="overline">NOCTURNE</div>
+  <h2 id="treasure-title">Gizli Sandık</h2>
+  <svg class="treasure-art" aria-hidden="true" viewBox="-22 -43 152 134">
+    <defs>
+      <clipPath id="lid-cut"><rect width="108" height="48"/></clipPath>
+      <clipPath id="base-cut"><rect y="48" width="108" height="36"/></clipPath>
+      <radialGradient id="treasure-light">
+        <stop stop-color="#fff4bf"/><stop offset=".38" stop-color="#f7b84a" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#ce5321" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <path d="M10 48 17 28H91L98 48Z" fill="#160a11" stroke="#ac8253" stroke-width="2"/>
+    <g class="lid"><use href="#chest-art" clip-path="url(#lid-cut)"/></g>
+    <g class="treasure-glow">
+      <ellipse cx="54" cy="32" rx="74" ry="56" fill="url(#treasure-light)"/>
+      <g fill="#fff0bb">
+        <path d="M11 0l2 7 5 2-5 2-2 7-2-7-5-2 5-2zM96 -9l2 8 5 2-5 2-2 8-2-8-5-2 5-2z"/>
+      </g>
+    </g>
+    <% for (const tilt of [-25,25,0]) { %>
+      <g transform="rotate(<%= tilt %> 54 58)">
+        <g class="mystery-card">
+          <rect x="41" y="1" width="26" height="48" rx="2" fill="#381021" stroke="#ffe1a1"/>
+          <rect x="43" y="3" width="22" height="44" fill="none" stroke="#bf9155" stroke-width=".6"/>
+          <text x="54" y="25" text-anchor="middle" fill="#ffe1a1" font-family="Georgia" font-size="16">?</text>
+          <path d="M54 6l2 3-2 3-2-3zM54 30l2 3-2 3-2-3z" fill="#dbac72"/>
+        </g>
+      </g>
+    <% } %>
+    <use href="#chest-art" clip-path="url(#base-cut)"/>
+    <use href="#ruby-lock" class="lock"/>
+  </svg>
+  <p>Sandıkta üç sürpriz ürün var. Ürünler normal fiyatlarıyla sepetine eklenir. Sipariş vermeden önce seçimi değiştirebilirsin.</p>
+  <form method="post" action="/sepet/sandik">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn">Üç ürünü sepete ekle</button>
+  </form>
+</dialog>
+<button id="wheel-tab" type="button" aria-haspopup="dialog" aria-controls="fortune">
+  <span aria-hidden="true"></span> Şans Çarkı
+</button>
+<dialog id="fortune" data-day="<%= wheelDay %>" data-guest-day="<%= guestDay %>" data-shown="<%= wheelShown %>" aria-labelledby="fortune-title">
+  <form method="dialog"><button class="close" aria-label="Kapat">×</button></form>
+  <div class="overline">NOCTURNE</div>
+  <h2 id="fortune-title">Şans Çarkı</h2>
+  <p class="invitation">Çarkı çevir, %30’a kadar indirim kazan.</p>
+  <div class="dial" aria-hidden="true">
+    <div id="wheel">
+      <% prizes.forEach((value,i) => { %>
+        <span style="--angle:<%= i*360/prizes.length %>deg" data-percent="<%= value %>"><b>%<%= value %></b></span>
+      <% }) %>
+    </div>
+    <i class="seal"></i>
+  </div>
+  <form id="spin" method="post" action="/cark" <%= prize || wheelUsed ? 'hidden' : '' %>>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn" type="submit">Çarkı Çevir</button>
+    <small>Günde bir kez çevirebilirsin.</small>
+  </form>
+  <div role="status" id="spin-status"><%= wheelUsed ? "Bugünkü kuponunu kullandın. Yarın tekrar çevirebilirsin." : "" %></div>
+  <div id="reward" data-won="<%= prize?.percent || '' %>" <%= prize ? '' : 'hidden' %>>
+    <strong id="win-title">%<%= prize?.percent %> indirim kazandın!</strong>
+    <button id="copy-code" type="button" title="Kuponu kopyala"><%= prize?.code %></button>
+    <small>Kupon sepetine uygulandı. Kopyalamak için koda dokun.</small>
+    <a href="/sepet">Sepetime git →</a>
+  </div>
+</dialog>
+<script defer src="/js/chest.js?v=4"></script>

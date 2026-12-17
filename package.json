@@ -4,8 +4,8 @@
   "description": "MYAZ470 Donem Projesi - Gotik temali karanlik sanat & koleksiyon e-ticaret sitesi",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js"
+    "start": "node index.js --demo",
+    "dev": "node --watch index.js --demo"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

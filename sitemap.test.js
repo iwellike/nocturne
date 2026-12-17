@@ -11,7 +11,7 @@ test('Harita ve erişim kuralları kullanıcı rolüyle eşleşir', async () => 
     const html = await ejs.renderFile('views/sitemap.ejs', {
       sections: [{title:'Sayfalar', items:[{label:'Giriş',path:'/giris'}]}],
       isAuth, isAdmin:admin, userSlug:'deneme', fullname:'Deneme',
-      cartCount:0, tickerItems:[], csrfToken:'test', onlineCount:1, totalVisits:1,
+      cartCount:0, tickerItems:[], csrfToken:'test', onlineCount:1, totalVisits:1, pageViews:2,
     });
     assert.equal(html.includes('class="admin-tab" href="/admin"'), admin);
     assert.doesNotMatch(html.split('</header>')[0], /href="\/admin"/);

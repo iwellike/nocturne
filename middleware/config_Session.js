@@ -9,7 +9,7 @@ const db = require('../data/db');
 const sessionStore = new SequelizeStore({ db });
 
 const configSession = session({
-  secret: 'nocturne-myaz470-donem-projesi', // oturum verilerinin şifrelenmesinde kullanılır; sadece ders projesi, gerçek ortamda .env'den gelmeli
+  secret: process.env.SESSION_SECRET,
   store: sessionStore,
   resave: false, // sadece session değiştiğinde güncelle
   saveUninitialized: false, // her ziyaretçi için session oluşturma

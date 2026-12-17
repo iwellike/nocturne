@@ -9,8 +9,40 @@ function notify(text) {
 
 if (find('#toast')?.textContent) notify(find('#toast').textContent);
 const likesOnly = !!find('#likes-only');
-let favorites = new Set();
-try { favorites = new Set(JSON.parse(localStorage.getItem('nocturne.likes') || '[]')); } catch {}
+const account = document.body?.dataset.likes;
+const guestKey = 'nocturne.guestLikes';
+function storedLikes(key) {
+  try {
+    const likes = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(likes)) return likes.filter(slug => typeof slug === 'string');
+  } catch {}
+  return [];
+}
+const favorites = new Set(account ? JSON.parse(account) : storedLikes(guestKey));
+
+async function saveLike(slug, liked) {
+  const response = await fetch('/favorilerim', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'CSRF-Token': document.body.dataset.csrf },
+    body: JSON.stringify({ slug, liked }),
+  });
+  if (!response.ok || response.redirected || (await response.json()).liked !== liked) throw Error();
+}
+
+const importLikes = find('#import-likes');
+if (importLikes && storedLikes('nocturne.likes').length) {
+  importLikes.hidden = false;
+  importLikes.onclick = async () => {
+    importLikes.disabled = true;
+    try {
+      for (const slug of storedLikes('nocturne.likes')) await saveLike(slug, true);
+      localStorage.removeItem('nocturne.likes');
+      location.reload();
+    } catch {
+      importLikes.disabled = false;
+      notify('Aktarım tamamlanamadı. Eski liste korunuyor.');
+    }
+  };
+}
 function showHeart(button) {
   const liked = favorites.has(button.dataset.favorite);
   button.hidden = false;
@@ -19,12 +51,19 @@ function showHeart(button) {
 }
 document.querySelectorAll('[data-favorite]').forEach(button => {
   showHeart(button);
-  button.onclick = () => {
+  button.onclick = async () => {
     const slug = button.dataset.favorite;
-    if (favorites.has(slug)) favorites.delete(slug);
-    else favorites.add(slug);
-    try { localStorage.setItem('nocturne.likes', JSON.stringify([...favorites])); }
-    catch { notify('Favoriler bu tarayıcıda saklanamadı.'); return; }
+    const liked = !favorites.has(slug);
+    button.disabled = true;
+    try {
+      if (account) await saveLike(slug, liked);
+      else localStorage.setItem(guestKey, JSON.stringify(liked ? [...favorites, slug] : [...favorites].filter(s => s !== slug)));
+      if (liked) favorites.add(slug);
+      else favorites.delete(slug);
+    } catch {
+      notify('Favoriler güncellenemedi. Sayfayı yenileyip tekrar dene.');
+      return;
+    } finally { button.disabled = false; }
     if (find('#toast')) notify(favorites.has(slug) ? 'Favorilerine eklendi.' : 'Favorilerinden çıkarıldı.');
     showHeart(button);
     filter();

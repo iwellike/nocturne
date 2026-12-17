@@ -2,21 +2,17 @@
 
 <h1 class="page-title"><%= favoritesOnly ? 'Favorilerim' : 'Ürünler' %></h1>
 <% if(favoritesOnly) { %>
-  <p id="likes-only">Bu tarayıcıda kalp simgesiyle kaydettiğin ürünler. <a href="/urunler">Mağazaya dön</a></p>
+  <p id="likes-only"><%= isAuth ? 'Hesabına kaydettiğin ürünler.' : 'Bu tarayıcıdaki misafir favorilerin.' %> <a href="/urunler">Mağazaya dön</a></p>
+  <% if (isAuth) { %><button hidden id="import-likes" type="button" class="btn btn-ghost">Bu tarayıcıdaki eski favorilerimi hesabıma aktar</button><% } %>
   <noscript>Favorilerini görmek için JavaScript gereklidir.</noscript>
 <% } else { %>
 <details class="vault" <%= theme ? 'open' : '' %>>
-  <summary>Karanlık Koleksiyonlar · Gizli Sandık</summary>
+  <summary>Karanlık Koleksiyonlar</summary>
   <nav class="filters">
     <% for(const [key,[label]] of Object.entries(themes)) { %>
       <a class="btn btn-ghost" href="/urunler?tema=<%= key %>" <%- theme===key ? 'aria-current="page"' : '' %>><%= label %></a>
     <% } %>
   </nav>
-  <form method="post" action="/sepet/sandik">
-    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-    <p>Gizli Sandık stoktan üç farklı ürünü normal fiyatlarıyla sepetine ekler. Sipariş vermeden önce seçimi değiştirebilirsin.</p>
-    <button class="btn">Gizli Sandığı aç</button>
-  </form>
 </details>
 
 <div class="filters">

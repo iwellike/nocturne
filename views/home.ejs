@@ -42,7 +42,7 @@
 <section id="hikaye" class="chapter story">
 
 <!-- TemplateMo Parallax Starter referansındaki "stats-row" - gerçek site sayıları. -->
-<div class="stats-row">
+<div class="stats-row" id="istatistikler">
   <div class="stat-item">
     <span class="stat-number"><%= productCount %></span>
     <span class="stat-label caps">Ürün</span>
@@ -52,11 +52,15 @@
     <span class="stat-label caps">Kategori</span>
   </div>
   <div class="stat-item">
-    <span class="stat-number"><%= totalVisits %></span>
+    <span class="stat-number" data-counter="totalVisits"><%= totalVisits %></span>
     <span class="stat-label caps">Ziyaretçi</span>
   </div>
   <div class="stat-item">
-    <span class="stat-number"><%= onlineCount %></span>
+    <span class="stat-number" data-counter="pageViews"><%= pageViews %></span>
+    <span class="stat-label caps">Sayfa Görüntülenme</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-counter="onlineCount"><%= onlineCount %></span>
     <span class="stat-label caps">Şu An Online</span>
   </div>
 </div>

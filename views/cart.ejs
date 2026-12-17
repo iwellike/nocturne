@@ -33,10 +33,20 @@
     </tbody>
   </table>
 
+  <form class="coupon-entry" method="post" action="/sepet/kupon">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input name="code" aria-label="Kupon kodu" placeholder="Kupon kodu" required maxlength="32">
+    <button class="btn btn-ghost">Uygula</button>
+  </form>
+  <% if (coupon) { %>
+    <p>Ara toplam · <%= subtotal.toFixed(2) %> TL<br>
+      <strong><%= coupon.code %> · %<%= coupon.percent %> indirim</strong> · −<%= (subtotal-total).toFixed(2) %> TL</p>
+  <% } %>
   <p class="price" style="font-size: 1.4rem;">Genel Toplam: <%= total.toFixed(2) %> TL</p>
 
   <% if (isAuth) { %>
     <form class="stacked" action="/sepet/tamamla" method="POST">
+      <input type="hidden" name="coupon" value="<%= coupon?.code || '' %>">
       <h2>Teslimat bilgileri</h2>
       <label for="address">Açık adres, ilçe ve il</label>
       <textarea id="address" name="address" autocomplete="street-address" minlength="10" maxlength="500" required></textarea>

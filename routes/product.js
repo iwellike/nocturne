@@ -8,6 +8,7 @@ const { validateImage } = require('../helpers/upload');
 router.post('/urun/:slug/yorum', require('../middleware/isAuth'), product.review);
 router.get('/urunler', product.list);
 router.get('/favorilerim', product.list);
+router.post('/favorilerim', require('../middleware/isAuth'), product.favorite);
 router.get('/urun/:slug', product.detail); // Madde 8: slug ile erişim
 
 // --- Admin tarafı (CRUD), hepsi isAdmin ile korunuyor ---

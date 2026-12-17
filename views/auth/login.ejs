@@ -23,7 +23,7 @@
     </form>
 
     <p class="auth-switch">Hesabın yok mu? <a href="/kayit">Üye ol</a></p>
-    <p class="auth-demo">Demo admin: admin@nocturne.local / Admin123!<br>Demo üye: uye@nocturne.local / Uye123!</p>
+    <% if (demo) { %><p class="auth-demo">Demo admin: admin@nocturne.local / Admin123!<br>Demo üye: uye@nocturne.local / Uye123!</p><% } %>
   </div>
 </div>
 

@@ -16,6 +16,31 @@ const SiteStat = require('./siteStat');
 // Kategori 1 - N Ürün: primaryKey/foreignKey elle yazılmıyor, Sequelize
 // "categoryId" alanını kendisi otomatik ekliyor (ders örneklerindeki gibi).
 const { DataTypes } = require('sequelize');
+const WheelVisit = sequelize.define('WheelVisit', {
+  spin: { type: DataTypes.STRING, primaryKey: true },
+}, { timestamps: false });
+const WheelCode = sequelize.define('WheelCode', {
+  percent: { type: DataTypes.INTEGER, primaryKey: true },
+  code: { type: DataTypes.STRING, allowNull: false, unique: true },
+}, { timestamps: false });
+const Coupon = sequelize.define('Coupon', {
+  // Eski kurulumlarda code sütunu her kazanımın benzersiz kimliğidir.
+  id: { field: 'code', type: DataTypes.STRING, primaryKey: true, defaultValue: DataTypes.UUIDV4 },
+  spin: { type: DataTypes.STRING, allowNull: false, unique: true },
+  percent: { type: DataTypes.INTEGER, allowNull: false },
+});
+Coupon.belongsTo(WheelCode, { foreignKey: 'percent' });
+Coupon.belongsTo(Order, { foreignKey: 'orderId' });
+const CartItem = sequelize.define('CartItem', {
+  quantity: { type: DataTypes.INTEGER, allowNull: false },
+}, { indexes: [{ unique: true, fields: ['userId', 'productId'] }] });
+const Favorite = sequelize.define('Favorite', {}, {
+  indexes: [{ unique: true, fields: ['userId', 'productId'] }],
+});
+for (const model of [CartItem, Favorite]) {
+  model.belongsTo(User, { foreignKey: { name: 'userId', allowNull: false }, onDelete: 'CASCADE' });
+  model.belongsTo(Product, { foreignKey: { name: 'productId', allowNull: false }, onDelete: 'CASCADE' });
+}
 const SiteAsset = sequelize.define('SiteAsset', {
   slug: { type: DataTypes.STRING, primaryKey: true },
   image: { type: DataTypes.BLOB, allowNull: false },
@@ -45,6 +70,11 @@ OrderItem.belongsTo(Product, { foreignKey: 'productId' });
 
 module.exports = {
   sequelize,
+  WheelVisit,
+  WheelCode,
+  Coupon,
+  CartItem,
+  Favorite,
   User,
   Category,
   Product,
@@ -54,6 +84,7 @@ module.exports = {
   GalleryImage,
   Faq,
   SiteStat,
+  DailyStat: require("./dailyStat"),
   SiteAsset,
   Review,
 };

@@ -61,8 +61,8 @@ const FAQ_DEFS = [
   ['Yurt dışına gönderim yapıyor musunuz?', null, 'Deniz'], // admin henüz cevaplamadı -> SSS'de görünmez
 ];
 
-module.exports = async function seed() {
-  const existing = await User.count();
+module.exports = async function seed(demo) {
+  const existing = await SiteStat.count();
   if (existing && await SiteAsset.count()) return;
 
   // Örnek veritabanında yalnızca görseller var. Kişisel kayıtlar buraya yazılmaz.
@@ -79,7 +79,7 @@ module.exports = async function seed() {
       const rows = await source.query('SELECT * FROM Media', { type: QueryTypes.SELECT });
       const media = new Map(rows.map(row => [row.slug, row]));
       await SiteStat.create({ totalVisits: 0 }, opt);
-      await User.bulkCreate([
+      if (demo) await User.bulkCreate([
         { name: 'Nocturne Admin', slug: 'nocturne-admin', email: 'admin@nocturne.local', password: await bcrypt.hash('Admin123!', 10), role: 'admin' },
         { name: 'Elif Karanlık', slug: 'elif-karanlik', email: 'uye@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member' },
         { name: 'Deniz Ay', slug: 'deniz-ay', email: 'deniz@nocturne.local', password: await bcrypt.hash('Uye123!', 10), role: 'member' },
